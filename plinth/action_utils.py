@@ -473,3 +473,13 @@ def is_package_manager_busy():
         return True
     except subprocess.CalledProcessError:
         return False
+
+
+def run_as_user(command, username, **kwargs):
+    """Run a command as another user.
+
+    Uses 'runuser' which is similar to 'su'. Creates PAM session unlike
+    setpriv. Sets real/effective uid/gid and resets the environment.
+    """
+    command = ['runuser', '--user', username, '--'] + command
+    return subprocess.run(command, **kwargs)
