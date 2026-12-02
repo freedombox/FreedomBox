@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
 "PO-Revision-Date: 2026-03-02 19:53+0000\n"
 "Last-Translator: James Valleroy <jvalleroy@mailbox.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/freedombox/"
@@ -353,6 +353,11 @@ msgstr "களஞ்சியம்"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "பெயர்"
 
@@ -543,7 +548,7 @@ msgstr "உள்ளமைவு"
 msgid "Borg"
 msgstr "போர்க்"
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
@@ -551,39 +556,39 @@ msgstr ""
 "இணைப்பு மறுக்கப்பட்டது - நீங்கள் சரியான நற்சான்றிதழ்களை வழங்கியதை உறுதிசெய்து, சேவையகம் "
 "இயங்குகிறது."
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "இணைப்பு மறுத்துவிட்டது"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "களஞ்சியம் காணப்படவில்லை"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "தவறான குறியாக்க பாச்ஃபிரேச்"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "பாஓடு அணுகல் மறுக்கப்பட்டது"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr "களஞ்சிய பாதை காலியாக இல்லை அல்லது ஏற்கனவே உள்ள காப்புப்பிரதி களஞ்சியமல்ல."
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "கொடுக்கப்பட்ட பெயரைக் கொண்ட ஒரு காப்பகம் ஏற்கனவே களஞ்சியத்தில் உள்ளது."
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr "கொடுக்கப்பட்ட பெயருடன் காப்பகம் களஞ்சியத்தில் காணப்படவில்லை."
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr "காப்புப்பிரதி அமைப்பு மற்றொரு செயல்பாட்டில் பிசியாக உள்ளது."
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr "வட்டு அல்லது தொலைதூர இடத்தில் போதுமான இடம் இல்லை."
 
@@ -1080,7 +1085,6 @@ msgstr "பட்டியல்"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1088,9 +1092,10 @@ msgstr "பட்டியல்"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "நீக்கு"
@@ -1111,7 +1116,7 @@ msgstr "நிர்வாகி"
 msgid "Configuration updated."
 msgstr "உள்ளமைவு புதுப்பிக்கப்பட்டது."
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1171,7 +1176,6 @@ msgstr "டி.என்.எச்"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "சேவையகம்"
 
@@ -1214,7 +1218,7 @@ msgstr "ஐபி முகவரி மற்றும் களங்களை
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -2187,6 +2191,9 @@ msgid "Last update"
 msgstr "கடைசி புதுப்பிப்பு"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 #, fuzzy
 #| msgid "IP addresses"
 msgid "IP Addresses"
@@ -2430,7 +2437,7 @@ msgstr "Xmpp"
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "நிலை"
@@ -2516,23 +2523,11 @@ msgstr ""
 msgid "Postfix/Dovecot"
 msgstr "போச்ட்ஃபிக்ச்/டோவ்கோட்"
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr "மேலும் மின்னஞ்சல்கள்"
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr "அதே அஞ்சல் பெட்டி"
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "எனது மின்னஞ்சல் மாற்றுப்பெயர்கள்"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "முதன்மை களம்"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
@@ -2540,25 +2535,25 @@ msgstr ""
 "கணினியில் கட்டமைக்கப்பட்ட அனைத்து களங்களுக்கும் அஞ்சல்கள் பெறப்படுகின்றன. இவற்றில், மிக "
 "முக்கியமான ஒன்றைத் தேர்ந்தெடுக்கவும்."
 
-#: freedombox/modules/email/forms.py:34
+#: freedombox/modules/email/forms.py:41
 msgid "New alias (without @domain)"
 msgstr "புதிய மாற்றுப்பெயர் (@domain இல்லாமல்)"
 
-#: freedombox/modules/email/forms.py:41
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr "சட்டவிரோத கதாபாத்திரங்கள் உள்ளன"
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr "A-Z அல்லது 0-9 உடன் தொடங்கி முடிக்க வேண்டும்"
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr "எண்ணாக இருக்க முடியாது"
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "மாற்றுப்பெயர்கள்"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2591,23 +2586,57 @@ msgstr "Imap"
 msgid "Spam control"
 msgstr "ச்பேம் கட்டுப்பாடு"
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "மாற்றுப்பெயர்களை நிர்வகிக்கவும்"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr "உங்களிடம் மின்னஞ்சல் மாற்றுப்பெயர்கள் இல்லை."
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add a new peer"
+msgid "Add new alias"
+msgstr "புதிய சகாக்களைச் சேர்க்கவும்"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "புதிய மின்னஞ்சல் மாற்றுப்பெயரை உருவாக்கவும்"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr "மூடு"
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "கூட்டு"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr "உங்களிடம் மின்னஞ்சல் மாற்றுப்பெயர்கள் இல்லை."
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "எனது மின்னஞ்சல் மாற்றுப்பெயர்கள்"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "பயனர்கள்"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3414,14 +3443,14 @@ msgstr "கையேடு"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "ஆதரவை பெறு"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr "கருத்துக்களை சமர்ப்பிக்கவும்"
@@ -3429,7 +3458,7 @@ msgstr "கருத்துக்களை சமர்ப்பிக்க�
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "பங்களிப்பு"
@@ -3759,16 +3788,23 @@ msgstr ""
 "அல்லது எங்கள் <a href=\"mailto:freedombox-discuss@alioth-"
 "lists.debian.net\">அஞ்சல் பட்டியலுக்கு</a> மின்னஞ்சல் அனுப்பவும்."
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "ஆவணங்கள் மற்றும் கேள்விகள்"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "{box_name}"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "{box_name} கையேடு"
@@ -4100,6 +4136,12 @@ msgstr "வலை அரட்டை"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "கிளீன்"
 
@@ -5303,7 +5345,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5492,6 +5535,9 @@ msgstr "விருப்ப மதிப்பு."
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "டிஎன்எச் சேவையகம்"
 
@@ -6089,15 +6135,6 @@ msgstr "இணைப்பைத் திருத்து"
 #: freedombox/templates/messages.html:15
 msgid "Error:"
 msgstr "பிழை:"
-
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr "மூடு"
 
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
@@ -9754,7 +9791,7 @@ msgstr "கணக்கு மாற்றங்களை அங்கீகர�
 msgid "Invalid password."
 msgstr "தவறான கடவுச்சொல்."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "LDAP பயனரை உருவாக்குதல் தோல்வியுற்றது: {error}"
@@ -9818,12 +9855,12 @@ msgstr "பயனர் நிலையை மாற்றுவதில் த
 msgid "Changing LDAP user password failed."
 msgstr "LDAP பயனர் கடவுச்சொல்லை மாற்றுவது தோல்வியடைந்தது."
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "நிர்வாகக் குழுவில் புதிய பயனரைச் சேர்ப்பதில் தோல்வி: {error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "பயனர் கணக்கு உருவாக்கப்பட்டது, நீங்கள் இப்போது உள்நுழைந்துள்ளீர்கள்"
 
@@ -9942,7 +9979,7 @@ msgid "Adding passkey failed: "
 msgstr ""
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr ""
 
@@ -10002,11 +10039,6 @@ msgstr ""
 #| msgid "Delete user"
 msgid "Delete passkey"
 msgstr "பயனரை நீக்கு"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "ரத்துசெய்"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -10080,19 +10112,19 @@ msgstr "கடவுச்சொல்லை மாற்றவும்"
 msgid "Password changed successfully."
 msgstr "கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது."
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 #, fuzzy
 #| msgid "A share with this name already exists."
 msgid "Passkey with that identifier already exists."
 msgstr "இந்த பெயருடன் ஒரு பங்கு ஏற்கனவே உள்ளது."
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 #, fuzzy
 #| msgid "Edit User"
 msgid "Edit Passkey"
 msgstr "பயனரைத் திருத்து"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr ""
 
@@ -10124,33 +10156,41 @@ msgstr ""
 msgid "Invalid key."
 msgstr "தவறான விசை."
 
-#: freedombox/modules/wireguard/forms.py:63
+#: freedombox/modules/wireguard/forms.py:64
 #, fuzzy
 #| msgid "Enter a valid username."
-msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "செல்லுபடியாகும் பயனர்பெயரை உள்ளிடவும்."
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "பொது விசை"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
 msgstr ""
-"சகாக்களின் பொது விசை. எடுத்துக்காட்டு: "
-"MCONEJFIG6+DFHG2J1NN9SNLOSE9KR0YSDPGMPJIBES =."
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr "சேவையகத்தின் இறுதிப் புள்ளி"
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
@@ -10158,11 +10198,11 @@ msgstr ""
 "\"ஐபி: துறைமுகம்\" வடிவத்தில் டொமைன் பெயர் மற்றும் துறைமுகம். எடுத்துக்காட்டு: "
 "Demo.wiregaurd.com:12912."
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "சேவையகத்தின் பொது விசை"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
@@ -10170,31 +10210,33 @@ msgstr ""
 "சேவையக ஆபரேட்டரால் வழங்கப்பட்டது, நீண்ட எழுத்துக்கள். எடுத்துக்காட்டு: "
 "MCONEJFIG6+DFHG2J1NN9SNLOSE9KR0YSDPGMPJIBES =."
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "சேவையகம் வழங்கிய கிளையன்ட் ஐபி முகவரி"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
 #, fuzzy
 #| msgid ""
 #| "IP address assigned to this machine on the VPN after connecting to the "
 #| "endpoint. This value is usually provided by the server operator. Example: "
 #| "192.168.0.10."
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 "இறுதிப் புள்ளியுடன் இணைந்த பிறகு VPN இல் இந்த கணினியில் ஒதுக்கப்பட்ட ஐபி முகவரி. இந்த "
 "மதிப்பு பொதுவாக சேவையக ஆபரேட்டரால் வழங்கப்படுகிறது. எடுத்துக்காட்டு: 192.168.0.10."
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr "இந்த இயந்திரத்தின் தனிப்பட்ட விசை"
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -10206,11 +10248,11 @@ msgstr ""
 "ஆபரேட்டர்கள் இதை வழங்க வலியுறுத்துகின்றனர். எடுத்துக்காட்டு: "
 "MCONEJFIG6+DFHG2J1NN9SNLOSE9KR0YSDPGMPJIBES =."
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr "முன் பகிரப்பட்ட விசை"
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
@@ -10220,11 +10262,11 @@ msgstr ""
 "வழங்கப்பட்டால் மட்டுமே நிரப்பவும். எடுத்துக்காட்டு: "
 "MCONEJFIG6+DFHG2J1NN9SNLOSE9KR0YSDPGMPJIBES =."
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr "வெளிச்செல்லும் அனைத்து போக்குவரத்தையும் அனுப்ப இந்த இணைப்பைப் பயன்படுத்தவும்"
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr "பொதுவாக அனைத்து போக்குவரத்தும் அனுப்பப்படும் VPN சேவைக்கு சரிபார்க்கப்படும்."
 
@@ -10236,126 +10278,163 @@ msgstr "VPN வாங்கி"
 msgid "As a Server"
 msgstr "ஒரு சேவையகமாக"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
-#, fuzzy, python-format
-#| msgid "Endpoints for this %(box_name)s:"
-msgid "Information for this %(box_name)s:"
-msgstr "இதற்கான முடிவுப்புள்ளிகள் %(box_name)s:"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
+#: freedombox/modules/wireguard/templates/wireguard.html:15
+#, python-format
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:33
+#: freedombox/modules/wireguard/templates/wireguard.html:24
 #, fuzzy
-#| msgid "Endpoint"
-msgid "Endpoint(s)"
-msgstr "முனைப்புள்ளி"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, fuzzy, python-format
-#| msgid "To %(box_name)s Ports"
-msgid "%(box_name)s VPN IP for services"
-msgstr "பெறுநர் %(box_name)s துறைமுகங்கள்"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
+#| msgid "Peers allowed to connect to this server:"
+msgid "Clients allowed to connect to this server:"
 msgstr "இந்த சேவையகத்துடன் இணைக்க சகாக்கள் அனுமதிக்கப்பட்டனர்:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr "அனுமதிக்கப்பட்ட ஐபிக்கள்"
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "IP Address"
+msgid "Client IP addresses"
+msgstr "ஐபி முகவரி"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "கடைசியாக இணைக்கப்பட்ட நேரம்"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
 msgstr "இந்த %(box_name)s உடன் இணைக்க எந்த சகாக்களும் கட்டமைக்கப்படவில்லை."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-#, fuzzy
-#| msgid "Add a new peer"
-msgid "Auto add a new peer"
-msgstr "புதிய சகாக்களைச் சேர்க்கவும்"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
-msgstr "புதிய சகாக்களைச் சேர்க்கவும்"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "கிளையன்ட் சேர்க்கவும்"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
-msgstr "அனுமதிக்கப்பட்ட கிளையன்ட் சேர்க்கவும்"
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 #, fuzzy
 #| msgid "WireGuard server started successfully."
 msgid "WireGuard server not started yet."
 msgstr "WireGuard சேவையகம் வெற்றிகரமாக தொடங்கப்பட்டது."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 msgid "Start WireGuard Server"
 msgstr "WireGuard சேவையகத்தைத் தொடங்கவும்"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "ஒரு வாடிக்கையாளராக"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr "%(box_name)s இணைக்கும் சேவையகங்கள்:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr "முனைப்புள்ளி"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "தொலை சேவையகங்களுக்கான தொடர்புகள் இன்னும் கட்டமைக்கப்படவில்லை."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr "புதிய சேவையகத்தைச் சேர்க்கவும்"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "சேவையகத்திற்கு இணைப்பைச் சேர்க்கவும்"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-msgid "IP address that will be assigned to this client"
-msgstr "இந்த கிளையண்டிற்கு ஒதுக்கப்படும் IP முகவரி"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "கிளையன்ட் சேர்க்கவும்"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+#| msgid "Private repository"
+msgid "Private Key"
+msgstr "தனியார் களஞ்சியம்"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "%(box_name)s setup"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server endpoint:"
+msgid "Server/Peer"
+msgstr "சேவையக இறுதிப்புள்ளி:"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+#, fuzzy
+#| msgid "Endpoint"
+msgid "Endpoint(s)"
+msgstr "முனைப்புள்ளி"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "(None)"
+msgid "(Use one)"
+msgstr "(இல்லை)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr "அனுமதிக்கப்பட்ட ஐபிக்கள்"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-#, fuzzy
+#, fuzzy, python-format
 #| msgid "Client public key:"
-msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
 msgstr "கிளையன்ட் பொது விசை:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
@@ -10363,69 +10442,27 @@ msgid ""
 "away from this page. Keep this information confidential."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 #, fuzzy
 #| msgid "Serving Domains"
 msgid "Using domain:"
 msgstr "பரிமாறும் களங்கள்"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 #, fuzzy
 #| msgid "Download my profile"
 msgid "Download config file"
 msgstr "எனது சுயவிவரத்தைப் பதிவிறக்கவும்"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 msgid "Show QR code"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 #, fuzzy
 #| msgid "Show connection %(name)s"
 msgid "Show config parameters"
 msgstr "இணைப்பு %(name)s"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-#, fuzzy
-#| msgid "Client public key:"
-msgid "Client Public Key"
-msgstr "கிளையன்ட் பொது விசை:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-#, fuzzy
-#| msgid "Private repository"
-msgid "Client Private Key"
-msgstr "தனியார் களஞ்சியம்"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-#, fuzzy
-#| msgid "IP Address"
-msgid "Client IP Address"
-msgstr "ஐபி முகவரி"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-#, fuzzy
-#| msgid "Current DNS Server"
-msgid "Client DNS Server"
-msgstr "தற்போதைய டிஎன்எச் சேவையகம்"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-#, fuzzy
-#| msgid "Server public key:"
-msgid "Server/Peer Public Key"
-msgstr "சேவையக பொது விசை:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-#, fuzzy
-#| msgid "Server endpoint:"
-msgid "Server/Peer Endpoint"
-msgstr "சேவையக இறுதிப்புள்ளி:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-#, fuzzy
-#| msgid "Allowed IPs"
-msgid "Server/Peer Allowed IPs"
-msgstr "அனுமதிக்கப்பட்ட ஐபிக்கள்"
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -10452,45 +10489,32 @@ msgstr ""
 "%(box_name)s இந்த கிளையண்டை இணைக்க அனுமதிக்கும். கிளையன்ட் பின்வரும் தகவலுடன் "
 "கட்டமைக்கப்பட்டுள்ளதா என்பதை உறுதிப்படுத்தவும்."
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr "கிளையன்ட் பொது விசை:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr "கிளையண்டிற்கு பயன்படுத்த ஐபி முகவரி:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr "முன் பகிரப்பட்ட விசை:"
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "சேவையக இறுதிப் புள்ளிகள்:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "சேவையக பொது விசை:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
+msgid "(Not stored on server)"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "Pre-shared key"
+msgid "Pre-shared Key"
+msgstr "முன் பகிரப்பட்ட விசை"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+#, fuzzy
+#| msgid "Data transmitted:"
+msgid "Data transmitted"
 msgstr "தரவு கடத்தப்பட்டது:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+#, fuzzy
+#| msgid "Data received:"
+msgid "Data received"
 msgstr "பெறப்பட்ட தரவு:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+#, fuzzy
+#| msgid "Latest handshake:"
+msgid "Latest handshake"
 msgstr "அண்மைக் கால ஏண்ட்சேக்:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -10508,86 +10532,106 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "சேவையக இறுதிப்புள்ளி:"
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "சேவையக பொது விசை:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr "முன் பகிரப்பட்ட விசை:"
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr "இந்த இயந்திரத்தின் பொது விசை:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+#, fuzzy
+#| msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr "இந்த இயந்திரத்தின் ஐபி முகவரி:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr ""
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr "தரவு கடத்தப்பட்டது:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr "பெறப்பட்ட தரவு:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr "அண்மைக் கால ஏண்ட்சேக்:"
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr "புதிய கிளையன்ட் சேர்க்கப்பட்டது."
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "பொது விசையுடன் கூடிய வாடிக்கையாளர் ஏற்கனவே இருக்கிறார்"
 
-#: freedombox/modules/wireguard/views.py:137
+#: freedombox/modules/wireguard/views.py:171
 #, fuzzy
 #| msgid "Client deleted."
 msgid "Client Added"
 msgstr "கிளையன்ட் நீக்கப்பட்டது."
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "அனுமதிக்கப்பட்ட கிளையன்ட்"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "புதுப்பிக்கப்பட்ட வாங்கி."
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "கிளையண்டை மாற்றவும்"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "அனுமதிக்கப்பட்ட கிளையன்ட் நீக்கு"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "கிளையன்ட் நீக்கப்பட்டது."
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "வாடிக்கையாளர் கண்டுபிடிக்கப்படவில்லை"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "புதிய சேவையகத்தைச் சேர்த்தது."
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "சேவையகத்திற்கான இணைப்பு"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "புதுப்பிக்கப்பட்ட சேவையகம்."
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
 msgstr "சேவையகத்திற்கான இணைப்பை மாற்றவும்"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
 msgstr "சேவையகத்திற்கான இணைப்பை நீக்கு"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "சேவையகம் நீக்கப்பட்டது."
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 msgid "WireGuard server started successfully."
 msgstr "WireGuard சேவையகம் வெற்றிகரமாக தொடங்கப்பட்டது."
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr "WireGuard சேவையகத்தைத் தொடங்குவதில் தோல்வி: {}"
 
@@ -11283,6 +11327,78 @@ msgstr "{app_id} ஐ நிறுவல் நீக்குவதற்கு 
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "குசராத்தி"
+
+#~ msgid "More emails"
+#~ msgstr "மேலும் மின்னஞ்சல்கள்"
+
+#~ msgid "Same mailbox"
+#~ msgstr "அதே அஞ்சல் பெட்டி"
+
+#~ msgid "Aliases"
+#~ msgstr "மாற்றுப்பெயர்கள்"
+
+#~ msgid ""
+#~ "Public key of the peer. Example: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+#~ msgstr ""
+#~ "சகாக்களின் பொது விசை. எடுத்துக்காட்டு: "
+#~ "MCONEJFIG6+DFHG2J1NN9SNLOSE9KR0YSDPGMPJIBES =."
+
+#, fuzzy, python-format
+#~| msgid "Endpoints for this %(box_name)s:"
+#~ msgid "Information for this %(box_name)s:"
+#~ msgstr "இதற்கான முடிவுப்புள்ளிகள் %(box_name)s:"
+
+#, fuzzy, python-format
+#~| msgid "To %(box_name)s Ports"
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "பெறுநர் %(box_name)s துறைமுகங்கள்"
+
+#, fuzzy
+#~| msgid "Add a new peer"
+#~ msgid "Auto add a new peer"
+#~ msgstr "புதிய சகாக்களைச் சேர்க்கவும்"
+
+#~ msgid "Add a new peer"
+#~ msgstr "புதிய சகாக்களைச் சேர்க்கவும்"
+
+#~ msgid "Add Allowed Client"
+#~ msgstr "அனுமதிக்கப்பட்ட கிளையன்ட் சேர்க்கவும்"
+
+#~ msgid "IP address that will be assigned to this client"
+#~ msgstr "இந்த கிளையண்டிற்கு ஒதுக்கப்படும் IP முகவரி"
+
+#, fuzzy
+#~| msgid "Client public key:"
+#~ msgid "Client Public Key"
+#~ msgstr "கிளையன்ட் பொது விசை:"
+
+#, fuzzy
+#~| msgid "Current DNS Server"
+#~ msgid "Client DNS Server"
+#~ msgstr "தற்போதைய டிஎன்எச் சேவையகம்"
+
+#, fuzzy
+#~| msgid "Server public key:"
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "சேவையக பொது விசை:"
+
+#, fuzzy
+#~| msgid "Allowed IPs"
+#~ msgid "Server/Peer Allowed IPs"
+#~ msgstr "அனுமதிக்கப்பட்ட ஐபிக்கள்"
+
+#~ msgid "Client public key:"
+#~ msgstr "கிளையன்ட் பொது விசை:"
+
+#~ msgid "IP address to use for client:"
+#~ msgstr "கிளையண்டிற்கு பயன்படுத்த ஐபி முகவரி:"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "சேவையக இறுதிப் புள்ளிகள்:"
+
+#~ msgid "Allowed Client"
+#~ msgstr "அனுமதிக்கப்பட்ட கிளையன்ட்"
 
 #, fuzzy
 #~| msgid "configuration failed"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Plinth\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
 "PO-Revision-Date: 2026-11-30 14:10+0000\n"
 "Last-Translator: Hosted Weblate user 54392 "
 "<hamburger2048@users.noreply.hosted.weblate.org>\n"
@@ -339,6 +339,11 @@ msgstr "存储库"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "名称"
 
@@ -508,45 +513,45 @@ msgstr "配置"
 msgid "Borg"
 msgstr ""
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
 msgstr "连接被拒绝——请确认你提供了正确的凭证并且服务器在运行。"
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "连接被拒绝"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "找不到存储库"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "加密密码不正确"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "SSH 访问被拒绝"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr "存储库的路径为空或已有备份。"
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "存储库中已存在同名存档。"
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr ""
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr ""
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr ""
 
@@ -1032,7 +1037,6 @@ msgstr "列表"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1040,9 +1044,10 @@ msgstr "列表"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "删除"
@@ -1063,7 +1068,7 @@ msgstr "管理员"
 msgid "Configuration updated."
 msgstr "配置已更新。"
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1120,7 +1125,6 @@ msgstr "DNS"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "服务器"
 
@@ -1163,7 +1167,7 @@ msgstr "刷新 IP 地址和域"
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -2082,6 +2086,9 @@ msgid "Last update"
 msgstr "最后一次更新"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 msgid "IP Addresses"
 msgstr "IP 地址"
 
@@ -2315,7 +2322,7 @@ msgstr ""
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "状态"
@@ -2381,47 +2388,35 @@ msgstr ""
 msgid "Postfix/Dovecot"
 msgstr ""
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr ""
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr ""
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "我的邮箱别名"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "主域名"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
 msgstr ""
 
-#: freedombox/modules/email/forms.py:34
+#: freedombox/modules/email/forms.py:41
 msgid "New alias (without @domain)"
 msgstr ""
 
-#: freedombox/modules/email/forms.py:41
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr ""
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr ""
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr ""
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "别名"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2454,23 +2449,57 @@ msgstr ""
 msgid "Spam control"
 msgstr ""
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "管理别名"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr ""
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add new app"
+msgid "Add new alias"
+msgstr "添加新应用"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "创建新的电子邮件别名"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr ""
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "添加"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "取消"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr ""
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "我的邮箱别名"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "用户"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3205,14 +3234,14 @@ msgstr "手册"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "获取帮助"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr ""
@@ -3220,7 +3249,7 @@ msgstr ""
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "贡献"
@@ -3508,16 +3537,23 @@ msgid ""
 "lists.debian.net\">mailing list</a>."
 msgstr ""
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "文档和 FAQ"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "关于 {box_name}"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "{box_name} 手册"
@@ -3813,6 +3849,12 @@ msgstr "Web 聊天"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "客户端"
 
@@ -4879,7 +4921,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5055,6 +5098,9 @@ msgstr "可选的值。"
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "DNS 服务器"
 
@@ -5590,15 +5636,6 @@ msgstr "编辑连接"
 #: freedombox/templates/messages.html:15
 msgid "Error:"
 msgstr "错误："
-
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr ""
 
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
@@ -8843,7 +8880,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "密码无效。"
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "创建 LDAP 用户失败：{error}"
@@ -8904,12 +8941,12 @@ msgstr "更改用户状态失败。"
 msgid "Changing LDAP user password failed."
 msgstr "更改 LDAP 用户密码失败。"
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "未能将新用户添加到管理员组：{error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "用户帐户已创建，你现在可以登录"
 
@@ -9018,7 +9055,7 @@ msgid "Adding passkey failed: "
 msgstr ""
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr ""
 
@@ -9070,11 +9107,6 @@ msgstr ""
 #: freedombox/modules/users/templates/users_passkeys.html:152
 msgid "Delete passkey"
 msgstr "删除 passkey"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "取消"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -9144,15 +9176,15 @@ msgstr "更改密码"
 msgid "Password changed successfully."
 msgstr "已成功更改密码。"
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 msgid "Passkey with that identifier already exists."
 msgstr "已存在该标识符的 Passkey。"
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 msgid "Edit Passkey"
 msgstr "编辑 Passkey"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr ""
 
@@ -9179,62 +9211,76 @@ msgstr ""
 msgid "Invalid key."
 msgstr "无效的密钥。"
 
-#: freedombox/modules/wireguard/forms.py:63
-msgid "Not a valid IP address."
+#: freedombox/modules/wireguard/forms.py:64
+#, fuzzy
+#| msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "不是有效的 IP 地址。"
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "公钥"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "服务器的公钥"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "服务器提供的客户端 IP 地址"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -9242,22 +9288,22 @@ msgid ""
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs=."
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr ""
 
@@ -9269,116 +9315,157 @@ msgstr "VPN 客户端"
 msgid "As a Server"
 msgstr "作为服务器"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
+#: freedombox/modules/wireguard/templates/wireguard.html:15
 #, python-format
-msgid "Information for this %(box_name)s:"
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
+#: freedombox/modules/wireguard/templates/wireguard.html:24
+msgid "Clients allowed to connect to this server:"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr ""
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "Client IP Address"
+msgid "Client IP addresses"
+msgstr "客户端 IP 地址"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:33
-msgid "Endpoint(s)"
-msgstr "端点"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, python-format
-msgid "%(box_name)s VPN IP for services"
-msgstr "服务的 %(box_name)s VPN IP"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "上次连接时间"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-msgid "Auto add a new peer"
-msgstr "自动添加新对端"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "添加客户端"
+
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 msgid "WireGuard server not started yet."
 msgstr "WireGuard 服务器还未启动。"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 msgid "Start WireGuard Server"
 msgstr "启动 WireGuard 服务器"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "作为客户端"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "尚未配置到远程服务器的连接。"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "添加到服务器的连接"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-msgid "IP address that will be assigned to this client"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "添加客户端"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+#| msgid "Client Private Key"
+msgid "Private Key"
+msgstr "客户端私钥"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "%(box_name)s 安装程序"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server/Peer Endpoint"
+msgid "Server/Peer"
+msgstr "服务器/对端端点"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+msgid "Endpoint(s)"
+msgstr "端点"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "(None)"
+msgid "(Use one)"
+msgstr "(无)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-msgid "New client added with public key:"
+#, fuzzy, python-format
+#| msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
 msgstr "添加了以下公钥的新客户端："
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
@@ -9386,49 +9473,21 @@ msgid ""
 "away from this page. Keep this information confidential."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 msgid "Using domain:"
 msgstr "使用域名："
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 msgid "Download config file"
 msgstr "下载配置文件"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 msgid "Show QR code"
 msgstr "显示二维码"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 msgid "Show config parameters"
 msgstr "显示配置参数"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-msgid "Client Public Key"
-msgstr "客户端公钥"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-msgid "Client Private Key"
-msgstr "客户端私钥"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-msgid "Client IP Address"
-msgstr "客户端 IP 地址"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-msgid "Client DNS Server"
-msgstr "客户端 DNS 服务器"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-msgid "Server/Peer Public Key"
-msgstr "服务器/对端公钥"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-msgid "Server/Peer Endpoint"
-msgstr "服务器/对端端点"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-msgid "Server/Peer Allowed IPs"
-msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -9453,45 +9512,26 @@ msgid ""
 "is configured with the following information."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr ""
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "服务器端点："
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "服务器公钥："
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
+msgid "(Not stored on server)"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "shared"
+msgid "Pre-shared Key"
+msgstr "共享"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+msgid "Data transmitted"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+msgid "Data received"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+msgid "Latest handshake"
 msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -9506,84 +9546,102 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "服务器端点："
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "服务器公钥："
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr ""
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr ""
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr ""
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr ""
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "已存在有公钥的客户端"
 
-#: freedombox/modules/wireguard/views.py:137
+#: freedombox/modules/wireguard/views.py:171
 msgid "Client Added"
 msgstr "已添加客户端"
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "允许的客户端"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "已更新客户端。"
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "更改客户端"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "删除允许的客户端"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "客户端已删除。"
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "未找到客户端"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "添加新服务器。"
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "连接到服务器"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "已更新服务器。"
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
 msgstr "修改到服务器的连接"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
 msgstr "删除与服务器的连接"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "服务器已删除。"
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 msgid "WireGuard server started successfully."
 msgstr "WireGuard 服务器启动成功。"
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr ""
 
@@ -10218,6 +10276,31 @@ msgstr ""
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "古吉拉特语"
+
+#~ msgid "Aliases"
+#~ msgstr "别名"
+
+#, python-format
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "服务的 %(box_name)s VPN IP"
+
+#~ msgid "Auto add a new peer"
+#~ msgstr "自动添加新对端"
+
+#~ msgid "Client Public Key"
+#~ msgstr "客户端公钥"
+
+#~ msgid "Client DNS Server"
+#~ msgstr "客户端 DNS 服务器"
+
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "服务器/对端公钥"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "服务器端点："
+
+#~ msgid "Allowed Client"
+#~ msgstr "允许的客户端"
 
 #~ msgid "Important:"
 #~ msgstr "重要："

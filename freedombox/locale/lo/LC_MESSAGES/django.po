@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
 "PO-Revision-Date: 2026-08-28 05:51+0000\n"
 "Last-Translator: Bone NI <bounkirdni@gmail.com>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/freedombox/"
@@ -345,6 +345,11 @@ msgstr "ຄັງເກັບຂໍ້ມູນ"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "ຊື່"
 
@@ -516,46 +521,46 @@ msgstr "ການຕັ້ງຄ່າ"
 msgid "Borg"
 msgstr "Borg"
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
 msgstr ""
 "ການເຊື່ອມຕໍ່ຖືກປະຕິເສດ - ກະລຸນາກວດສອບວ່າຂໍ້ມູນການຢືນຢັນຕົວຕົນຖືກຕ້ອງ ແລະ ເຊີເວີກຳລັງເຮັດວຽກຢູ່."
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "ການເຊື່ອມຕໍ່ຖືກປະຕິເສດ"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "ບໍ່ພົບຄັງເກັບຂໍ້ມູນ"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "ຂໍ້ຄວາມລັບສຳລັບການເຂົ້າລະຫັດບໍ່ຖືກຕ້ອງ"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "ການເຂົ້າເຖິງ SSH ຖືກປະຕິເສດ"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr "ເສັ້ນທາງຄັງເກັບຂໍ້ມູນບໍ່ແມ່ນຄ່າວ່າງ ແລະ ບໍ່ແມ່ນຄັງເກັບຂໍ້ມູນສຳຮອງທີ່ມີຢູ່ແລ້ວ."
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "ມີໄຟລ໌ສຳຮອງທີ່ມີຊື່ນີ້ຢູ່ໃນຄັງເກັບຂໍ້ມູນແລ້ວ."
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr "ບໍ່ພົບໄຟລ໌ສຳຮອງທີ່ມີຊື່ທີ່ລະບຸຢູ່ໃນຄັງເກັບຂໍ້ມູນ."
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr "ລະບົບສຳຮອງຂໍ້ມູນກຳລັງເຮັດວຽກອື່ນຢູ່."
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr "ພື້ນທີ່ຫວ່າງໃນດິສກ໌ ຫຼື ບ່ອນເກັບຂໍ້ມູນທາງໄກບໍ່ພຽງພໍ."
 
@@ -1051,7 +1056,6 @@ msgstr "ລາຍການ"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1059,9 +1063,10 @@ msgstr "ລາຍການ"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "ລຶບ"
@@ -1082,7 +1087,7 @@ msgstr "ແອັດມິນ"
 msgid "Configuration updated."
 msgstr "ອັບເດດການຕັ້ງຄ່າແລ້ວ."
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1139,7 +1144,6 @@ msgstr "DNS"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "ເຊີເວີ"
 
@@ -1182,7 +1186,7 @@ msgstr "ຣີເຟຣຊ ທີ່ຢູ່ IP ແລະ ໂດເມນ"
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -2115,6 +2119,9 @@ msgid "Last update"
 msgstr "ອັບເດດຫຼ້າສຸດ"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 msgid "IP Addresses"
 msgstr "ທີ່ຢູ່ IP"
 
@@ -2350,7 +2357,7 @@ msgstr "XMPP"
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "ສະຖານະ"
@@ -2428,47 +2435,35 @@ msgstr "ໃນລະຫວ່າງການຕິດຕັ້ງ, ເຊີເ�
 msgid "Postfix/Dovecot"
 msgstr "Postfix/Dovecot"
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr "ອີເມລເພີ່ມເຕີມ"
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr "ກ່ອງຈົດໝາຍດຽວກັນ"
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "ຊື່ແຝງອີເມລຂອງຂ້ອຍ"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "ໂດເມນຫຼັກ"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
 msgstr "ລະບົບຈະຮັບເມລສໍາລັບທຸກໂດເມນທີ່ຕັ້ງຄ່າໄວ້ໃນລະບົບ. ໃຫ້ເລືອກໂດເມນທີ່ສໍາຄັນທີ່ສຸດຈາກລາຍຊື່ເຫຼົ່ານີ້."
 
-#: freedombox/modules/email/forms.py:34
+#: freedombox/modules/email/forms.py:41
 msgid "New alias (without @domain)"
 msgstr "ຊື່ແຝງໃໝ່ (ບໍ່ຕ້ອງໃສ່ @domain)"
 
-#: freedombox/modules/email/forms.py:41
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr "ມີຕົວອັກສອນທີ່ບໍ່ຖືກຕ້ອງ"
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr "ຕ້ອງເລີ່ມຕົ້ນ ແລະ ລົງທ້າຍດ້ວຍ a-z ຫຼື 0-9"
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr "ບໍ່ສາມາດເປັນຕົວເລກລ້ວນໆ"
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "ຊື່ແຝງທັງໝົດ"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2501,23 +2496,57 @@ msgstr "IMAP"
 msgid "Spam control"
 msgstr "ການຄວບຄຸມສະແປມ"
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "ຈັດການຊື່ແຝງ"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr "ທ່ານຍັງບໍ່ມີຊື່ແຝງອີເມລ."
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add new app"
+msgid "Add new alias"
+msgstr "ເພີ່ມແອັບໃໝ່"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "ສ້າງຊື່ແຝງອີເມລໃໝ່"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr "ປິດ"
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "ເພີ່ມ"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "ຍົກເລີກ"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr "ທ່ານຍັງບໍ່ມີຊື່ແຝງອີເມລ."
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "ຊື່ແຝງອີເມລຂອງຂ້ອຍ"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "ຜູ້ໃຊ້"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3306,14 +3335,14 @@ msgstr "ຄູ່ມືການໃຊ້ງານ"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "ຂໍຄວາມຊ່ວຍເຫຼືອ"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr "ສົ່ງຄຳຄິດເຫັນ"
@@ -3321,7 +3350,7 @@ msgstr "ສົ່ງຄຳຄິດເຫັນ"
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "ມີສ່ວນຮ່ວມ"
@@ -3647,16 +3676,23 @@ msgstr ""
 "ສົ່ງອີເມວຫາ <a href=\"mailto:freedombox-discuss@alioth-"
 "lists.debian.net\">ລາຍຊື່ຜູ້ຮັບອີເມວ</a> ຂອງພວກເຮົາ."
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "ເອກະສານປະກອບ ແລະ ຄຳຖາມທີ່ພົບເລື້ອຍ"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "ກ່ຽວກັບ {box_name}"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "ຄູ່ມື {box_name}"
@@ -3982,6 +4018,12 @@ msgstr "ເວັບແຊັດ"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "ໄຄລແອນ"
 
@@ -5155,7 +5197,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5335,6 +5378,9 @@ msgstr "ທາງເລືອກ."
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "DNS ເຊີເວີ"
 
@@ -5920,15 +5966,6 @@ msgstr "ແກ້ໄຂການເຊື່ອມຕໍ່"
 #: freedombox/templates/messages.html:15
 msgid "Error:"
 msgstr "ຂໍ້ຜິດພາດ:"
-
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr "ປິດ"
 
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
@@ -9417,7 +9454,7 @@ msgstr "ປ້ອນລະຫັດຜ່ານຂອງຜູ້ໃຊ້ \"{us
 msgid "Invalid password."
 msgstr "ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "ການສ້າງຜູ້ໃຊ້ LDAP ຫຼົ້ມເຫຼວ: {error}"
@@ -9480,12 +9517,12 @@ msgstr "ປ່ຽນສະຖານະຜູ້ໃຊ້ບໍ່ສຳເລັ
 msgid "Changing LDAP user password failed."
 msgstr "ປ່ຽນລະຫັດຜ່ານຜູ້ໃຊ້ LDAP ບໍ່ສຳເລັດ."
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "ບໍ່ສາມາດເພີ່ມຜູ້ໃຊ້ໃໝ່ເຂົ້າໃນກຸ່ມ admin ໄດ້: {error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "ສ້າງບັນຊີຜູ້ໃຊ້ສຳເລັດແລ້ວ, ທ່ານໄດ້ເຂົ້າສູ່ລະບົບແລ້ວ"
 
@@ -9598,7 +9635,7 @@ msgid "Adding passkey failed: "
 msgstr "ການເພີ່ມ passkey ຫຼົ້ມເຫຼວ: "
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr "Passkeys"
 
@@ -9656,11 +9693,6 @@ msgstr "ທ່ານຈຳເປັນຕ້ອງມີອຸປະກອນຂ
 #: freedombox/modules/users/templates/users_passkeys.html:152
 msgid "Delete passkey"
 msgstr "ລຶບ passkey"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "ຍົກເລີກ"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -9733,15 +9765,15 @@ msgstr "ປ່ຽນລະຫັດຜ່ານ"
 msgid "Password changed successfully."
 msgstr "ປ່ຽນລະຫັດຜ່ານສຳເລັດແລ້ວ."
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 msgid "Passkey with that identifier already exists."
 msgstr "ມີ Passkey ທີ່ໃຊ້ລະຫັດລະບຸຕົວຕົນນີ້ຢູ່ແລ້ວ."
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 msgid "Edit Passkey"
 msgstr "ແກ້ໄຂ Passkey"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr "Passkey ທີ່ໃຊ້ຍັງບໍ່ຖືກຮູ້ຈັກ."
 
@@ -9772,67 +9804,86 @@ msgstr ""
 msgid "Invalid key."
 msgstr "ຄີ (key) ບໍ່ຖືກຕ້ອງ."
 
-#: freedombox/modules/wireguard/forms.py:63
-msgid "Not a valid IP address."
+#: freedombox/modules/wireguard/forms.py:64
+#, fuzzy
+#| msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "ທີ່ຢູ່ IP ບໍ່ຖືກຕ້ອງ."
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "Public Key"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
 msgstr ""
-"Public key ຂອງຄູ່ເຊື່ອມຕໍ່ (peer). ຕົວຢ່າງ: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr "Endpoint ຂອງເຊີເວີ"
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
 msgstr "ຊື່ໂດເມນ ແລະ ພອດ ໃນຮູບແບບ \"ip:port\". ຕົວຢ່າງ: demo.wireguard.com:12912 ."
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "Public key ຂອງເຊີເວີ"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 msgstr "ໄດ້ມາຈາກຜູ້ດູແລເຊີເວີ. ຕົວຢ່າງ: MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "ທີ່ຢູ່ IP ຂອງຕົວໃຊ້ງານທີ່ເຊີເວີກຳນົດໃຫ້"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
+#, fuzzy
+#| msgid ""
+#| "IP address assigned to this machine on the VPN after connecting to the "
+#| "endpoint. This value is usually provided by the server operator. Example: "
+#| "192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
+#| "specify the network. This will allow reaching machines in the network. "
+#| "Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 "ທີ່ຢູ່ IP ທີ່ຖືກກຳນົດໃຫ້ເຄື່ອງນີ້ໃນເຄືອຂ່າຍ VPN ຫຼັງຈາກເຊື່ອມຕໍ່ແລ້ວ. ປົກກະຕິແລ້ວຈະໄດ້ມາຈາກຜູ້ດູແລເຊີເວີ. "
 "ຕົວຢ່າງ: 192.168.0.10 ຫຼື 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. ທ່ານຍັງສາມາດລະບຸ "
 "ເຄືອຂ່າຍ (network) ເພື່ອໃຫ້ເຂົ້າເຖິງເຄື່ອງອື່ນໃນເຄືອຂ່າຍໄດ້ ເຊັ່ນ 10.68.12.43/24."
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr "Private key ຂອງເຄື່ອງນີ້"
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -9843,22 +9894,22 @@ msgstr ""
 "ແຕ່ຜູ້ດູແລເຊີເວີບາງຄົນອາດຈະເປັນຄົນກຳນົດໃຫ້. ຕົວຢ່າງ: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr "Pre-shared key"
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs=."
 msgstr "ບໍ່ບັງຄັບ. ແມ່ນຄີລັບທີ່ເຊີເວີໃຫ້ມາເພື່ອເພີ່ມຄວາມປອດໄພອີກຊັ້ນໜຶ່ງ. ປ້ອນຂໍ້ມູນຫາກໄດ້ຮັບມາເທົ່ານັ້ນ."
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr "ໃຊ້ການເຊື່ອມຕໍ່ນີ້ສຳລັບການສົ່ງຂໍ້ມູນອອກທັງໝົດ"
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr "ປົກກະຕິແລ້ວຈະເລືອກສຳລັບບໍລິການ VPN ທີ່ຕ້ອງການໃຫ້ສົ່ງຂໍ້ມູນທັງໝົດຜ່ານນັ້ນ."
 
@@ -9870,118 +9921,159 @@ msgstr "ຕົວໃຊ້ງານ VPN"
 msgid "As a Server"
 msgstr "ໃນຖານະເຊີເວີ"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
+#: freedombox/modules/wireguard/templates/wireguard.html:15
 #, python-format
-msgid "Information for this %(box_name)s:"
-msgstr "ຂໍ້ມູນສຳລັບ %(box_name)s ນີ້:"
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
-msgstr "ຄຸນສົມບັດ"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr "ຄ່າ"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:33
-msgid "Endpoint(s)"
-msgstr "Endpoint(s)"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, python-format
-msgid "%(box_name)s VPN IP for services"
-msgstr "%(box_name)s VPN IP ສຳລັບບໍລິການຕ່າງໆ"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr "Peers (ຜູ້ເຊື່ອມຕໍ່)"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
+#: freedombox/modules/wireguard/templates/wireguard.html:24
+#, fuzzy
+#| msgid "Peers allowed to connect to this server:"
+msgid "Clients allowed to connect to this server:"
 msgstr "Peers ທີ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຊື່ອມຕໍ່ກັບເຊີເວີນີ້:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr "IPs ທີ່ອະນຸຍາດ"
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "IP Address"
+msgid "Client IP addresses"
+msgstr "ທີ່ຢູ່ IP"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "ເວລາເຊື່ອມຕໍ່ຫຼ້າສຸດ"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
 msgstr "ຍັງບໍ່ທັນມີການຕັ້ງຄ່າ peers ເພື່ອເຊື່ອມຕໍ່ກັບ %(box_name)s ນີ້."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-msgid "Auto add a new peer"
-msgstr "ເພີ່ມ peer ໃໝ່ແບບອັດຕະໂນມັດ"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
-msgstr "ເພີ່ມຕົວໃຊ້ງານແບບອັດຕະໂນມັດ"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "ເພີ່ມຕົວໃຊ້ງານ"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
-msgstr "ເພີ່ມ peer ໃໝ່"
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
-msgstr "ເພີ່ມຕົວໃຊ້ງານທີ່ໄດ້ຮັບອະນຸຍາດ"
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 msgid "WireGuard server not started yet."
 msgstr "ເຊີເວີ WireGuard ຍັງບໍ່ໄດ້ເລີ່ມເຮັດວຽກ."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 msgid "Start WireGuard Server"
 msgstr "ເລີ່ມເຊີເວີ WireGuard"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "ໃນຖານະຕົວໃຊ້ງານ (Client)"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr "ເຊີເວີທີ່ %(box_name)s ຈະເຊື່ອມຕໍ່ໄປຫາ:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr "Endpoint"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "ຍັງບໍ່ທັນມີການຕັ້ງຄ່າການເຊື່ອມຕໍ່ກັບເຊີເວີທາງໄກ."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr "ເພີ່ມເຊີເວີໃໝ່"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "ເພີ່ມການເຊື່ອມຕໍ່ກັບເຊີເວີ"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-msgid "IP address that will be assigned to this client"
-msgstr "ທີ່ຢູ່ IP ທີ່ຈະຖືກກຳນົດໃຫ້ຕົວໃຊ້ງານນີ້"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "ເພີ່ມຕົວໃຊ້ງານ"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+#| msgid "Private Key"
+msgid "Private Key"
+msgstr "Private Key"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "ການຕັ້ງຄ່າ %(box_name)s"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server endpoint:"
+msgid "Server/Peer"
+msgstr "Endpoint ຂອງເຊີເວີ:"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+msgid "Endpoint(s)"
+msgstr "Endpoint(s)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "(None)"
+msgid "(Use one)"
+msgstr "(ບໍ່ມີ)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr "IPs ທີ່ອະນຸຍາດ"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-#, fuzzy
+#, fuzzy, python-format
 #| msgid "Client public key:"
-msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
 msgstr "Public key ຂອງຕົວໃຊ້ງານ:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
@@ -9989,69 +10081,27 @@ msgid ""
 "away from this page. Keep this information confidential."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 #, fuzzy
 #| msgid "Serving Domains"
 msgid "Using domain:"
 msgstr "ໂດເມນທີ່ໃຫ້ບໍລິການ"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 msgid "Download config file"
 msgstr "ດາວໂຫລດໄຟລ໌ຕັ້ງຄ່າ"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 #, fuzzy
 #| msgid "Show QR Code"
 msgid "Show QR code"
 msgstr "ສະແດງ QR Code"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 #, fuzzy
 #| msgid "Show connection %(name)s"
 msgid "Show config parameters"
 msgstr "ສະແດງການເຊື່ອມຕໍ່ %(name)s"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-#, fuzzy
-#| msgid "Client public key:"
-msgid "Client Public Key"
-msgstr "Public key ຂອງຕົວໃຊ້ງານ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-#, fuzzy
-#| msgid "Private Key"
-msgid "Client Private Key"
-msgstr "Private Key"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-#, fuzzy
-#| msgid "IP Address"
-msgid "Client IP Address"
-msgstr "ທີ່ຢູ່ IP"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-#, fuzzy
-#| msgid "Current DNS Server"
-msgid "Client DNS Server"
-msgstr "DNS ເຊີເວີ ປັດຈຸບັນ"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-#, fuzzy
-#| msgid "Server public key:"
-msgid "Server/Peer Public Key"
-msgstr "Public key ຂອງເຊີເວີ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-#, fuzzy
-#| msgid "Server endpoint:"
-msgid "Server/Peer Endpoint"
-msgstr "Endpoint ຂອງເຊີເວີ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-#, fuzzy
-#| msgid "Allowed IPs"
-msgid "Server/Peer Allowed IPs"
-msgstr "IPs ທີ່ອະນຸຍາດ"
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -10078,45 +10128,32 @@ msgstr ""
 "%(box_name)s ຈະອະນຸຍາດໃຫ້ຕົວໃຊ້ງານນີ້ເຊື່ອມຕໍ່ເຂົ້າມາໄດ້. ກະລຸນາໃຫ້ແນ່ໃຈວ່າ "
 "ຕົວໃຊ້ງານໄດ້ຖືກຕັ້ງຄ່າດ້ວຍຂໍ້ມູນຕໍ່ໄປນີ້."
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr "Public key ຂອງຕົວໃຊ້ງານ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr "ທີ່ຢູ່ IP ທີ່ຈະໃຊ້ສຳລັບຕົວໃຊ້ງານ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr "Pre-shared key:"
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "Endpoints ຂອງເຊີເວີ:"
+msgid "(Not stored on server)"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "Public key ຂອງເຊີເວີ:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "Pre-shared key"
+msgid "Pre-shared Key"
+msgstr "Pre-shared key"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
-msgstr "ທີ່ຢູ່ VPN IP ຂອງເຊີເວີ ສຳລັບບໍລິການຕ່າງໆ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+#, fuzzy
+#| msgid "Data transmitted:"
+msgid "Data transmitted"
 msgstr "ຂໍ້ມູນທີ່ສົ່ງອອກ:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+#, fuzzy
+#| msgid "Data received:"
+msgid "Data received"
 msgstr "ຂໍ້ມູນທີ່ໄດ້ຮັບ:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+#, fuzzy
+#| msgid "Latest handshake:"
+msgid "Latest handshake"
 msgstr "ການທັກທາຍ (Handshake) ຫຼ້າສຸດ:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -10133,86 +10170,106 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "Endpoint ຂອງເຊີເວີ:"
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "Public key ຂອງເຊີເວີ:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr "Pre-shared key:"
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr "Public key ຂອງເຄື່ອງນີ້:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+#, fuzzy
+#| msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr "ທີ່ຢູ່ IP ຂອງເຄື່ອງນີ້:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr "ຂໍ້ມູນຂາອອກທັງໝົດຈະຖືກສົ່ງຜ່ານການເຊື່ອມຕໍ່ນີ້:"
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr "ຂໍ້ມູນທີ່ສົ່ງອອກ:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr "ຂໍ້ມູນທີ່ໄດ້ຮັບ:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr "ການທັກທາຍ (Handshake) ຫຼ້າສຸດ:"
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr "ເພີ່ມຕົວໃຊ້ງານໃໝ່ແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "ມີຕົວໃຊ້ງານທີ່ໃຊ້ Public key ນີ້ຢູ່ແລ້ວ"
 
-#: freedombox/modules/wireguard/views.py:137
+#: freedombox/modules/wireguard/views.py:171
 #, fuzzy
 #| msgid "Client deleted."
 msgid "Client Added"
 msgstr "ລຶບຕົວໃຊ້ງານແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "ຕົວໃຊ້ງານທີ່ໄດ້ຮັບອະນຸຍາດ"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "ອັບອັບເດດຕົວໃຊ້ງານແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "ແກ້ໄຂຕົວໃຊ້ງານ"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "ລຶບຕົວໃຊ້ງານທີ່ໄດ້ຮັບອະນຸຍາດ"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "ລຶບຕົວໃຊ້ງານແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "ບໍ່ພົບຕົວໃຊ້ງານ"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "ເພີ່ມເຊີເວີໃໝ່ແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "ການເຊື່ອມຕໍ່ກັບເຊີເວີ"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "ອັບອັບເດດເຊີເວີແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
 msgstr "ແກ້ໄຂການເຊື່ອມຕໍ່ກັບເຊີເວີ"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
 msgstr "ລຶບການເຊື່ອມຕໍ່ກັບເຊີເວີ"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "ລຶບເຊີເວີແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 msgid "WireGuard server started successfully."
 msgstr "ເລີ່ມເຊີເວີ WireGuard ສຳເລັດແລ້ວ."
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr "ບໍ່ສາມາດເລີ່ມເຊີເວີ WireGuard ໄດ້: {}"
 
@@ -10880,6 +10937,89 @@ msgstr "ກ່ອນການຖອນການຕິດຕັ້ງ {app_id}"
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "ພາສາກຸດຊະຣາດ"
+
+#~ msgid "More emails"
+#~ msgstr "ອີເມລເພີ່ມເຕີມ"
+
+#~ msgid "Same mailbox"
+#~ msgstr "ກ່ອງຈົດໝາຍດຽວກັນ"
+
+#~ msgid "Aliases"
+#~ msgstr "ຊື່ແຝງທັງໝົດ"
+
+#~ msgid ""
+#~ "Public key of the peer. Example: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+#~ msgstr ""
+#~ "Public key ຂອງຄູ່ເຊື່ອມຕໍ່ (peer). ຕົວຢ່າງ: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+
+#, python-format
+#~ msgid "Information for this %(box_name)s:"
+#~ msgstr "ຂໍ້ມູນສຳລັບ %(box_name)s ນີ້:"
+
+#~ msgid "Property"
+#~ msgstr "ຄຸນສົມບັດ"
+
+#~ msgid "Value"
+#~ msgstr "ຄ່າ"
+
+#, python-format
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "%(box_name)s VPN IP ສຳລັບບໍລິການຕ່າງໆ"
+
+#~ msgid "Peers"
+#~ msgstr "Peers (ຜູ້ເຊື່ອມຕໍ່)"
+
+#~ msgid "Auto add a new peer"
+#~ msgstr "ເພີ່ມ peer ໃໝ່ແບບອັດຕະໂນມັດ"
+
+#~ msgid "Add Client Automatically"
+#~ msgstr "ເພີ່ມຕົວໃຊ້ງານແບບອັດຕະໂນມັດ"
+
+#~ msgid "Add a new peer"
+#~ msgstr "ເພີ່ມ peer ໃໝ່"
+
+#~ msgid "Add Allowed Client"
+#~ msgstr "ເພີ່ມຕົວໃຊ້ງານທີ່ໄດ້ຮັບອະນຸຍາດ"
+
+#~ msgid "IP address that will be assigned to this client"
+#~ msgstr "ທີ່ຢູ່ IP ທີ່ຈະຖືກກຳນົດໃຫ້ຕົວໃຊ້ງານນີ້"
+
+#, fuzzy
+#~| msgid "Client public key:"
+#~ msgid "Client Public Key"
+#~ msgstr "Public key ຂອງຕົວໃຊ້ງານ:"
+
+#, fuzzy
+#~| msgid "Current DNS Server"
+#~ msgid "Client DNS Server"
+#~ msgstr "DNS ເຊີເວີ ປັດຈຸບັນ"
+
+#, fuzzy
+#~| msgid "Server public key:"
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "Public key ຂອງເຊີເວີ:"
+
+#, fuzzy
+#~| msgid "Allowed IPs"
+#~ msgid "Server/Peer Allowed IPs"
+#~ msgstr "IPs ທີ່ອະນຸຍາດ"
+
+#~ msgid "Client public key:"
+#~ msgstr "Public key ຂອງຕົວໃຊ້ງານ:"
+
+#~ msgid "IP address to use for client:"
+#~ msgstr "ທີ່ຢູ່ IP ທີ່ຈະໃຊ້ສຳລັບຕົວໃຊ້ງານ:"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "Endpoints ຂອງເຊີເວີ:"
+
+#~ msgid "Server VPN IP address for services:"
+#~ msgstr "ທີ່ຢູ່ VPN IP ຂອງເຊີເວີ ສຳລັບບໍລິການຕ່າງໆ:"
+
+#~ msgid "Allowed Client"
+#~ msgstr "ຕົວໃຊ້ງານທີ່ໄດ້ຮັບອະນຸຍາດ"
 
 #~ msgid "Click to reveal"
 #~ msgstr "ຄລິກເພື່ອສະແດງຂໍ້ມູນ"

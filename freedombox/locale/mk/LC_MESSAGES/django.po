@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
 "PO-Revision-Date: 2026-11-30 14:10+0000\n"
 "Last-Translator: stojkovskistefan <stefanstojkovski@gmail.com>\n"
 "Language-Team: Macedonian <https://hosted.weblate.org/projects/freedombox/"
@@ -354,6 +354,11 @@ msgstr "Складиште"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "Име"
 
@@ -530,7 +535,7 @@ msgstr "Конфигурација"
 msgid "Borg"
 msgstr "Borg"
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
@@ -538,41 +543,41 @@ msgstr ""
 "Поврзувањето е одбиено. Проверете дали сте внеле точни акредитиви и дали "
 "серверот работи."
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "Поврзувањето е одбиено"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "Складиштето не е пронајдено"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "Неточна фраза-лозинка за шифрирање"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "SSH пристапот е одбиен"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr ""
 "Патеката до складиштето ниту е празна ниту е постоечко складиште за резервни "
 "копии."
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "Архива со даденото име веќе постои во складиштето."
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr "Архивата со даденото име не е пронајдена во складиштето."
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr "Системот за резервни копии е зафатен со друга операција."
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr "Нема доволно простор на дискот или на далечинската локација."
 
@@ -1077,7 +1082,6 @@ msgstr "Прикажување"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1085,9 +1089,10 @@ msgstr "Прикажување"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "Бришење"
@@ -1108,7 +1113,7 @@ msgstr "Администрирање"
 msgid "Configuration updated."
 msgstr "Конфигурацијата е ажурирана."
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1169,7 +1174,6 @@ msgstr "DNS"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "Сервер"
 
@@ -1212,7 +1216,7 @@ msgstr "Освежи ги IP адресата и домените"
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -1584,9 +1588,9 @@ msgid ""
 "href=\"{ms_url}\">Matrix Synapse</a> or <a href=\"{e_url}\">ejabberd</a> "
 "need to be configured with the details provided here."
 msgstr ""
-"Не е наменет за директно користење од корисниците. Серверите како <a href=\""
-"{ms_url}\">Matrix Synapse</a> или <a href=\"{e_url}\">ejabberd</a> треба да "
-"се конфигурираат со деталите дадени тука."
+"Не е наменет за директно користење од корисниците. Серверите како <a "
+"href=\"{ms_url}\">Matrix Synapse</a> или <a href=\"{e_url}\">ejabberd</a> "
+"треба да се конфигурираат со деталите дадени тука."
 
 #: freedombox/modules/coturn/__init__.py:54
 msgid "Coturn"
@@ -1970,10 +1974,11 @@ msgid ""
 "use a subdomain, add it as a static domain in the Names app."
 msgstr ""
 "Ако барате бесплатна сметка за динамички DNS, бесплатен GnuDIP сервис може "
-"да најдете на <a href=\"https://ddns.freedombox.org\" target=\"_blank\">"
-"ddns.freedombox.org</a>. Со овој сервис добивате и неограничени поддомени "
-"(со овозможена опција за џокер-знаци во поставките на сметката). За да "
-"користите поддомен, додајте го како статички домен во апликацијата Имиња."
+"да најдете на <a href=\"https://ddns.freedombox.org\" "
+"target=\"_blank\">ddns.freedombox.org</a>. Со овој сервис добивате и "
+"неограничени поддомени (со овозможена опција за џокер-знаци во поставките на "
+"сметката). За да користите поддомен, додајте го како статички домен во "
+"апликацијата Имиња."
 
 #: freedombox/modules/dynamicdns/__init__.py:47
 msgid ""
@@ -2183,6 +2188,9 @@ msgid "Last update"
 msgstr "Последно ажурирање"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 msgid "IP Addresses"
 msgstr "IP адреси"
 
@@ -2426,7 +2434,7 @@ msgstr "XMPP"
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "Статус"
@@ -2440,8 +2448,8 @@ msgid ""
 msgstr ""
 "Доменот на Вашиот XMPP сервер е поставен на <b>%(domain_name)s</b>. "
 "Корисничките ID ќе изгледаат како <i>username@%(domain_name)s</i>. Доменот "
-"можете да го поставите на системската страница <a href=\"%(names_url)s\">"
-"Сервиси за имиња</a>."
+"можете да го поставите на системската страница <a "
+"href=\"%(names_url)s\">Сервиси за имиња</a>."
 
 #: freedombox/modules/ejabberd/templates/ejabberd.html:29
 #, python-format
@@ -2511,23 +2519,11 @@ msgstr ""
 msgid "Postfix/Dovecot"
 msgstr "Postfix/Dovecot"
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr "Повеќе адреси за е-пошта"
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr "Исто поштенско сандаче"
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "Мои алијаси за е-пошта"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "Главен домен"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
@@ -2535,25 +2531,25 @@ msgstr ""
 "Пошта се прима за сите домени конфигурирани во системот. Од нив изберете го "
 "најважниот."
 
-#: freedombox/modules/email/forms.py:34
+#: freedombox/modules/email/forms.py:41
 msgid "New alias (without @domain)"
 msgstr "Нов алијас (без @домен)"
 
-#: freedombox/modules/email/forms.py:41
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr "Содржи недозволени знаци"
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr "Мора да почнува и завршува со a-z или 0-9"
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr "Не може да биде број"
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "Алијаси"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2586,23 +2582,57 @@ msgstr "IMAP"
 msgid "Spam control"
 msgstr "Контрола на спам"
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "Управувај со алијаси"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr "Немате алијаси за е-пошта."
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add new app"
+msgid "Add new alias"
+msgstr "Додај нова апликација"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "Создај нов алијас за е-пошта"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr "Затвори"
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "Додај"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "Откажи"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr "Немате алијаси за е-пошта."
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "Мои алијаси за е-пошта"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "Корисници"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3134,8 +3164,9 @@ msgid ""
 "Review and setup <a href=\"%(networks_url)s\" target=\"_blank\">network "
 "connections</a>. Change the default Wi-Fi password, if applicable."
 msgstr ""
-"Прегледајте ги и поставете ги <a href=\"%(networks_url)s\" target=\"_blank\">"
-"мрежните врски</a>. Ако е применливо, сменете ја стандардната Wi-Fi лозинка."
+"Прегледајте ги и поставете ги <a href=\"%(networks_url)s\" "
+"target=\"_blank\">мрежните врски</a>. Ако е применливо, сменете ја "
+"стандардната Wi-Fi лозинка."
 
 #: freedombox/modules/first_boot/templates/firstboot_complete.html:61
 #, python-format
@@ -3410,14 +3441,14 @@ msgstr "Прирачник"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "Добиј поддршка"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr "Испрати повратни информации"
@@ -3425,7 +3456,7 @@ msgstr "Испрати повратни информации"
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "Придонеси"
@@ -3650,7 +3681,8 @@ msgstr "Задачи за кои одржувачот на пакетот поб
 #: freedombox/modules/help/templates/help_feedback.html:12
 #, python-format
 msgid "Your feedback will help us improve %(box_name)s!"
-msgstr "Вашите повратни информации ќе ни помогнат да го подобриме %(box_name)s!"
+msgstr ""
+"Вашите повратни информации ќе ни помогнат да го подобриме %(box_name)s!"
 
 #: freedombox/modules/help/templates/help_feedback.html:18
 msgid ""
@@ -3670,10 +3702,10 @@ msgid ""
 "is already reported and then use the \"New issue\" button."
 msgstr ""
 "Ако најдете грешки или проблеми, користете го <a href=\"https://"
-"salsa.debian.org/freedombox-team/freedombox/issues\" target=\"_blank\">"
-"системот за следење проблеми</a> за да ги известите нашите програмери. За да "
-"пријавите, прво проверете дали проблемот е веќе пријавен, а потоа користете "
-"го копчето „New issue“."
+"salsa.debian.org/freedombox-team/freedombox/issues\" "
+"target=\"_blank\">системот за следење проблеми</a> за да ги известите нашите "
+"програмери. За да пријавите, прво проверете дали проблемот е веќе пријавен, "
+"а потоа користете го копчето „New issue“."
 
 #: freedombox/modules/help/templates/help_feedback.html:36
 msgid "Thank you!"
@@ -3759,16 +3791,23 @@ msgstr ""
 "ul> Или испратете е-порака на нашата <a href=\"mailto:freedombox-"
 "discuss@alioth-lists.debian.net\">мејлинг-листа</a>."
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "Документација и ЧПП"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "За {box_name}"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "Прирачник за {box_name}"
@@ -3875,8 +3914,8 @@ msgid ""
 msgstr ""
 "За Home Assistant може да се обезбеди посебен домен со конфигурирање "
 "поддомен како homeassistant.mydomain.example. За конфигурирање поддомени "
-"погледнете ги апликациите <a href=\"%(names_url)s\">Имиња</a> и <a href=\"%"
-"(dynamic_dns_url)s\">Динамички DNS</a>."
+"погледнете ги апликациите <a href=\"%(names_url)s\">Имиња</a> и <a "
+"href=\"%(dynamic_dns_url)s\">Динамички DNS</a>."
 
 #: freedombox/modules/homeassistant/templates/homeassistant.html:40
 #: freedombox/modules/ikiwiki/templates/ikiwiki_create.html:18
@@ -3904,11 +3943,11 @@ msgid ""
 "<i>edit</i> existing ones. In the <a href=\"{users_url}\">User "
 "Configuration</a> you can change these permissions or add new users."
 msgstr ""
-"Само корисниците на {box_name} во групата <b>admin</b> можат да <i>"
-"создаваат</i> и да <i>управуваат</i> со блогови и викија, но секој корисник "
-"во групата <b>wiki</b> може да ги <i>уредува</i> постоечките. Во <a href=\""
-"{users_url}\">Конфигурација на корисници</a> можете да ги промените овие "
-"дозволи или да додадете нови корисници."
+"Само корисниците на {box_name} во групата <b>admin</b> можат да "
+"<i>создаваат</i> и да <i>управуваат</i> со блогови и викија, но секој "
+"корисник во групата <b>wiki</b> може да ги <i>уредува</i> постоечките. Во <a "
+"href=\"{users_url}\">Конфигурација на корисници</a> можете да ги промените "
+"овие дозволи или да додадете нови корисници."
 
 #: freedombox/modules/ikiwiki/__init__.py:45
 #: freedombox/modules/ikiwiki/manifest.py:6
@@ -4102,6 +4141,12 @@ msgstr "Веб-разговор"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "Клиент"
 
@@ -4277,8 +4322,8 @@ msgid ""
 msgstr ""
 "Let's Encrypt е бесплатен, автоматизиран и отворен издавач на сертификати, "
 "што за јавна корист го води Internet Security Research Group (ISRG).  "
-"Прочитајте го и прифатете го <a href=\"https://letsencrypt.org/repository/\">"
-"Договорот за претплатници на Let's Encrypt</a> пред да го користите овој "
+"Прочитајте го и прифатете го <a href=\"https://letsencrypt.org/repository/"
+"\">Договорот за претплатници на Let's Encrypt</a> пред да го користите овој "
 "сервис."
 
 #: freedombox/modules/letsencrypt/__init__.py:60
@@ -4492,8 +4537,8 @@ msgid ""
 msgstr ""
 "Сервисот Matrix треба да се конфигурира за домен. Корисниците на други "
 "Matrix сервери ќе можат да стигнат до корисниците на овој сервер преку ова "
-"име на домен. Корисничките ID на Matrix ќе изгледаат како <em>"
-"@username:domainname</em>."
+"име на домен. Корисничките ID на Matrix ќе изгледаат како "
+"<em>@username:domainname</em>."
 
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse-pre-setup.html:32
 msgid ""
@@ -4653,9 +4698,9 @@ msgid ""
 "password."
 msgstr ""
 "Поставете нова лозинка за администраторската сметка (admin) на MediaWiki. "
-"Лозинката не смее да биде вообичаена, а најмалата потребна должина е <strong>"
-"10 знаци</strong>. Оставете го ова поле празно за да ја задржите сегашната "
-"лозинка."
+"Лозинката не смее да биде вообичаена, а најмалата потребна должина е "
+"<strong>10 знаци</strong>. Оставете го ова поле празно за да ја задржите "
+"сегашната лозинка."
 
 #: freedombox/modules/mediawiki/forms.py:65
 msgid ""
@@ -4786,9 +4831,9 @@ msgid ""
 "exploration.</li><li>Fostering social interaction and collaboration among "
 "players.</li></ul>"
 msgstr ""
-"<ul><li>Развивање просторно размислување и вештини за решавање проблеми.</li>"
-"<li>Поттикнување креативност и самоизразување преку градење и истражување.</"
-"li><li>Негување социјална интеракција и соработка меѓу играчите.</li></ul>"
+"<ul><li>Развивање просторно размислување и вештини за решавање проблеми.</"
+"li><li>Поттикнување креативност и самоизразување преку градење и истражување."
+"</li><li>Негување социјална интеракција и соработка меѓу играчите.</li></ul>"
 
 #: freedombox/modules/minetest/__init__.py:43
 #, python-brace-format
@@ -4799,8 +4844,8 @@ msgid ""
 "please refer to the official <a href=\"https://docs.luanti.org/\">Minetest "
 "documentation</a> or online resources."
 msgstr ""
-"За почеток, инсталирајте го <a href=\"https://www.luanti.org/downloads/\">"
-"клиентот Luanti</a> на уредите на корисниците и поврзете се со серверот "
+"За почеток, инсталирајте го <a href=\"https://www.luanti.org/downloads/"
+"\">клиентот Luanti</a> на уредите на корисниците и поврзете се со серверот "
 "Luanti преку IP адресата на {box_name} и стандардната порта (30000). За "
 "повеќе информации погледнете ја официјалната <a href=\"https://"
 "docs.luanti.org/\">документација за Minetest</a> или ресурси на интернет."
@@ -5333,7 +5378,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5524,6 +5570,9 @@ msgstr "Изборна вредност."
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "DNS сервер"
 
@@ -5532,8 +5581,8 @@ msgid ""
 "Optional value. If this value is given and IPv4 addressing method is "
 "\"Automatic\", the DNS Servers provided by a DHCP server will be ignored."
 msgstr ""
-"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv4 е „"
-"Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
+"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv4 е "
+"„Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
 
 #: freedombox/modules/networks/forms.py:122
 #: freedombox/modules/networks/forms.py:161
@@ -5545,8 +5594,8 @@ msgid ""
 "Optional value. If this value is given and IPv4 Addressing Method is "
 "\"Automatic\", the DNS Servers provided by a DHCP server will be ignored."
 msgstr ""
-"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv4 е „"
-"Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
+"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv4 е "
+"„Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
 
 #: freedombox/modules/networks/forms.py:128
 msgid "IPv6 Addressing Method"
@@ -5595,16 +5644,16 @@ msgid ""
 "Optional value. If this value is given and IPv6 addressing method is "
 "\"Automatic\", the DNS Servers provided by a DHCP server will be ignored."
 msgstr ""
-"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv6 е „"
-"Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
+"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv6 е "
+"„Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
 
 #: freedombox/modules/networks/forms.py:162
 msgid ""
 "Optional value. If this value is given and IPv6 Addressing Method is "
 "\"Automatic\", the DNS Servers provided by a DHCP server will be ignored."
 msgstr ""
-"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv6 е „"
-"Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
+"Изборна вредност. Ако е дадена оваа вредност и начинот на адресирање IPv6 е "
+"„Автоматски“, DNS серверите што ги дава DHCP серверот ќе бидат занемарени."
 
 #: freedombox/modules/networks/forms.py:183
 msgid "-- select --"
@@ -6127,15 +6176,6 @@ msgstr "Уреди врска"
 msgid "Error:"
 msgstr "Грешка:"
 
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr "Затвори"
-
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
 msgstr "Општо"
@@ -6304,8 +6344,8 @@ msgid ""
 "are provided by the <a href=\"/_cockpit/network\">Cockpit</a> app."
 msgstr ""
 "Напредните мрежни операции, како здружување (bonding), премостување и "
-"управување со VLAN, ги овозможува апликацијата <a href=\"/_cockpit/network\">"
-"Cockpit</a>."
+"управување со VLAN, ги овозможува апликацијата <a href=\"/_cockpit/"
+"network\">Cockpit</a>."
 
 #: freedombox/modules/networks/templates/router_configuration_content.html:10
 #, python-format
@@ -6342,8 +6382,8 @@ msgid ""
 "type/\">Internet connection type selection</a>."
 msgstr ""
 "Ако немате контрола врз рутерот, изберете да не го конфигурирате. За да ги "
-"видите опциите за надминување на ова ограничување, изберете ја опцијата „"
-"Немам јавна IP-адреса“ во <a href=\"/freedombox/sys/networks/internet-"
+"видите опциите за надминување на ова ограничување, изберете ја опцијата "
+"„Немам јавна IP-адреса“ во <a href=\"/freedombox/sys/networks/internet-"
 "connection-type/\">изборот на тип на интернет-врска</a>."
 
 #: freedombox/modules/networks/templates/router_configuration_content.html:39
@@ -6765,8 +6805,8 @@ msgid ""
 "<strong>%(app)s</strong> wants to access your account <strong> %(username)s</"
 "strong>"
 msgstr ""
-"<strong>%(app)s</strong> сака пристап до Вашата сметка <strong> %(username)"
-"s</strong>"
+"<strong>%(app)s</strong> сака пристап до Вашата сметка <strong> "
+"%(username)s</strong>"
 
 #: freedombox/modules/oidc/templates/oauth2_provider/authorize.html:52
 #, python-format
@@ -7062,8 +7102,8 @@ msgid ""
 "See SSH client setup <a href=\"https://pagekite.net/wiki/Howto/"
 "SshOverPageKite/\">instructions</a>"
 msgstr ""
-"Видете ги <a href=\"https://pagekite.net/wiki/Howto/SshOverPageKite/\">"
-"упатствата</a> за поставување SSH-клиент"
+"Видете ги <a href=\"https://pagekite.net/wiki/Howto/SshOverPageKite/"
+"\">упатствата</a> за поставување SSH-клиент"
 
 #: freedombox/modules/performance/__init__.py:19
 msgid ""
@@ -7258,8 +7298,9 @@ msgstr ""
 "прелистувачот ќе го внесете името на домаќинот (или IP-адресата) на Вашиот "
 "{box_name} со порта 8118. Дозволени се само врски од IP-адреси на локалната "
 "мрежа. Додека користите Privoxy, деталите за конфигурацијата и "
-"документацијата можете да ги видите на <a href=\"http://config.privoxy.org\">"
-"http://config.privoxy.org/</a> или <a href=\"http://p.p\">http://p.p</a>."
+"документацијата можете да ги видите на <a href=\"http://"
+"config.privoxy.org\">http://config.privoxy.org/</a> или <a href=\"http://"
+"p.p\">http://p.p</a>."
 
 #: freedombox/modules/privoxy/__init__.py:53
 msgid "Privoxy"
@@ -7468,9 +7509,9 @@ msgid ""
 msgstr ""
 "Можете да го користите со внесување на корисничкото име и лозинката на "
 "сметката за е-пошта до која сакате да пристапите, а потоа и името на доменот "
-"на IMAP-серверот на Вашиот давател на е-пошта, на пример <code>"
-"imap.example.com</code>.  За IMAP преку SSL (препорачано), пополнете го "
-"полето за сервер како <code>imaps://imap.example.com</code>."
+"на IMAP-серверот на Вашиот давател на е-пошта, на пример "
+"<code>imap.example.com</code>.  За IMAP преку SSL (препорачано), пополнете "
+"го полето за сервер како <code>imaps://imap.example.com</code>."
 
 #: freedombox/modules/roundcube/__init__.py:29
 msgid ""
@@ -7524,8 +7565,8 @@ msgid ""
 "When enabled, RSS-Bridge can be accessed by <a href=\"{users_url}\">any "
 "user</a> belonging to the feed-reader group."
 msgstr ""
-"Кога е овозможено, до RSS-Bridge може да пристапи <a href=\"{users_url}\">"
-"секој корисник</a> што припаѓа на групата feed-reader."
+"Кога е овозможено, до RSS-Bridge може да пристапи <a href=\"{users_url}"
+"\">секој корисник</a> што припаѓа на групата feed-reader."
 
 #: freedombox/modules/rssbridge/__init__.py:28
 #, python-brace-format
@@ -7673,8 +7714,8 @@ msgid ""
 msgstr ""
 "Дополнителни информации за дисковите можете да најдете на страницата на "
 "модулот <a href=\"%(storage_url)s\">Складиште</a>, а пристапот до "
-"споделувањата можете да го конфигурирате на страницата на модулот <a href=\"%"
-"(users_url)s\">Корисници</a>."
+"споделувањата можете да го конфигурирате на страницата на модулот <a "
+"href=\"%(users_url)s\">Корисници</a>."
 
 #: freedombox/modules/samba/templates/samba.html:120
 msgid "Users who can currently access group and home shares"
@@ -7849,8 +7890,8 @@ msgstr ""
 "складиштето backports). Така некои нови функции стигнуваат за неколку "
 "недели, наместо само еднаш на околу 2 години. Имајте предвид дека програмите "
 "со чести ажурирања на функциите немаат поддршка од безбедносниот тим на "
-"Debian. Наместо тоа, ги одржуваат соработниците на Debian и заедницата на %"
-"(box_name)s."
+"Debian. Наместо тоа, ги одржуваат соработниците на Debian и заедницата на "
+"%(box_name)s."
 
 #: freedombox/modules/security/templates/security_report.html:10
 #: freedombox/modules/security/views.py:65
@@ -8135,7 +8176,8 @@ msgstr "Веќе постои споделување со ова име."
 
 #: freedombox/modules/sharing/forms.py:62
 msgid "Shares should be either public or shared with at least one group"
-msgstr "Споделувањата треба да бидат јавни или споделени со најмалку една група"
+msgstr ""
+"Споделувањата треба да бидат јавни или споделени со најмалку една група"
 
 #: freedombox/modules/sharing/manifest.py:19
 #: freedombox/modules/zoph/manifest.py:26
@@ -8216,8 +8258,9 @@ msgid ""
 "partition. "
 msgstr ""
 "Снимките засега работат само на датотечни системи btrfs и само на root-"
-"партицијата. Снимките не се замена за <a href=\"/freedombox/sys/backups\">"
-"резервните копии</a>, бидејќи можат да се чуваат само на истата партиција. "
+"партицијата. Снимките не се замена за <a href=\"/freedombox/sys/"
+"backups\">резервните копии</a>, бидејќи можат да се чуваат само на истата "
+"партиција. "
 
 #: freedombox/modules/snapshot/__init__.py:50
 msgid "Storage Snapshots"
@@ -8801,8 +8844,8 @@ msgid ""
 "are provided by the <a href=\"/_cockpit/storage\">Cockpit</a> app."
 msgstr ""
 "Напредните операции со складиштето, како партиционирање дискови и управување "
-"со RAID, ги овозможува апликацијата <a href=\"/_cockpit/storage\">Cockpit</a>"
-"."
+"со RAID, ги овозможува апликацијата <a href=\"/_cockpit/storage\">Cockpit</"
+"a>."
 
 #: freedombox/modules/storage/templates/storage_expand.html:14
 #, python-format
@@ -8812,8 +8855,8 @@ msgid ""
 "root partition."
 msgstr ""
 "Направете резервна копија од податоците пред да продолжите.  По оваа "
-"операција, во root-партицијата ќе бидат достапни дополнителни %"
-"(expandable_root_size)s слободен простор."
+"операција, во root-партицијата ќе бидат достапни дополнителни "
+"%(expandable_root_size)s слободен простор."
 
 #: freedombox/modules/storage/views.py:67
 #, python-brace-format
@@ -9053,10 +9096,10 @@ msgid ""
 "\">https://bridges.torproject.org/</a> and copy/paste the bridge information "
 "here. Currently supported transports are none, obfs3, obfs4 and scamblesuit."
 msgstr ""
-"Мостови можете да добиете од <a href=\"https://bridges.torproject.org/\">"
-"https://bridges.torproject.org/</a> и да ги копирате и залепите информациите "
-"за мостот тука. Моментално поддржани транспорти се none, obfs3, obfs4 и "
-"scamblesuit."
+"Мостови можете да добиете од <a href=\"https://bridges.torproject.org/"
+"\">https://bridges.torproject.org/</a> и да ги копирате и залепите "
+"информациите за мостот тука. Моментално поддржани транспорти се none, obfs3, "
+"obfs4 и scamblesuit."
 
 #: freedombox/modules/tor/forms.py:95
 msgid "Enable Tor relay"
@@ -9497,11 +9540,11 @@ msgstr ""
 "обезбеди долг животен циклус на софтверот за %(box_name)s, целиот оперативен "
 "систем ќе добива големо ажурирање на дистрибуцијата на секои околу две "
 "години. Тоа носи големи функции и промени. Понекогаш старите функции "
-"престануваат да работат. Погледнете го <a href=\"%(dist_upgrade_url)s\">"
-"прирачникот</a> за очекуваните промени и преоди при надградба на "
-"дистрибуцијата. Ако не Ви се допаѓаат овие промени, секоја дистрибуција "
-"можете да ја задржите најмалку <a href=\"https://wiki.debian.org/LTS\">5 "
-"години</a> пред да ажурирате."
+"престануваат да работат. Погледнете го <a "
+"href=\"%(dist_upgrade_url)s\">прирачникот</a> за очекуваните промени и "
+"преоди при надградба на дистрибуцијата. Ако не Ви се допаѓаат овие промени, "
+"секоја дистрибуција можете да ја задржите најмалку <a href=\"https://"
+"wiki.debian.org/LTS\">5 години</a> пред да ажурирате."
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:35
 msgid ""
@@ -9573,8 +9616,8 @@ msgid ""
 "report any problems you notice."
 msgstr ""
 "Користите дистрибуција со постојано издавање. Не е потребно ажурирање на "
-"дистрибуцијата. Ви благодариме што помагате во тестирањето на проектот %"
-"(box_name)s. Пријавете ги сите проблеми што ќе ги забележите."
+"дистрибуцијата. Ви благодариме што помагате во тестирањето на проектот "
+"%(box_name)s. Пријавете ги сите проблеми што ќе ги забележите."
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:122
 msgid ""
@@ -9640,8 +9683,8 @@ msgid ""
 "%(box_name)s has been updated to version %(version)s. See the <a "
 "href=\"%(url)s\">release announcement</a>."
 msgstr ""
-"%(box_name)s е ажуриран на верзијата %(version)s. Видете ја <a href=\"%(url)"
-"s\">најавата за изданието</a>."
+"%(box_name)s е ажуриран на верзијата %(version)s. Видете ја <a "
+"href=\"%(url)s\">најавата за изданието</a>."
 
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:36
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:112
@@ -9805,7 +9848,8 @@ msgstr "Внесете валидно корисничко име."
 #: freedombox/modules/users/forms.py:153
 msgid ""
 "Required. 150 characters or fewer. English letters, digits and @/./-/_ only."
-msgstr "Задолжително. Најмногу 150 знаци. Само англиски букви, цифри и @/./-/_."
+msgstr ""
+"Задолжително. Најмногу 150 знаци. Само англиски букви, цифри и @/./-/_."
 
 #: freedombox/modules/users/forms.py:162
 msgid "Authorization Password"
@@ -9823,7 +9867,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "Неважечка лозинка."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "Создавањето LDAP-корисник не успеа: {error}"
@@ -9888,12 +9932,12 @@ msgstr "Промената на статусот на корисникот не 
 msgid "Changing LDAP user password failed."
 msgstr "Промената на лозинката на LDAP-корисникот не успеа."
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "Додавањето на новиот корисник во групата admin не успеа: {error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "Корисничката сметка е создадена, сега сте најавени"
 
@@ -9965,8 +10009,8 @@ msgstr ""
 "создадете сметка што може да се користи со %(box_name)s. Во командната "
 "линија извршете ја командата \"echo '{\"args\": [\"USERNAME\", "
 "\"AUTH_USER\", \"AUTH_PASSWORD\"], \"kwargs\": {}}' | sudo freedombox-cmd "
-"users remove_user\". Ако некоја сметка веќе може да се користи со %(box_name)"
-"s, прескокнете го овој чекор."
+"users remove_user\". Ако некоја сметка веќе може да се користи со "
+"%(box_name)s, прескокнете го овој чекор."
 
 #: freedombox/modules/users/templates/users_firstboot.html:70
 msgid "Skip this step"
@@ -10009,7 +10053,7 @@ msgid "Adding passkey failed: "
 msgstr "Додавањето клуч за пристап не успеа: "
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr "Клучеви за пристап"
 
@@ -10069,11 +10113,6 @@ msgstr "Ќе Ви треба уредот на овој клуч за прист
 #: freedombox/modules/users/templates/users_passkeys.html:152
 msgid "Delete passkey"
 msgstr "Избриши клуч за пристап"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "Откажи"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -10150,15 +10189,15 @@ msgstr "Промени лозинка"
 msgid "Password changed successfully."
 msgstr "Лозинката е успешно променета."
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 msgid "Passkey with that identifier already exists."
 msgstr "Веќе постои клуч за пристап со тој идентификатор."
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 msgid "Edit Passkey"
 msgstr "Уреди клуч за пристап"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr "Употребениот клуч за пристап не е познат."
 
@@ -10190,31 +10229,41 @@ msgstr ""
 msgid "Invalid key."
 msgstr "Неважечки клуч."
 
-#: freedombox/modules/wireguard/forms.py:63
-msgid "Not a valid IP address."
+#: freedombox/modules/wireguard/forms.py:64
+#, fuzzy
+#| msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "Ова не е валидна IP-адреса."
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "Јавен клуч"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
 msgstr ""
-"Јавен клуч на партнерот (peer). Пример: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr "Крајна точка на серверот"
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
@@ -10222,11 +10271,11 @@ msgstr ""
 "Име на домен и порта во обликот \"ip:port\". Пример: "
 "demo.wireguard.com:12912 ."
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "Јавен клуч на серверот"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
@@ -10234,17 +10283,26 @@ msgstr ""
 "Го дава операторот на серверот, долга низа знаци. Пример: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "IP-адреса на клиентот дадена од серверот"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
+#, fuzzy
+#| msgid ""
+#| "IP address assigned to this machine on the VPN after connecting to the "
+#| "endpoint. This value is usually provided by the server operator. Example: "
+#| "192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
+#| "specify the network. This will allow reaching machines in the network. "
+#| "Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 "IP-адреса доделена на оваа машина во VPN-мрежата по поврзувањето со крајната "
 "точка. Оваа вредност обично ја дава операторот на серверот. Пример: "
@@ -10252,11 +10310,11 @@ msgstr ""
 "наведете и мрежата. Така ќе можат да се достигнат машините во мрежата. "
 "Примери: 10.68.12.43/24 или 10.68.12.43/255.255.255.0."
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr "Приватен клуч на оваа машина"
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -10268,11 +10326,11 @@ msgstr ""
 "начин. Сепак, некои оператори на сервери инсистираат тие да го дадат. "
 "Пример: MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr "Претходно споделен клуч"
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
@@ -10282,11 +10340,11 @@ msgstr ""
 "на безбедност. Пополнете само ако е даден. Пример: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs=."
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr "Користи ја оваа врска за испраќање на целиот излезен сообраќај"
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr ""
 "Обично се штиклира за VPN-услуга преку која се испраќа целиот сообраќај."
@@ -10299,116 +10357,160 @@ msgstr "VPN-клиент"
 msgid "As a Server"
 msgstr "Како сервер"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
+#: freedombox/modules/wireguard/templates/wireguard.html:15
 #, python-format
-msgid "Information for this %(box_name)s:"
-msgstr "Информации за овој %(box_name)s:"
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
-msgstr "Својство"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr "Вредност"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:33
-msgid "Endpoint(s)"
-msgstr "Крајни точки"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, python-format
-msgid "%(box_name)s VPN IP for services"
-msgstr "VPN IP-адреса на %(box_name)s за услуги"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr "Партнери"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
+#: freedombox/modules/wireguard/templates/wireguard.html:24
+#, fuzzy
+#| msgid "Peers allowed to connect to this server:"
+msgid "Clients allowed to connect to this server:"
 msgstr "Партнери на кои им е дозволено да се поврзат на овој сервер:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr "Дозволени IP-адреси"
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "Client IP Address"
+msgid "Client IP addresses"
+msgstr "IP-адреса на клиентот"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "Време на последно поврзување"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
-msgstr "Сè уште нема конфигурирани партнери за поврзување на овој %(box_name)s."
+msgstr ""
+"Сè уште нема конфигурирани партнери за поврзување на овој %(box_name)s."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-msgid "Auto add a new peer"
-msgstr "Автоматски додај нов партнер"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
-msgstr "Додај клиент автоматски"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "Додај клиент"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
-msgstr "Додај нов партнер"
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
-msgstr "Додај дозволен клиент"
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 msgid "WireGuard server not started yet."
 msgstr "WireGuard-серверот сè уште не е стартуван."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 msgid "Start WireGuard Server"
 msgstr "Стартувај WireGuard-сервер"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "Како клиент"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr "Сервери на кои ќе се поврзе %(box_name)s:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr "Крајна точка"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "Сè уште нема конфигурирани врски со далечински сервери."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr "Додај нов сервер"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "Додај врска со сервер"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-msgid "IP address that will be assigned to this client"
-msgstr "IP-адреса што ќе му биде доделена на овој клиент"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "Додај клиент"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+#| msgid "Client Private Key"
+msgid "Private Key"
+msgstr "Приватен клуч на клиентот"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "Поставување на %(box_name)s"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server/Peer Endpoint"
+msgid "Server/Peer"
+msgstr "Крајна точка на серверот/партнерот"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+msgid "Endpoint(s)"
+msgstr "Крајни точки"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "(None)"
+msgid "(Use one)"
+msgstr "(Нема)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr "Дозволени IP-адреси"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-msgid "New client added with public key:"
+#, fuzzy, python-format
+#| msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
 msgstr "Додаден е нов клиент со јавен клуч:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
@@ -10421,49 +10523,21 @@ msgstr ""
 "да се прикажат. Земете ги пред да ја напуштите оваа страница. Чувајте ги "
 "овие информации доверливи."
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 msgid "Using domain:"
 msgstr "Користен домен:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 msgid "Download config file"
 msgstr "Преземи конфигурациска датотека"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 msgid "Show QR code"
 msgstr "Прикажи QR-код"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 msgid "Show config parameters"
 msgstr "Прикажи конфигурациски параметри"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-msgid "Client Public Key"
-msgstr "Јавен клуч на клиентот"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-msgid "Client Private Key"
-msgstr "Приватен клуч на клиентот"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-msgid "Client IP Address"
-msgstr "IP-адреса на клиентот"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-msgid "Client DNS Server"
-msgstr "DNS-сервер на клиентот"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-msgid "Server/Peer Public Key"
-msgstr "Јавен клуч на серверот/партнерот"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-msgid "Server/Peer Endpoint"
-msgstr "Крајна точка на серверот/партнерот"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-msgid "Server/Peer Allowed IPs"
-msgstr "Дозволени IP-адреси на серверот/партнерот"
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -10490,45 +10564,32 @@ msgstr ""
 "%(box_name)s ќе му дозволи на овој клиент да се поврзе. Осигурете се дека "
 "клиентот е конфигуриран со следниве информации."
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr "Јавен клуч на клиентот:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr "IP-адреса за клиентот:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr "Претходно споделен клуч:"
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "Крајни точки на серверот:"
+msgid "(Not stored on server)"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "Јавен клуч на серверот:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "Pre-shared key"
+msgid "Pre-shared Key"
+msgstr "Претходно споделен клуч"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
-msgstr "VPN IP-адреса на серверот за услуги:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+#, fuzzy
+#| msgid "Data transmitted:"
+msgid "Data transmitted"
 msgstr "Пренесени податоци:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+#, fuzzy
+#| msgid "Data received:"
+msgid "Data received"
 msgstr "Примени податоци:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+#, fuzzy
+#| msgid "Latest handshake:"
+msgid "Latest handshake"
 msgstr "Последно ракување (handshake):"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -10546,84 +10607,104 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "Крајна точка на серверот:"
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "Јавен клуч на серверот:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr "Претходно споделен клуч:"
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr "Јавен клуч на оваа машина:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+#, fuzzy
+#| msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr "IP-адреса на оваа машина:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr "Целиот излезен сообраќај се испраќа преку оваа врска:"
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr "Пренесени податоци:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr "Примени податоци:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr "Последно ракување (handshake):"
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr "Додаден е нов клиент."
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "Веќе постои клиент со тој јавен клуч"
 
-#: freedombox/modules/wireguard/views.py:137
+#: freedombox/modules/wireguard/views.py:171
 msgid "Client Added"
 msgstr "Клиентот е додаден"
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "Дозволен клиент"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "Клиентот е ажуриран."
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "Измени клиент"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "Избриши дозволен клиент"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "Клиентот е избришан."
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "Клиентот не е пронајден"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "Додаден е нов сервер."
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "Врска со сервер"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "Серверот е ажуриран."
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
 msgstr "Измени врска со сервер"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
 msgstr "Избриши врска со сервер"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "Серверот е избришан."
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 msgid "WireGuard server started successfully."
 msgstr "WireGuard-серверот е успешно стартуван."
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr "Стартувањето на WireGuard-серверот не успеа: {}"
 
@@ -10662,8 +10743,8 @@ msgid ""
 "to reach administration interface in the future."
 msgstr ""
 "WordPress има свои кориснички сметки. Првата администраторска сметка се "
-"создава при поставувањето. Обележете ја <a href=\"/wordpress/wp-admin/\">"
-"административната страница</a> за да можете подоцна да стигнете до "
+"создава при поставувањето. Обележете ја <a href=\"/wordpress/wp-admin/"
+"\">административната страница</a> за да можете подоцна да стигнете до "
 "административниот интерфејс."
 
 #: freedombox/modules/wordpress/__init__.py:35
@@ -10961,8 +11042,8 @@ msgstr ""
 "Ова е внатрешна грешка, а не нешто што Вие сте го предизвикале или можете да "
 "го поправите. Пријавете ја грешката во <a href=\"https://salsa.debian.org/"
 "freedombox-team/freedombox/issues\">системот за следење грешки</a> за да "
-"можеме да ја поправиме. Исто така, приложете ги <a href=\"%(logs_url)s\">"
-"дневниците</a> кон пријавата на грешката."
+"можеме да ја поправиме. Исто така, приложете ги <a "
+"href=\"%(logs_url)s\">дневниците</a> кон пријавата на грешката."
 
 #: freedombox/templates/app-header.html:27
 msgid "Installation"
@@ -11138,8 +11219,8 @@ msgid ""
 "Currently the following network interfaces are configured as internal: "
 "%(interface_list)s"
 msgstr ""
-"Моментално следниве мрежни интерфејси се конфигурирани како внатрешни: %"
-"(interface_list)s"
+"Моментално следниве мрежни интерфејси се конфигурирани како внатрешни: "
+"%(interface_list)s"
 
 #: freedombox/templates/notifications-dismiss-button.html:11
 msgid "Dismiss"
@@ -11319,3 +11400,78 @@ msgstr "пред деинсталирање на {app_id}"
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "Гуџаратски"
+
+#~ msgid "More emails"
+#~ msgstr "Повеќе адреси за е-пошта"
+
+#~ msgid "Same mailbox"
+#~ msgstr "Исто поштенско сандаче"
+
+#~ msgid "Aliases"
+#~ msgstr "Алијаси"
+
+#~ msgid ""
+#~ "Public key of the peer. Example: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+#~ msgstr ""
+#~ "Јавен клуч на партнерот (peer). Пример: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+
+#, python-format
+#~ msgid "Information for this %(box_name)s:"
+#~ msgstr "Информации за овој %(box_name)s:"
+
+#~ msgid "Property"
+#~ msgstr "Својство"
+
+#~ msgid "Value"
+#~ msgstr "Вредност"
+
+#, python-format
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "VPN IP-адреса на %(box_name)s за услуги"
+
+#~ msgid "Peers"
+#~ msgstr "Партнери"
+
+#~ msgid "Auto add a new peer"
+#~ msgstr "Автоматски додај нов партнер"
+
+#~ msgid "Add Client Automatically"
+#~ msgstr "Додај клиент автоматски"
+
+#~ msgid "Add a new peer"
+#~ msgstr "Додај нов партнер"
+
+#~ msgid "Add Allowed Client"
+#~ msgstr "Додај дозволен клиент"
+
+#~ msgid "IP address that will be assigned to this client"
+#~ msgstr "IP-адреса што ќе му биде доделена на овој клиент"
+
+#~ msgid "Client Public Key"
+#~ msgstr "Јавен клуч на клиентот"
+
+#~ msgid "Client DNS Server"
+#~ msgstr "DNS-сервер на клиентот"
+
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "Јавен клуч на серверот/партнерот"
+
+#~ msgid "Server/Peer Allowed IPs"
+#~ msgstr "Дозволени IP-адреси на серверот/партнерот"
+
+#~ msgid "Client public key:"
+#~ msgstr "Јавен клуч на клиентот:"
+
+#~ msgid "IP address to use for client:"
+#~ msgstr "IP-адреса за клиентот:"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "Крајни точки на серверот:"
+
+#~ msgid "Server VPN IP address for services:"
+#~ msgstr "VPN IP-адреса на серверот за услуги:"
+
+#~ msgid "Allowed Client"
+#~ msgstr "Дозволен клиент"
