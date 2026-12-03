@@ -3,6 +3,7 @@
 
 import logging
 import threading
+from dataclasses import dataclass
 from typing import Any
 
 from freedombox import cfg
@@ -23,6 +24,7 @@ _INTERFACES: dict[str, str] = {
     'Job': 'org.freedesktop.UDisks2.Job',
     'Loop': 'org.freedesktop.UDisks2.Loop',
     'Manager': 'org.freedesktop.UDisks2.Manager',
+    'MDRaid': 'org.freedesktop.UDisks2.MDRaid',
     'ObjectManager': 'org.freedesktop.DBus.ObjectManager',
     'Partition': 'org.freedesktop.UDisks2.Partition',
     'Properties': 'org.freedesktop.DBus.Properties',
@@ -108,6 +110,8 @@ class BlockDevice(Proxy):
         'id_label': ('s', 'IdLabel'),
         'id_type': ('s', 'IdType'),
         'id_usage': ('s', 'IdUsage'),
+        'md_raid': ('o', 'MDRaid'),
+        'md_raid_member': ('o', 'MDRaidMember'),
         'preferred_device': ('ay', 'PreferredDevice'),
         'size': ('t', 'Size'),
         'symlinks': ('aay', 'Symlinks'),
@@ -135,6 +139,81 @@ class Loop(Proxy):
     properties = {'backing_file': ('ay', 'BackingFile')}
 
 
+@dataclass
+class ActiveDevice:
+    """Information about a device that is a member of RAID device."""
+    block: BlockDevice
+    slot: int
+    state: list[str]
+    num_read_errors: int
+    expansion: object
+
+    @property
+    def state_verbose(self) -> list[str]:
+        """Return a description of state of the device."""
+        from django.utils.translation import gettext as _
+
+        state_map = {
+            'faulty': _('Faulty'),
+            'in_sync': _('In sync'),
+            'write_mostly': _('Write mostly'),
+            'blocked': _('Blocked'),
+            'spare': _('Spare'),
+        }
+        return [state_map.get(state, _('Unknown')) for state in self.state]
+
+
+class MDRaid(Proxy):
+    """Abstraction for Udisks2 MDRaid."""
+    interface = _INTERFACES['MDRaid']
+    properties = {
+        'active_devices': ('a(oiasta{sv})', 'ActiveDevices'),
+        'degraded': ('u', 'Degraded'),
+        'level': ('s', 'Level'),
+        'name': ('s', 'Name'),
+        'num_devices': ('u', 'NumDevices'),
+        'running': ('b', 'Running'),
+        'size': ('t', 'Size'),
+        'uuid': ('s', 'UUID'),
+    }
+
+    block_device = None
+
+    @property
+    def active_devices(self):
+        """Return active devices in a structure format"""
+        devices = self.__getattr__('active_devices')
+        return sorted([
+            ActiveDevice(BlockDevice(device[0]), *device[1:])
+            for device in devices
+        ], key=lambda item: item.slot)
+        return devices
+
+    @property
+    def level_verbose(self):
+        """Return the RAID level as a verbose user visible string."""
+        from django.utils.translation import gettext_lazy as _
+
+        level_map = {
+            'raid0': _('Raid 0'),
+            'raid1': _('Raid 1'),
+            'raid4': _('Raid 4'),
+            'raid5': _('Raid 5'),
+            'raid6': _('Raid 6'),
+            'raid10': _('Raid 10'),
+        }
+        return level_map.get(self.level, _('Unknown'))
+
+    def __str__(self):
+        """Return a string representation of the object."""
+        block = (f'block device - {self.block_device.device}'
+                 if self.block_device else '(not started)')
+        members = 'members - ' + ', '.join(
+            (f'device={device.block.device}:slot={device.slot}:'
+             f'state={device.state[0]}' for device in self.active_devices))
+        return f'MD Raid: {self.name} - {block} - {members}'
+
+
 def _is_removable(object_path):
     """Return True if the device is not part of fstab or crypttab."""
     block = BlockDevice(object_path)
@@ -143,6 +222,31 @@ def _is_removable(object_path):
             return False
 
     return True
+
+
+def get_raid_devices():
+    """List all the RAID devices and their details."""
+    devices = {}
+
+    manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
+                              _INTERFACES['ObjectManager'])
+    objects = manager.GetManagedObjects()
+    for object_, interface_and_properties in objects.items():
+        if _INTERFACES['MDRaid'] not in interface_and_properties:
+            continue
+
+        mdraid = MDRaid(object_)
+        devices[object_] = mdraid
+
+    for object_, interface_and_properties in objects.items():
+        if _INTERFACES['Block'] not in interface_and_properties:
+            continue
+
+        block = BlockDevice(object_)
+        if block.md_raid != '/' and block.md_raid in devices:
+            devices[block.md_raid].block_device = block
+
+    return devices
 
 
 def get_disks():

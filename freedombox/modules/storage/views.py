@@ -14,7 +14,7 @@ from django.views.decorators.http import require_POST
 from freedombox import views
 from freedombox.modules import storage
 
-from . import privileged
+from . import privileged, udisks2
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +36,7 @@ class StorageAppView(views.AppView):
 
         context['disks'] = disks
         context['expandable_root_size'] = expandable_root_size
+        context['raid_devices'] = udisks2.get_raid_devices()
         return context
 
 

@@ -91,6 +91,56 @@
     </p>
   {% endif %}
 
+  <h3>{% trans "Disk Arrays (RAID)" %}</h3>
+
+  <p>
+    {% blocktrans trimmed %}
+      Disk arrays allow combining multiple devices into a single device that
+      can tolerate failure of one or more devices without losing data.
+    {% endblocktrans %}
+  </p>
+
+  {% if not raid_devices %}
+    <p>{% trans 'No RAID devices configured.' %} </p>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{% trans "Name" %}</th>
+            <th>{% trans "Size" %}</th>
+            <th>{% trans "RAID Level" %}</th>
+            <th>{% trans "No. of Devices" %}</th>
+            <th>{% trans "Status" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for device in raid_devices.values %}
+            <tr>
+              <td>{{ device.name }}</td>
+              <td>{{ device.size|filesizeformat }}</td>
+              <td>{{ device.level_verbose }}</td>
+              <td>{{ device.num_devices }}</td>
+              <td>
+                {% if not device.degraded %}
+                  <span class="badge text-bg-success">
+                    {% trans 'Healthy' %}
+                  </span>
+                {% else %}
+                  <span class="badge text-bg-danger">
+                    {% blocktrans trimmed with no_of_devices=device.degraded %}
+                      {{ no_of_devices }} devices degraded
+                    {% endblocktrans %}
+                  </span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+
   <h3>{%trans "Advanced" %} </h3>
   <p>
     {% blocktrans trimmed %}
