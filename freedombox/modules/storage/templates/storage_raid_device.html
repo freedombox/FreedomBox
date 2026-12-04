@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+
+{% block content %}
+
+  <h3>
+    {% blocktrans trimmed with name=device.simple_name %}
+      Disk Array (RAID): {{ name }}
+    {% endblocktrans %}
+  </h3>
+
+  <table class="table">
+    <tbody>
+      <tr>
+        <th>{% trans "Name" %}</th>
+        <td>{{ device.simple_name }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "UUID" %}</th>
+        <td>{{ device.uuid }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Size" %}</th>
+        <td>{{ device.size|filesizeformat }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "No. of devices" %}</th>
+        <td>{{ device.num_devices }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "RAID Level" %}</th>
+        <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
+      </tr>
+      <tr>
+        <th>{% trans "Device" %}</th>
+        <td>{{ device.block_device.preferred_device }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Running" %}</th>
+        <td>
+          {% if device.running %}
+            {% trans "Yes" %}
+          {% else %}
+            {% trans "Stopped" %}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>{% trans "Status" %}</th>
+        <td>
+          {% if not device.degraded %}
+            <span class="badge text-bg-success">
+              {% trans 'Healthy' %}
+            </span>
+          {% else %}
+            <span class="badge text-bg-danger">
+              {% blocktrans trimmed with no_of_devices=device.degraded %}
+                {{ no_of_devices }} devices degraded
+              {% endblocktrans %}
+            </span>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  {% if device.active_devices %}
+    <h4>{% trans "Member Devices" %}</h4>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>{% trans "Slot #" %}</th>
+          <th>{% trans "Device" %}</th>
+          <th>{% trans "Name" %}</th>
+          <th>{% trans "Size" %}</th>
+          <th>{% trans "State" %}</th>
+          <th>{% trans "Read errors" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member_device in device.active_devices %}
+          <tr>
+            <td>{{ member_device.slot }}</td>
+            <td>{{ member_device.block.preferred_device }}</td>
+            <td>{{ member_device.block.easy_id }}</td>
+            <td>{{ member_device.block.size|filesizeformat }}</td>
+            <td>{{ member_device.state_verbose.0 }}</td>
+            <td>{{ member_device.num_read_errors }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+
+  {% if not device.block_device %}
+    {% comment "MD RAID device is not running %}{% endcomment %}
+  {% elif device.block_device.is_filesystem and device.block_device.id_usage == 'filesystem' %}
+    {% with filesystem=device.block_device.filesystem %}
+      <h4>{% trans "Filesystem" %}</h4>
+      <table class="table">
+        <tbody>
+          <tr>
+            <th>{% trans "Type" %}</th>
+            <td>{{ device.block_device.id_type }}</td>
+          </tr>
+          <tr>
+            <th>{% trans "Label" %}</th>
+            <td>{{ device.block_device.id_label }}</td>
+          </tr>
+          <tr>
+            <th>{% trans "Size" %}</th>
+            <td>{{ filesystem.size|filesizeformat }}</td>
+          </tr>
+          <tr>
+            <th>{% trans "Mount points" %}</th>
+            <td>
+              {% for mount_point in filesystem.mount_points %}
+              {{ mount_point }}{% if not forloop.last %}<br>{% endif %}
+              {% endfor %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    {% endwith %}
+  {% elif device.block_device.is_partition_table %}
+    <h4>{% trans "Partition Table" %} ({{ device.block_device.partition_table.type|upper }})</h4>
+    {% with table=device.block_device.partition_table %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{% trans "#" %}</th>
+            <th>{% trans "Device" %}</th>
+            <th>{% trans "Type" %}</th>
+            <th>{% trans "Starts at" %}</th>
+            <th>{% trans "Size" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for partition in table.partitions %}
+            <tr>
+              <td>{{ partition.number }}</td>
+              <td>{{ partition.block.preferred_device }}</td>
+              <td>
+                {{ partition.type_verbose }}
+                {% if partition.block.id_usage == 'filesystem' %}
+                  ({{ partition.block.id_type }})
+                {% endif %}
+              </td>
+              <td>{{ partition.offset|filesizeformat }}</td>
+              <td>{{ partition.size|filesizeformat }}</td>
+              <td></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endwith %}
+  {% elif device.block_device.id_usage == '' %}
+    <h4>{% trans "Unformatted Data" %}</h4>
+  {% endif %}
+
+{% endblock %}

@@ -117,7 +117,11 @@
         <tbody>
           {% for device in raid_devices.values %}
             <tr>
-              <td>{{ device.name }}</td>
+              <td>
+                <a href="{% url 'storage:raid-device' device.uuid %}">
+                  {{ device.simple_name }}
+                </a>
+              </td>
               <td>{{ device.size|filesizeformat }}</td>
               <td>{{ device.level_verbose }}</td>
               <td>{{ device.num_devices }}</td>

@@ -27,6 +27,7 @@ _INTERFACES: dict[str, str] = {
     'MDRaid': 'org.freedesktop.UDisks2.MDRaid',
     'ObjectManager': 'org.freedesktop.DBus.ObjectManager',
     'Partition': 'org.freedesktop.UDisks2.Partition',
+    'PartitionTable': 'org.freedesktop.UDisks2.PartitionTable',
     'Properties': 'org.freedesktop.DBus.Properties',
     'UDisks2': 'org.freedesktop.UDisks2',
 }
@@ -55,6 +56,13 @@ def _get_dbus_proxy(object_, interface):
                                   _DBUS_NAME, object_, interface)
 
 
+def _get_objects():
+    """Return a list of all UDisks2 objects."""
+    manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
+                              _INTERFACES['ObjectManager'])
+    return manager.GetManagedObjects()
+
+
 class Proxy:
     """Base methods for abstraction over UDisks2 DBus proxy objects."""
     interface: str | None = None
@@ -76,7 +84,7 @@ class Proxy:
         if value is None:
             return value
 
-        if signature.startswith('a('):
+        if signature.startswith('a(') or signature == 'ao':
             return value
 
         if signature == 'ay':
@@ -90,11 +98,25 @@ class Proxy:
 
         raise ValueError('Unhandled type')
 
+    @classmethod
+    def object_has_interface(cls, obj) -> bool:
+        """Return whether the object implements this interface."""
+        objects = _get_objects()
+        try:
+            interfaces = objects[obj.object_path]
+        except KeyError:
+            return False
+
+        return cls.interface in interfaces
+
 
 class Drive(Proxy):
     """Abstraction for UDisks2 Drive."""
     interface = _INTERFACES['Drive']
-    properties = {'id': ('s', 'Id')}
+    properties = {
+        'id': ('s', 'Id'),
+        'model': ('s', 'Model'),
+    }
 
 
 class BlockDevice(Proxy):
@@ -104,6 +126,7 @@ class BlockDevice(Proxy):
         'configuration': ('a(sa{sv})', 'Configuration'),
         'crypto_backing_device': ('o', 'CryptoBackingDevice'),
         'device': ('ay', 'Device'),
+        'drive': ('o', 'Drive'),
         'hint_ignore': ('b', 'HintIgnore'),
         'hint_system': ('b', 'HintSystem'),
         'id': ('s', 'Id'),
@@ -117,20 +140,125 @@ class BlockDevice(Proxy):
         'symlinks': ('aay', 'Symlinks'),
     }
 
+    @property
+    def drive(self):
+        """Return the Drive object associated with the block device."""
+        return Drive(self.__getattr__('drive'))
+
+    @property
+    def easy_id(self):
+        """Return a simplified identifier for the user."""
+        from django.utils.translation import gettext as _
+
+        ids = []
+        if Partition.object_has_interface(self):
+            ids.append(_('Partition'))
+
+        ids.append(self.drive.model)
+        return ' - '.join(ids)
+
+    def is_filesystem(self) -> bool:
+        """Return if the block device has a Filesystem."""
+        return Filesystem.object_has_interface(self)
+
+    @property
+    def filesystem(self) -> 'Filesystem':
+        """Return the object cast as Filesystem."""
+        return Filesystem(self.object_path)
+
+    def is_partition_table(self) -> bool:
+        """Return if the block device has a partition table."""
+        return PartitionTable.object_has_interface(self)
+
+    @property
+    def partition_table(self) -> 'PartitionTable':
+        """Return the object cast as PartitionTable."""
+        return PartitionTable(self.object_path)
+
 
 class Partition(Proxy):
     """Abstraction for UDisks2 Partition."""
     interface = _INTERFACES['Partition']
     properties = {
+        'name': ('s', 'Name'),
         'number': ('u', 'Number'),
+        'offset': ('t', 'Offset'),
+        'size': ('t', 'Size'),
         'table': ('o', 'Table'),
+        'type': ('s', 'Type'),
     }
+
+    @property
+    def block(self):
+        """Return the object cast as BlockDevice."""
+        return BlockDevice(self.object_path)
+
+    @property
+    def partition_table(self):
+        """Return the partition table as PartitionTable object."""
+        return PartitionTable(self.table)
+
+    @property
+    def type_verbose(self):
+        """Return partition type as a user visible string."""
+        from django.utils.translation import gettext as _
+
+        if self.partition_table.type == 'dos' and self.type:
+            type_map = {
+                '0x05': _('Extended'),
+                '0x07': _('NTFS'),
+                '0x0b': _('FAT32'),
+                '0x0c': _('FAT32'),
+                '0x0f': _('Extended'),
+                '0x82': _('Linux swap'),
+                '0x83': _('Linux filesystem'),
+                '0x8e': _('Logical Volume Manager (LVM)'),
+            }
+            return type_map.get(self.type.lower(), _('Other'))
+
+        if self.partition_table.type == 'gpt' and self.type:
+            type_map = {
+                '0fc63daf-8483-4772-8e79-3d69d8477de4':
+                    _('Linux filesystem'),
+                '0657fd6d-a4ab-43c4-84e5-0933c84b4f4f':
+                    _('Linux swap'),
+                '933ac7e1-2eb4-4f13-b844-0e14e2aef915':
+                    _('Linux home'),
+                '773f91ef-66d4-49b5-bd83-d683bf40ad16':
+                    _('Linux home'),
+                'ca7d7ccb-63ed-4c53-861c-1742536059cc':
+                    _('Linux encrypted'),
+                'e6d6d379-f507-44c2-a23c-238f2a3df928':
+                    _('Logical Volume Manager (LVM)'),
+            }
+            return type_map.get(self.type.lower(), _('Other'))
+
+        return _('Other')
+
+
+class PartitionTable(Proxy):
+    """Abstraction for UDisks2 PartitionTable."""
+    interface = _INTERFACES['PartitionTable']
+    properties = {
+        'partitions': ('ao', 'Partitions'),
+        'type': ('s', 'Type'),
+    }
+
+    @property
+    def partitions(self):
+        """Return a list of Partition objects."""
+        parts = self.__getattr__('partitions')
+        return sorted([Partition(part) for part in parts],
+                      key=lambda item: item.number)
 
 
 class Filesystem(Proxy):
     """Abstraction for UDisks2 Filesystem."""
     interface = _INTERFACES['Filesystem']
-    properties = {'mount_points': ('aay', 'MountPoints')}
+    properties = {
+        'mount_points': ('aay', 'MountPoints'),
+        'size': ('t', 'Size'),
+    }
 
 
 class Loop(Proxy):
@@ -180,6 +308,11 @@ class MDRaid(Proxy):
     block_device = None
 
     @property
+    def simple_name(self):
+        """Return a name of the RAID device without the hostname part."""
+        return self.name.rpartition(':')[2]
+
+    @property
     def active_devices(self):
         """Return active devices in a structure format"""
         devices = self.__getattr__('active_devices')
@@ -201,6 +334,21 @@ class MDRaid(Proxy):
             'raid5': _('Raid 5'),
             'raid6': _('Raid 6'),
             'raid10': _('Raid 10'),
+        }
+        return level_map.get(self.level, _('Unknown'))
+
+    @property
+    def level_description(self):
+        """Return the description of RAID level as user visible string."""
+        from django.utils.translation import gettext_lazy as _
+
+        level_map = {
+            'raid0': _('devices combined without redundancy'),
+            'raid1': _('devices are redundant copies of each other'),
+            'raid4': _('tolerates one device failure'),
+            'raid5': _('tolerates one device failure'),
+            'raid6': _('tolerates two device failures'),
+            'raid10': _('combination of devices that are redundant copies'),
         }
         return level_map.get(self.level, _('Unknown'))
 
@@ -228,9 +376,7 @@ def get_raid_devices():
     """List all the RAID devices and their details."""
     devices = {}
 
-    manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
-                              _INTERFACES['ObjectManager'])
-    objects = manager.GetManagedObjects()
+    objects = _get_objects()
     for object_, interface_and_properties in objects.items():
         if _INTERFACES['MDRaid'] not in interface_and_properties:
             continue
@@ -253,9 +399,7 @@ def get_disks():
     """List devices that can be ejected."""
     devices = []
 
-    manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
-                              _INTERFACES['ObjectManager'])
-    objects = manager.GetManagedObjects()
+    objects = _get_objects()
     for object_, interface_and_properties in objects.items():
         if _INTERFACES['Block'] not in interface_and_properties:
             continue
@@ -478,9 +622,7 @@ def _connect():
 
 def _check_failing_drives():
     """Check if any of the drives are failing and report."""
-    manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
-                              _INTERFACES['ObjectManager'])
-    objects = manager.GetManagedObjects()
+    objects = _get_objects()
     for _, interface_and_properties in objects.items():
         if _INTERFACES['Drive'] in interface_and_properties and \
            _INTERFACES['Ata'] in interface_and_properties:

@@ -5,6 +5,7 @@ import logging
 import urllib.parse
 
 from django.contrib import messages
+from django.http import Http404
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.urls import reverse
@@ -94,3 +95,21 @@ def eject(request, device_path):
         views.messages_error(request, _('Error ejecting device.'), exception)
 
     return redirect(reverse('storage:index'))
+
+
+def raid_device(request, uuid):
+    """View details of a RAID device."""
+    raid_devices = udisks2.get_raid_devices()
+    for device in raid_devices.values():
+        if device.uuid == uuid:
+            break
+    else:
+        raise Http404()
+
+    return TemplateResponse(
+        request, 'storage_raid_device.html', {
+            'title':
+                _('Disk Array (RAID): {name}').format(name=device.simple_name),
+            'device':
+                device
+        })

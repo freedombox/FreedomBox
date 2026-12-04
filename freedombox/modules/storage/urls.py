@@ -11,5 +11,7 @@ urlpatterns = [
     re_path(r'^sys/storage/$', views.StorageAppView.as_view(), name='index'),
     re_path(r'^sys/storage/expand$', views.expand, name='expand'),
     re_path(r'^sys/storage/eject/(?P<device_path>[A-Za-z0-9%_.\-~]+)/$',
-            views.eject, name='eject')
+            views.eject, name='eject'),
+    re_path(r'^sys/storage/raid/(?P<uuid>[a-f0-9:]+)/$', views.raid_device,
+            name='raid-device')
 ]
