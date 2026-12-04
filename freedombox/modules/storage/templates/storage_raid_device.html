@@ -4,6 +4,7 @@
 {% endcomment %}
 
 {% load i18n %}
+{% load extras %}
 
 {% block content %}
 
@@ -25,7 +26,7 @@
       </tr>
       <tr>
         <th>{% trans "Size" %}</th>
-        <td>{{ device.size|filesizeformat }}</td>
+        <td>{{ device.size|format_bytes }}, {{ device.size|format_bytes_si }}, {{ device.size }} {% trans "bytes" %}</td>
       </tr>
       <tr>
         <th>{% trans "No. of devices" %}</th>
@@ -88,7 +89,7 @@
             <td>{{ member_device.slot }}</td>
             <td>{{ member_device.block.preferred_device }}</td>
             <td>{{ member_device.block.easy_id }}</td>
-            <td>{{ member_device.block.size|filesizeformat }}</td>
+            <td>{{ member_device.block.size|format_bytes }}</td>
             <td>{{ member_device.state_verbose.0 }}</td>
             <td>{{ member_device.num_read_errors }}</td>
           </tr>
@@ -114,7 +115,7 @@
           </tr>
           <tr>
             <th>{% trans "Size" %}</th>
-            <td>{{ filesystem.size|filesizeformat }}</td>
+            <td>{{ filesystem.size|format_bytes }}, {{ filesystem.size|format_bytes_si }}, {{ filesystem.size }} {% trans "bytes" %}</td>
           </tr>
           <tr>
             <th>{% trans "Mount points" %}</th>
@@ -151,8 +152,8 @@
                   ({{ partition.block.id_type }})
                 {% endif %}
               </td>
-              <td>{{ partition.offset|filesizeformat }}</td>
-              <td>{{ partition.size|filesizeformat }}</td>
+              <td>{{ partition.offset|format_bytes }}</td>
+              <td>{{ partition.size|format_bytes }}</td>
               <td></td>
             </tr>
           {% endfor %}

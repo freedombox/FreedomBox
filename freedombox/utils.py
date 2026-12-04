@@ -223,3 +223,29 @@ def format_bytes(size: float) -> str:
 
     size /= 1024**4
     return _('{disk_size:.1f} TiB').format(disk_size=size)
+
+
+def format_bytes_si(size: float) -> str:
+    """Return human readable disk size (in SI units: KB/MB) from bytes."""
+    from django.utils.translation import gettext_lazy as _
+
+    if not size:
+        return '0'
+
+    if size < 1000:
+        return _('{disk_size} bytes').format(disk_size=size)
+
+    if size < 1000**2:
+        size /= 1000
+        return _('{disk_size:.1f} KB').format(disk_size=size)
+
+    if size < 1000**3:
+        size /= 1000**2
+        return _('{disk_size:.1f} MB').format(disk_size=size)
+
+    if size < 1000**4:
+        size /= 1000**3
+        return _('{disk_size:.1f} GB').format(disk_size=size)
+
+    size /= 1000**4
+    return _('{disk_size:.1f} TB').format(disk_size=size)

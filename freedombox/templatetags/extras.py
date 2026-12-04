@@ -127,3 +127,15 @@ def icon(url: str, *args, **kwargs):
         icon_text = add_attributes(icon_text)
 
     return mark_safe(icon_text)
+
+
+@register.filter(name='format_bytes')
+def format_bytes(size: int):
+    """Return human readable disk size (in IEC units: KiB/MiB) from bytes."""
+    return utils.format_bytes(size)
+
+
+@register.filter(name='format_bytes_si')
+def format_bytes_si(size: int):
+    """Return human readable disk size (in SI units: KB/MB) from bytes."""
+    return utils.format_bytes_si(size)
