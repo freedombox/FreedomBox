@@ -15,7 +15,7 @@ from freedombox.diagnostic_check import DiagnosticCheck, Result
 from freedombox.errors import FbxError
 from freedombox.modules.backups.components import BackupRestore
 from freedombox.package import Packages
-from freedombox.utils import format_lazy
+from freedombox.utils import format_bytes, format_lazy
 
 from . import manifest, privileged, udisks2
 
@@ -216,30 +216,6 @@ def is_expandable(device):
         return privileged.is_partition_expandable(device, _log_error=False)
     except Exception:
         return False
-
-
-def format_bytes(size):
-    """Return human readable disk size from bytes."""
-    if not size:
-        return size
-
-    if size < 1024:
-        return _('{disk_size:.1f} bytes').format(disk_size=size)
-
-    if size < 1024**2:
-        size /= 1024
-        return _('{disk_size:.1f} KiB').format(disk_size=size)
-
-    if size < 1024**3:
-        size /= 1024**2
-        return _('{disk_size:.1f} MiB').format(disk_size=size)
-
-    if size < 1024**4:
-        size /= 1024**3
-        return _('{disk_size:.1f} GiB').format(disk_size=size)
-
-    size /= 1024**4
-    return _('{disk_size:.1f} TiB').format(disk_size=size)
 
 
 def get_error_message(error):

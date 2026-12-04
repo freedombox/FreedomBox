@@ -11,8 +11,8 @@ import ruamel.yaml
 from django.test.client import RequestFactory
 from ruamel.yaml.compat import StringIO
 
-from freedombox.utils import (SafeFormatter, YAMLFile, is_user_admin,
-                              is_valid_user_name)
+from freedombox.utils import (SafeFormatter, YAMLFile, format_bytes,
+                              is_user_admin, is_valid_user_name)
 
 
 def test_is_valid_user_name():
@@ -162,3 +162,24 @@ def test_safe_string_formatter(input_, output):
     """Test the safe string formatter."""
     formatter = SafeFormatter()
     assert output == formatter.vformat(*input_)
+
+
+@pytest.mark.parametrize('input_, output', (
+    (0, '0'),
+    (256, '256 bytes'),
+    (1023, '1023 bytes'),
+    (1024, '1.0 KiB'),
+    (1124, '1.1 KiB'),
+    (1124 * 3, '3.3 KiB'),
+    (1024**2 - 100, '1023.9 KiB'),
+    (1024**2 - 1, '1024.0 KiB'),
+    (1024**2, '1.0 MiB'),
+    (1024**3 - 1, '1024.0 MiB'),
+    (1024**3, '1.0 GiB'),
+    (1024**4 - 1, '1024.0 GiB'),
+    (1024**4, '1.0 TiB'),
+    (1024**5, '1024.0 TiB'),
+))
+def test_format_bytes(input_, output):
+    """Test formatting bytes into human readable units (IEC)."""
+    assert output == format_bytes(input_)

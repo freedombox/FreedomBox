@@ -15,7 +15,7 @@ from django.utils.translation import gettext as _
 from django.views.generic.edit import FormView
 
 from freedombox import app as app_module
-from freedombox import views
+from freedombox import utils, views
 from freedombox.errors import FbxError
 from freedombox.modules import storage
 from freedombox.modules.kiwix import privileged
@@ -61,7 +61,7 @@ class AddPackageView(SuccessMessageMixin, FormView):
                 'Error getting information about root partition: %s',
                 exception)
         else:
-            context['max_filesize'] = storage.format_bytes(
+            context['max_filesize'] = utils.format_bytes(
                 mount_info['free_bytes'])
 
         return context

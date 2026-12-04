@@ -197,3 +197,29 @@ class SafeFormatter(string.Formatter):
 def gettext_noop(message: str) -> str:
     """Do nothing. Using this method marks the string for translation."""
     return message
+
+
+def format_bytes(size: float) -> str:
+    """Return human readable disk size (in IEC units: KiB/MiB) from bytes."""
+    from django.utils.translation import gettext_lazy as _
+
+    if not size:
+        return '0'
+
+    if size < 1024:
+        return _('{disk_size} bytes').format(disk_size=size)
+
+    if size < 1024**2:
+        size /= 1024
+        return _('{disk_size:.1f} KiB').format(disk_size=size)
+
+    if size < 1024**3:
+        size /= 1024**2
+        return _('{disk_size:.1f} MiB').format(disk_size=size)
+
+    if size < 1024**4:
+        size /= 1024**3
+        return _('{disk_size:.1f} GiB').format(disk_size=size)
+
+    size /= 1024**4
+    return _('{disk_size:.1f} TiB').format(disk_size=size)

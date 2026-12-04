@@ -12,7 +12,7 @@ from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
-from freedombox import views
+from freedombox import utils, views
 from freedombox.modules import storage
 
 from . import privileged, udisks2
@@ -33,7 +33,7 @@ class StorageAppView(views.AppView):
         disks = storage.get_disks()
         root_device = storage.get_root_device(disks)
         expandable_root_size = storage.is_expandable(root_device)
-        expandable_root_size = storage.format_bytes(expandable_root_size)
+        expandable_root_size = utils.format_bytes(expandable_root_size)
 
         context['disks'] = disks
         context['expandable_root_size'] = expandable_root_size
@@ -51,7 +51,7 @@ def expand(request):
         return redirect(reverse('storage:index'))
 
     expandable_root_size = storage.is_expandable(root_device)
-    expandable_root_size = storage.format_bytes(expandable_root_size)
+    expandable_root_size = utils.format_bytes(expandable_root_size)
     return TemplateResponse(
         request, 'storage_expand.html', {
             'title': _('Expand Root Partition'),
