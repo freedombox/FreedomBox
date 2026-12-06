@@ -6,6 +6,7 @@ Views for WireGuard application.
 import base64
 import urllib.parse
 from io import BytesIO
+from typing import Tuple
 
 from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
@@ -55,28 +56,63 @@ class AddClientView(SuccessMessageMixin, FormView):
     template_name = 'wireguard_add_client.html'
     success_url = reverse_lazy('wireguard:index')
     success_message = _('Added new client.')
+    _public_key: str | None = None
+    _private_key: str | None = None
+    _name: str | None = None
+
+    def _get_client_key_pair(self) -> Tuple[str, str]:
+        """Return a newly generated public/private key pair."""
+        if not self._private_key or not self._public_key:
+            (self._private_key,
+             self._public_key) = utils.generate_client_keypair()
+
+        return self._private_key, self._public_key
+
+    def _get_name(self) -> str:
+        """Return a name for the client."""
+        if not self._name:
+            self._name = utils.client_get_free_name()
+
+        return self._name
 
     def get_context_data(self, **kwargs):
         """Return additional context for rendering the template."""
         context = super().get_context_data(**kwargs)
-        context['title'] = _('Add Allowed Client')
+        context['title'] = _('Add Client')
 
-        # Show next available IP.
-        try:
-            connection = utils._server_connection()
-            setting_name = utils.nm.SETTING_WIREGUARD_SETTING_NAME
-            settings = connection.get_setting_by_name(setting_name)
-            context['next_ip'] = utils._get_next_available_ip_address(settings)
-        except Exception:
-            context['next_ip'] = None
+        # Server information
+        context['server'] = utils.get_info()['my_server']
+
+        # Get name
+        context['client_name'] = self._get_name()
+
+        # Generate key pair
+        (context['client_privkey'],
+         context['client_pubkey']) = self._get_client_key_pair()
+
+        # Get next available IP.
+        context['next_ipv4_address'], context[
+            'next_ipv6_address'] = utils.get_next_available_ip_addresses()
+
+        # Get domains
+        context['server_endpoints'] = DomainName.list_names(
+            filter_for_service='wireguard')
 
         return context
 
+    def get_initial(self):
+        """Return initial form data."""
+        initial = super().get_initial()
+        initial['name'] = self._get_name()
+        initial['public_key'] = self._get_client_key_pair()[1]
+        return initial
+
     def form_valid(self, form):
         """Add the client."""
+        name = form.cleaned_data.get('name')
         public_key = form.cleaned_data.get('public_key')
         try:
-            utils.add_client(public_key)
+            utils.add_client(public_key, name)
         except ValueError:
             messages.warning(self.request,
                              _('Client with public key already exists'))
@@ -109,18 +145,19 @@ def auto_add_client_view(request):
     # Generate key pair
     client_privkey, client_pubkey = utils.generate_client_keypair()
 
-    # Gather information
-    connection = utils._server_connection()
-    setting_name = utils.nm.SETTING_WIREGUARD_SETTING_NAME
-    settings = connection.get_setting_by_name(setting_name)
-    next_ip = utils._get_next_available_ip_address(settings)
-    domains_info = {}
+    # Add a new client
+    client_name = utils.client_get_free_name()
+    ipv4_address, ipv6_address = utils.add_client(client_pubkey, client_name)
 
     # Prepare config and QR codes based on endpoint.
+    server_ipv4_address = server_info['ipv4_address']
+    server_ipv6_address = server_info['ipv6_address']
+    domains_info = {}
     for domain in domains:
         endpoint = f'{domain}:{port}'
-        config = utils.build_client_config(next_ip, client_privkey,
-                                           client_pubkey, endpoint)
+        config = utils.build_client_config(ipv4_address, ipv6_address,
+                                           client_privkey, client_pubkey,
+                                           endpoint, server_ipv4_address)
         qr_code = get_qr_code(config)
 
         domains_info[domain] = {
@@ -129,17 +166,18 @@ def auto_add_client_view(request):
             'config': base64.b64encode(config.encode()).decode(),
         }
 
-    # Add a new client
-    utils.add_client(client_pubkey)
-
     return TemplateResponse(
         request, 'wireguard_auto_add_client.html', {
             'title': _('Client Added'),
             'server_pubkey': server_info['public_key'],
+            'client_name': client_name,
             'client_pubkey': client_pubkey,
             'client_privkey': client_privkey,
-            'next_ip': next_ip,
+            'ipv4_address': ipv4_address,
+            'ipv6_address': ipv6_address,
             'domains': domains_info,
+            'server_ipv4_address': server_ipv4_address,
+            'server_ipv6_address': server_ipv6_address,
         })
 
 
@@ -150,7 +188,7 @@ class ShowClientView(SuccessMessageMixin, TemplateView):
     def get_context_data(self, **kwargs) -> dict[str, object]:
         """Return additional context data for rendering the template."""
         context = super().get_context_data(**kwargs)
-        context['title'] = _('Allowed Client')
+        context['title'] = _('Client')
 
         public_key = urllib.parse.unquote(self.kwargs['public_key'])
         server_info = utils.get_info()['my_server']
@@ -183,22 +221,29 @@ class EditClientView(SuccessMessageMixin, FormView):
     def get_initial(self):
         """Get initial form data."""
         initial = super().get_initial()
-        initial['public_key'] = urllib.parse.unquote(self.kwargs['public_key'])
+        public_key = urllib.parse.unquote(self.kwargs['public_key'])
+        initial['public_key'] = public_key
+        initial['name'] = utils.client_get_name(public_key)
         return initial
 
     def form_valid(self, form):
         """Update the client."""
+        old_name = form.initial['name']
+        name = form.cleaned_data.get('name')
+
         old_public_key = form.initial['public_key']
         public_key = form.cleaned_data.get('public_key')
 
         if old_public_key != public_key:
             try:
-                utils.add_client(public_key)
+                utils.add_client(public_key, name)
             except ValueError:
                 messages.warning(self.request,
                                  _('Client with public key already exists'))
 
             utils.remove_client(old_public_key)
+        elif old_name != name:
+            utils.client_set_name(public_key, name)
 
         return super().form_valid(form)
 
@@ -210,8 +255,10 @@ class DeleteClientView(SuccessMessageMixin, TemplateView):
     def get_context_data(self, **kwargs):
         """Return additional context data for rendering the template."""
         context = super().get_context_data(**kwargs)
-        context['title'] = _('Delete Allowed Client')
-        context['public_key'] = urllib.parse.unquote(self.kwargs['public_key'])
+        context['title'] = _('Delete Client')
+        public_key = urllib.parse.unquote(self.kwargs['public_key'])
+        context['public_key'] = public_key
+        context['name'] = utils.client_get_name(public_key)
         return context
 
     def post(self, request, public_key):
@@ -287,8 +334,7 @@ class EditServerView(SuccessMessageMixin, FormView):
         if not server:
             raise Http404
 
-        initial['ip_address_and_network'] = server.get(
-            'ip_address_and_network')
+        initial['ip_addresses'] = server['ip_addresses']
         if server['peers']:
             peer = next(peer for peer in server['peers'].values())
             initial['peer_endpoint'] = peer['endpoint']

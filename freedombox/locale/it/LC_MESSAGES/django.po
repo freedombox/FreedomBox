@@ -7,9 +7,10 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
-"PO-Revision-Date: 2026-08-13 18:51+0000\n"
-"Last-Translator: Pierfrancesco Passerini <p.passerini@gmail.com>\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
+"PO-Revision-Date: 2026-11-27 19:51+0000\n"
+"Last-Translator: Pierfrancesco Passerini "
+"<passero@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/freedombox/"
 "freedombox/it/>\n"
 "Language: it\n"
@@ -17,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: freedombox/config.py:103
 #, python-brace-format
@@ -41,12 +42,12 @@ msgstr "Il servizio {service_name} è in esecuzione"
 #: freedombox/daemon.py:228
 #, python-brace-format
 msgid "Listening on {kind} port {listen_address}:{port}"
-msgstr "In ascolto sulla porta {kind}{listen_address}:{port}"
+msgstr "In ascolto sulla porta {kind} {listen_address}:{port}"
 
 #: freedombox/daemon.py:231
 #, python-brace-format
 msgid "Listening on {kind} port {port}"
-msgstr "In ascolto sulla porta{port}:{kind}"
+msgstr "In ascolto sulla porta {port}:{kind}"
 
 #: freedombox/daemon.py:302
 #, python-brace-format
@@ -352,6 +353,11 @@ msgstr "Deposito"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "Nome"
 
@@ -527,7 +533,7 @@ msgstr "Configurazione"
 msgid "Borg"
 msgstr "Borg"
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
@@ -535,41 +541,41 @@ msgstr ""
 "Connessione rifiutata - assicurarsi di aver fornito le credenziali corrette "
 "e che il server sia in funzione."
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "Connessione rifiutata"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "Repository non trovato"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "Passphrase di crittografia errata"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "Accesso SSH rifiutato"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr ""
 "Il percorso del repository non è né vuoto né un repository di backup "
 "esistente."
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "Un archivio con il nome specificato esiste già nel repository."
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr "Nel repository non c'è nessun archivio con il nome indicato."
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr "Il sistema di backup è impegnato in un'altra operazione."
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr "Spazio insufficiente sul disco o nella posizione remota."
 
@@ -710,11 +716,11 @@ msgstr "Pianificazione"
 
 #: freedombox/modules/backups/templates/backups_repository.html:44
 msgid "Unmount Location"
-msgstr "Rimuovi la destinazione"
+msgstr "Smonta destinazione"
 
 #: freedombox/modules/backups/templates/backups_repository.html:55
 msgid "Mount Location"
-msgstr "Punto di montaggio"
+msgstr "Monta destinazione"
 
 #: freedombox/modules/backups/templates/backups_repository.html:66
 msgid "Remove Backup Location. This will not delete the remote backup."
@@ -922,7 +928,7 @@ msgid ""
 "audio, video and PDF documents can be previewed in the browser. Shared files "
 "can be set to expire after a time period."
 msgstr ""
-"bepasty è un applicazione web che permette di caricare e condividere file di "
+"bepasty è un'applicazione web che permette di caricare e condividere file di "
 "grosse dimensioni. Inoltre testo e frammenti di codice possono essere "
 "copiati e condivisi. Dal browser è possibile avere la preview di testo, "
 "immagini, audio, video e documenti PDF. I file condivisi possono essere "
@@ -1076,7 +1082,6 @@ msgstr "Visualizza"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1084,9 +1089,10 @@ msgstr "Visualizza"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "Cancella"
@@ -1107,7 +1113,7 @@ msgstr "Amministratore"
 msgid "Configuration updated."
 msgstr "Configurazione aggiornata."
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1141,9 +1147,9 @@ msgid ""
 "machines on local network. It is also incompatible with sharing Internet "
 "connection from {box_name}."
 msgstr ""
-"Attualmente, sul {box_name}, BIND viene usato solamente per risolvere le "
-"richieste DNS di altri dispositivi della rete locale. E' inoltre compatibile "
-"con la condivisione della connessione Internet del {box_name}."
+"Attualmente, sul {box_name}, BIND viene usato solo per risolvere le "
+"richieste DNS di altri dispositivi della rete locale. Inoltre non è "
+"compatibile con la condivisione della connessione Internet del {box_name}."
 
 #: freedombox/modules/bind/__init__.py:40
 msgid "BIND"
@@ -1168,7 +1174,6 @@ msgstr "DNS"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "Server"
 
@@ -1211,7 +1216,7 @@ msgstr "Aggiorna l'indirizzo IP e i domini"
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -1958,7 +1963,7 @@ msgstr ""
 "La soluzione è assegnare un nome DNS al tuo IP e aggiornare il tuo nome DNS "
 "ogni volta che cambia il tuo indirizzo IP. Il DNS dinamico ti consente di "
 "inviare il tuo IP corrente al server <a href=\"http://"
-"gnudip2.sourceforge.net/\" target=\"_blank\">GnuPID</a>. Successivamente, il "
+"gnudip2.sourceforge.net/\" target=\"_blank\">GnuDIP</a>. Successivamente, il "
 "server assegnerà il tuo nome DNS al nuovo IP; se qualcuno cercherà il tuo "
 "nome DNS in Internet, riceverà come risposta l'indirizzo IP corrente."
 
@@ -1982,9 +1987,9 @@ msgid ""
 "Alternatively, you may find a free update URL based service at <a "
 "href='http://freedns.afraid.org/' target='_blank'>freedns.afraid.org</a>."
 msgstr ""
-"In alternativa, è possibile trovare un servizio gratuito basato su URL di "
-"aggiornamento all'indirizzo <a href=\"‘http://freedns.afraid.org/’\" "
-"target=\"‘_blank’\">freedns.afraid.org</a>."
+"In alternativa, è possibile trovare un servizio di aggiornamento gratuito "
+"basato su URL all'indirizzo <a href=\"http://freedns.afraid.org/\" "
+"target=\"_blank\">freedns.afraid.org</a>."
 
 #: freedombox/modules/dynamicdns/__init__.py:50
 msgid ""
@@ -2008,9 +2013,9 @@ msgid ""
 "used within the URL. For details see the update URL templates of the example "
 "providers."
 msgstr ""
-"Le Variabili &lt;User&gt;, &lt;Pass&gt;, &lt;Ip&gt;, &lt;Dominio&gt; possono "
-"essere usati all'interno dell'URL. Per maggiori dettagli vedi i modelli di "
-"URL del provider d'esempio."
+"Le Variabili &lt;User&gt;, &lt;Pass&gt;, &lt;Ip&gt;, &lt;Domain&gt; possono "
+"essere usate all'interno dell'URL. Per ulteriori dettagli, vedi i modelli di "
+"URL di aggiornamento forniti come esempio."
 
 #: freedombox/modules/dynamicdns/forms.py:24
 msgid ""
@@ -2061,6 +2066,8 @@ msgid ""
 "Select based on what your ISP provides: a public IPv4 address, a public IPv6 "
 "address, or both."
 msgstr ""
+"Seleziona un'opzione prevista dal tuo ISP: un indirizzo IPv4 pubblico, un "
+"indirizzo IPv6 pubblico o entrambi."
 
 #: freedombox/modules/dynamicdns/forms.py:52
 msgid "GnuDIP"
@@ -2068,25 +2075,19 @@ msgstr "GnuDIP"
 
 #: freedombox/modules/dynamicdns/forms.py:55
 msgid "Other update URL"
-msgstr "URL aggiornamento alternativo"
+msgstr "URL alternativo per l'aggiornamento"
 
 #: freedombox/modules/dynamicdns/forms.py:57
-#, fuzzy
-#| msgid "IP address"
 msgid "IPv4 address only"
-msgstr "Indirizso IP"
+msgstr "Solo indirizzo IPv4"
 
 #: freedombox/modules/dynamicdns/forms.py:58
-#, fuzzy
-#| msgid "IP address"
 msgid "IPv6 address only"
-msgstr "Indirizso IP"
+msgstr "Solo indirizzo IPv6"
 
 #: freedombox/modules/dynamicdns/forms.py:59
-#, fuzzy
-#| msgid "Not a valid IP address."
 msgid "Both IPv4 and IPv6 addresses"
-msgstr "Non è un indirizzo IP valido."
+msgstr "Entrambi gli indirizzi IPv4 e IPv6"
 
 #: freedombox/modules/dynamicdns/forms.py:61
 msgid "Service Type"
@@ -2102,7 +2103,7 @@ msgstr "Nome Server Invalido"
 
 #: freedombox/modules/dynamicdns/forms.py:72
 msgid "Update URL"
-msgstr "Aggiorna URL"
+msgstr "URL per l'aggiornamento"
 
 #: freedombox/modules/dynamicdns/forms.py:76
 msgid "Accept all SSL certificates"
@@ -2136,10 +2137,8 @@ msgid "Show password"
 msgstr "Mostra password"
 
 #: freedombox/modules/dynamicdns/forms.py:100
-#, fuzzy
-#| msgid "IP Address"
 msgid "IP Address Type"
-msgstr "Indirizzo IP"
+msgstr "Tipo indirizzo IP"
 
 #: freedombox/modules/dynamicdns/forms.py:117
 msgid "This field is required."
@@ -2188,8 +2187,9 @@ msgid "Last update"
 msgstr "Ultimo aggiornamento"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
-#, fuzzy
-#| msgid "IP addresses"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 msgid "IP Addresses"
 msgstr "Indirizzi IP"
 
@@ -2431,7 +2431,7 @@ msgstr "XMPP"
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "Stato"
@@ -2443,10 +2443,10 @@ msgid ""
 "like <i>username@%(domain_name)s</i>. You can setup your domain on the "
 "system <a href=\"%(names_url)s\">Name Services</a> page."
 msgstr ""
-"Il tuo dominio server XMPP è impostato su <b>%(domain_name)s</b>. Gli ID "
-"utente appariranno in forma di <i>username@%(domain_name)s</i>. Puoi "
-"impostare il tuo dominio nel sistema <a href=\"%(names_url)s\">. Configura "
-"la pagina </a>."
+"Il dominio del tuo server XMPP è impostato su <b>%(domain_name)s</b>. Gli ID "
+"utente avranno il formato <i>username@%(domain_name)s</i>. Puoi configurare "
+"il tuo dominio nella pagina <a href=\"%(names_url)s\">Nome Servizi</a> del "
+"sistema."
 
 #: freedombox/modules/ejabberd/templates/ejabberd.html:29
 #, python-format
@@ -2515,23 +2515,11 @@ msgstr ""
 msgid "Postfix/Dovecot"
 msgstr "Postfix/Dovecot"
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr "Altre email"
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr "Stessa mailbox"
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "I propri alias di email"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "Dominio primario"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
@@ -2539,25 +2527,25 @@ msgstr ""
 "Le mail sono ricevute per tutti i domini configurati nel sistema. Tra "
 "questi, selezionare il più importante."
 
-#: freedombox/modules/email/forms.py:34
-msgid "New alias (without @domain)"
-msgstr "Nuova alias (senza @dominio)"
-
 #: freedombox/modules/email/forms.py:41
+msgid "New alias (without @domain)"
+msgstr "Nuovo alias (senza @dominio)"
+
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr "Contiene caratteri non consentiti"
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr "Deve iniziare e finire con a-z o 0-9"
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr "Non può essere un numero"
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "Alias"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2590,23 +2578,57 @@ msgstr "IMAP"
 msgid "Spam control"
 msgstr "Verifica dello Spam"
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "Gestire gli alias"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr "Non si dispone di alias email."
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add new app"
+msgid "Add new alias"
+msgstr "Aggiungi una nuova app"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "Creare un nuovo alias email"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr "Chiudi"
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "Aggiungi"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "Cancella"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr "Non si dispone di alias email."
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "I propri alias di email"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "Utenti"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -2812,7 +2834,7 @@ msgstr "Wiki"
 #: freedombox/modules/infinoted/manifest.py:46
 #: freedombox/modules/tiddlywiki/manifest.py:20
 msgid "Note taking"
-msgstr "Nota:"
+msgstr "Appunti"
 
 #: freedombox/modules/featherwiki/manifest.py:18
 #: freedombox/modules/ikiwiki/manifest.py:15
@@ -2998,7 +3020,7 @@ msgstr "Porta {name} ({details}) non disponibile per reti esterne"
 #: freedombox/modules/firewall/manifest.py:10
 #: freedombox/modules/tor/templates/tor.html:24
 msgid "Ports"
-msgstr "Ports"
+msgstr "Porte"
 
 #: freedombox/modules/firewall/manifest.py:10
 msgid "Blocking"
@@ -3106,7 +3128,7 @@ msgstr ""
 
 #: freedombox/modules/first_boot/forms.py:19
 msgid "Firstboot Wizard Secret"
-msgstr "Firstboot Wizard Secret"
+msgstr "Segreto al primo avvio"
 
 #: freedombox/modules/first_boot/templates/firstboot_complete.html:15
 msgid "Setup Complete! Next Steps:"
@@ -3420,14 +3442,14 @@ msgstr "Manuale"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "Assistenza"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr "Invia feedback"
@@ -3435,7 +3457,7 @@ msgstr "Invia feedback"
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "Collabora"
@@ -3775,16 +3797,23 @@ msgstr ""
 "Oppure inviare una email alla nostra <a href=\"mailto:freedombox-"
 "discuss@alioth-lists.debian.net\">mailing list</a>."
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "FAQ e documentazione"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "Informazioni su {box_name}"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "Manuale {box_name}"
@@ -4022,9 +4051,9 @@ msgid ""
 "client and install it. Then start Gobby and select \"Connect to Server\" and "
 "enter your {box_name}'s domain name."
 msgstr ""
-"Per utilizzarlo, <a href=\"https://gobby.github.io/\">, scaricare Gobby</a>, "
-"client desktop e installarlo. Quindi, avviare Hobby e selezionare \"Connetti "
-"al Server\" ed accedere al proprio nome di dominio {box_name}."
+"Per utilizzarlo, <a href=\"https://gobby.github.io/\"> scaricare Gobby</a>, "
+"client desktop e installarlo. Quindi, avviare Gobby e selezionare \"Connetti "
+"al server\" ed accedere al proprio nome di dominio {box_name}."
 
 #: freedombox/modules/infinoted/__init__.py:41
 msgid "infinoted"
@@ -4045,8 +4074,8 @@ msgid ""
 "Start Gobby and select \"Connect to Server\" and enter your {box_name}'s "
 "domain name."
 msgstr ""
-"Avvia Bobby e selezione \"Connect to Server\", e entra nel nome di dominio "
-"del tuo {box_name}."
+"Avvia Gobby, seleziona «Connetti al server...» e inserisci il nome di "
+"dominio del tuo {box_name}."
 
 #: freedombox/modules/infinoted/manifest.py:46
 msgid "Collaborative editing"
@@ -4118,6 +4147,12 @@ msgstr "Web chat"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "Client"
 
@@ -4351,7 +4386,7 @@ msgstr "Nessun certificato"
 
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:80
 msgid "Re-obtain"
-msgstr "Riottieni"
+msgstr "Rinnova"
 
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:93
 msgid "Revoke"
@@ -4359,7 +4394,7 @@ msgstr "Revoca"
 
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:101
 msgid "Obtain"
-msgstr "Ottieni"
+msgstr "Richiedi"
 
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:112
 #, python-format
@@ -4367,8 +4402,8 @@ msgid ""
 "No domains have been configured. <a href=\"%(names_url)s\">Configure "
 "domains</a> to be able to obtain certificates for them."
 msgstr ""
-"Non sono stati configurati domini. <a href=\"%(names_url)s\">Configurare i "
-"domini</a> per poter ottenere i certificati per essi."
+"Non sono stati configurati domini. <a href=\"%(names_url)s\">Configura i "
+"domini</a> per poter ottenere i relativi certificati."
 
 #: freedombox/modules/letsencrypt/views.py:40
 #, python-brace-format
@@ -4376,8 +4411,8 @@ msgid ""
 "Certificate successfully revoked for domain {domain}.This may take a few "
 "moments to take effect."
 msgstr ""
-"Certificato revocato correttamente per il dominio {domain}. Ciò può "
-"richiedere alcuni minuti per avere effetto."
+"Certificato revocato correttamente per il dominio {domain}. L'operazione può "
+"richiedere alcuni minuti."
 
 #: freedombox/modules/letsencrypt/views.py:46
 #, python-brace-format
@@ -4394,7 +4429,7 @@ msgstr "Certificato correttamente ottenuto per il dominio {domain}"
 #: freedombox/modules/letsencrypt/views.py:82
 #, python-brace-format
 msgid "Failed to obtain certificate for domain {domain}"
-msgstr "Fallito l'ottenimento del certificato per il dominio {domain}"
+msgstr "Impossibile ottenere il certificato per il dominio {domain}"
 
 #: freedombox/modules/letsencrypt/views.py:95
 #, python-brace-format
@@ -4864,8 +4899,8 @@ msgstr "Abilita PVP"
 #: freedombox/modules/minetest/forms.py:26
 msgid "Enabling Player Vs Player will allow players to damage other players."
 msgstr ""
-"L'abilitazione di Player VS Player, consentirà ai giocatori di danneggiare "
-"altri giocatori."
+"L'attivazione di Player Vs Player (PvP), consentirà ai giocatori di "
+"danneggiarsi a vicenda."
 
 #: freedombox/modules/minetest/forms.py:30
 msgid "Enable damage"
@@ -5129,9 +5164,9 @@ msgid ""
 "href=\"http://mumble.info\">Clients</a> to connect to Mumble from your "
 "desktop and mobile devices are available."
 msgstr ""
-"Non puoi connetterti al tuo server Mumble tramite la porta 64738 usata da "
-"Mumble. Per connettersi a Mumble dai propri dispositivi, desktop e mobile, "
-"sono disponibili dei <a href=\"http://mumble.info\">client</a>."
+"Puoi connetterti al tuo server Mumble sulla porta standard 64738. Sono "
+"disponibili <a href=\"http://mumble.info\">client</a> per connettersi a "
+"Mumble da desktop e dispositivi mobili."
 
 #: freedombox/modules/mumble/__init__.py:46
 #: freedombox/modules/mumble/manifest.py:9
@@ -5168,7 +5203,7 @@ msgstr ""
 
 #: freedombox/modules/mumble/forms.py:48
 msgid "Set the name for the root channel"
-msgstr "Impostar il nome per il canale principale"
+msgstr "Impostare il nome per il canale principale"
 
 #: freedombox/modules/mumble/forms.py:52
 msgid ""
@@ -5360,7 +5395,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5553,6 +5589,9 @@ msgstr "Valore opzionale."
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "DNS Server"
 
@@ -5650,7 +5689,7 @@ msgstr "SSID"
 
 #: freedombox/modules/networks/forms.py:313
 msgid "The visible name of the network."
-msgstr "Il nome visibile sella rete."
+msgstr "Il nome visibile della rete."
 
 #: freedombox/modules/networks/forms.py:315
 #: freedombox/modules/networks/templates/connection_show.html:153
@@ -5705,7 +5744,7 @@ msgid ""
 "an access point, connect only if the BSSID of the access point matches the "
 "one provided. Example: 00:11:22:aa:bb:cc."
 msgstr ""
-"Valore opzionale. Identifivativo univoco per l'access point. Durante la "
+"Valore opzionale. Identificativo univoco per l'access point. Durante la "
 "connessione verificare che il BSSID dell'access point combaci con quello "
 "fornito. Per esempio: 00:11:22:aa:bb:cc."
 
@@ -5787,11 +5826,11 @@ msgstr ""
 "Possiedo un indirizzo IP pubblico che può cambiare nel tempo<p class=\"help-"
 "block\">Questo significa che puoi essere raggiunto da altri dispositivi "
 "quando sarai connesso ad Internet. Ogni volta che ti connetti ad Internet "
-"con mio ISP (Internet Service Provider - fornitore di servizi Internet), "
-"potrai ottenere un indirizzo IP diverso, specialmente dopo un certo periodo "
-"in cui sarai rimasto scollegato. Molti ISP offrono questo tipo di "
-"connettività. Se si possiede un indirizzo IP pubblico, ma non si è certi se, "
-"nel tempo, esso cambia o meno, è opportuno selezionare questa opzione.</p>"
+"con il proprio ISP (Internet Service Provider), potrai ottenere un indirizzo "
+"IP diverso, specialmente dopo un certo periodo in cui sarai rimasto "
+"scollegato. Molti ISP offrono questo tipo di connettività. Se si possiede un "
+"indirizzo IP pubblico, ma non si è certi se, nel tempo, esso cambia o meno, "
+"è opportuno selezionare questa opzione.</p>"
 
 #: freedombox/modules/networks/forms.py:433
 #, python-brace-format
@@ -5807,12 +5846,11 @@ msgstr ""
 "Possiedo un indirizzo IP pubblico che non cambia nel tempo (raccomandato)<p "
 "class=\"help-block\">Questo significa che puoi essere raggiunto da altri "
 "dispositivi quando sarai connesso ad Internet. Ogni volta che ti connetti ad "
-"Internet con mio ISP (Internet Service Provider - fornitore di servizi "
-"Internet), avrai sempre lo stesso indirizzo IP. Questa è la configurazione "
-"maggiormente libera da problemi per molti servizi di {box_name}, ma molto "
-"pochi ISP offrono questo tipo di connettività. Potrebbe essere possibile "
-"avere questo servizio dal proprio ISP effettuando un pagamento addizionale.</"
-"p>"
+"Internet con il proprio ISP (Internet Service Provider), avrai sempre lo "
+"stesso indirizzo IP. Questa è la configurazione maggiormente libera da "
+"problemi per molti servizi di {box_name}, ma molto pochi ISP offrono questo "
+"tipo di connettività. Potrebbe essere possibile avere questo servizio dal "
+"proprio ISP effettuando un pagamento addizionale.</p>"
 
 #: freedombox/modules/networks/forms.py:446
 #, python-brace-format
@@ -5827,12 +5865,12 @@ msgid ""
 msgstr ""
 "Non possiedo un indirizzo IP pubblico<p class=\"help-block\">Questo "
 "significa che <b>non puoi</b> essere raggiunto da altri dispositivi quando "
-"sarai connesso ad Internet. Ogni volta che ti connetti ad Internet con mio "
-"ISP (Internet Service Provider - fornitore di servizi Internet), otterrai un "
-"indirizzo IP che è visibile solo nelle reti locali. Molti ISP offrono questo "
-"tipo di connettività. Questa è la configurazione più complicata per ospitare "
-"in casa i servizi. {box_name} fornisce alcune soluzioni alternative, ma "
-"ognuna di esse ha delle limitazioni.</p>"
+"sarai connesso ad Internet. Ogni volta che ti connetti ad Internet con il "
+"propio ISP (Internet Service Provider), otterrai un indirizzo IP che è "
+"visibile solo nelle reti locali. Molti ISP offrono questo tipo di "
+"connettività. Questa è la configurazione più complicata per ospitare in casa "
+"i servizi. {box_name} fornisce alcune soluzioni alternative, ma ognuna di "
+"esse ha delle limitazioni.</p>"
 
 #: freedombox/modules/networks/forms.py:459
 msgid ""
@@ -5926,7 +5964,7 @@ msgstr ""
 
 #: freedombox/modules/networks/templates/connection_show.html:41
 msgid "Edit connection"
-msgstr "Modifica Connessione"
+msgstr "Modifica connessione"
 
 #: freedombox/modules/networks/templates/connection_show.html:48
 #: freedombox/modules/networks/templates/connections_list.html:62
@@ -6033,7 +6071,7 @@ msgstr "Metodo"
 #: freedombox/modules/networks/templates/connection_show.html:189
 #: freedombox/modules/networks/templates/connection_show.html:230
 msgid "IP address"
-msgstr "Indirizso IP"
+msgstr "Indirizzo IP"
 
 #: freedombox/modules/networks/templates/connection_show.html:205
 #: freedombox/modules/networks/templates/connection_show.html:246
@@ -6127,7 +6165,7 @@ msgstr "Cancella Connessione"
 #: freedombox/modules/networks/templates/connections_delete.html:14
 #, python-format
 msgid "Delete connection <strong>%(name)s</strong> permanently?"
-msgstr "Cancellare definitivamente <strong>%(name)s</strong> la connessione?"
+msgstr "Cancellare definitivamente la connessione <strong>%(name)s</strong>?"
 
 #: freedombox/modules/networks/templates/connections_diagram.html:16
 #: freedombox/modules/networks/templates/connections_diagram.html:48
@@ -6160,7 +6198,7 @@ msgstr "Computer"
 #: freedombox/modules/networks/views.py:253
 #: freedombox/modules/networks/views.py:341
 msgid "Edit Connection"
-msgstr "Modifica Concessione"
+msgstr "Modifica Connessione"
 
 #: freedombox/modules/networks/templates/connections_fields.html:14
 #: freedombox/modules/oidc/templates/oauth2_provider/authorize.html:64
@@ -6170,15 +6208,6 @@ msgstr "Modifica Concessione"
 #: freedombox/templates/messages.html:15
 msgid "Error:"
 msgstr "Errore:"
-
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr "Chiudi"
 
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
@@ -7062,7 +7091,7 @@ msgstr "Aggiungi un servizio personalizzato"
 #: freedombox/modules/pagekite/templates/pagekite_configure.html:36
 #, python-format
 msgid "connected to %(backend_host)s:%(backend_port)s"
-msgstr "connesso a %(backend_host)s: %(backend_port)s"
+msgstr "connesso a %(backend_host)s:%(backend_port)s"
 
 #: freedombox/modules/pagekite/templates/pagekite_configure.html:48
 msgid "Delete this service"
@@ -7090,7 +7119,7 @@ msgstr "Server Web (HTTP)"
 #: freedombox/modules/pagekite/utils.py:47
 #, python-brace-format
 msgid "Site will be available at <a href=\"http://{0}\">http://{0}</a>"
-msgstr "Il sito sarà disponibile su <a href=\"http://{0}\">http{0}</a>"
+msgstr "Il sito sarà disponibile su <a href=\"http://{0}\">http://{0}</a>"
 
 #: freedombox/modules/pagekite/utils.py:59
 msgid "Web Server (HTTPS)"
@@ -7439,9 +7468,9 @@ msgid ""
 "<your.freedombox.address>) and your user name. DAVx5 will show all existing "
 "calendars and address books and you can create new."
 msgstr ""
-"Inserisci l'URL del server Radicale (per esempio https://) e il tuo nome "
-"utente. DAVx5 mostrerà tutti i calendari e le rubriche esistenti, e potrai "
-"crearne di nuovi."
+"Enter the URL of the Radicale server (e.g. https://your.freedombox.address) "
+"and your user name. DAVx5 will show all existing calendars and address books "
+"and you can create new ."
 
 #: freedombox/modules/radicale/manifest.py:28
 #: freedombox/modules/sogo/manifest.py:51
@@ -7468,8 +7497,9 @@ msgid ""
 "will list the existing calendars and address books."
 msgstr ""
 "In Evolution aggiungi nuovi calendari e nuove rubriche con WebDAV. Inserisci "
-"l'URL del server Radicale (es. https://) e il tuo nome utente. Cliccando sul "
-"pulsante di ricerca verranno elencati i calendari e le rubriche esistenti."
+"l'URL del server Radicale (es. https://your.freedombox.address) e il tuo "
+"nome utente. Cliccando sul pulsante di ricerca verranno elencati i calendari "
+"e le rubriche esistenti."
 
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/sogo/manifest.py:73
@@ -7637,31 +7667,31 @@ msgstr ""
 "Dopo l'installazione, sarà possibile scegliere quali dischi utilizzare per "
 "la condivisione. Le condivisioni abilitate sono accessibili dal file manager "
 "del computer con \\\\{hostname} (su Windows) o smb://{hostname}.local (su "
-"Linux e Mac). Ci sono tre tipi di azioni tra cui scegliere: "
+"Linux e Mac). Ci sono tre tipi di condivisioni tra cui scegliere: "
 
 #: freedombox/modules/samba/__init__.py:31
 msgid "Open share - accessible to everyone in your local network."
-msgstr "Open share - accessibile a tutti nella rete locale."
+msgstr "Condivisione pubblica - accessibile a tutti nella rete locale."
 
 #: freedombox/modules/samba/__init__.py:32
 msgid ""
 "Group share - accessible only to FreedomBox users who are in the freedombox-"
 "share group."
 msgstr ""
-"Group share - accessibile ai soli utenti FreedomBox del gruppo freedombox-"
-"share."
+"Condivisione di gruppo - accessibile solo agli utenti FreedomBox che "
+"appartengono al gruppo freedombox-share."
 
 #: freedombox/modules/samba/__init__.py:34
 msgid ""
 "Home share - every user in the freedombox-share group can have their own "
 "private space."
 msgstr ""
-"Home share - spazio privato a disposizione degli utenti del gruppo "
-"freedombox-share."
+"Condivisione personale - spazio privato a disposizione degli utenti del "
+"gruppo freedombox-share."
 
 #: freedombox/modules/samba/__init__.py:50
 msgid "Access to the private shares"
-msgstr "Accesso allo spazio privato"
+msgstr "Accesso alle condivisioni private"
 
 #: freedombox/modules/samba/__init__.py:53
 msgid "Samba"
@@ -7708,8 +7738,8 @@ msgid ""
 "Note: Only specially created directories will be shared on selected disks, "
 "not the whole disk."
 msgstr ""
-"Nota: saranno condivise solo le directory appositamente create, non "
-"sull'intero disco."
+"Nota: saranno condivise solo le directory appositamente create, non l'intero "
+"disco."
 
 #: freedombox/modules/samba/templates/samba.html:84
 msgid "VFAT partitions are not supported"
@@ -7722,13 +7752,15 @@ msgid ""
 "href=\"%(storage_url)s\">storage</a> module page and configure access to the "
 "shares on the <a href=\"%(users_url)s\">users</a> module page."
 msgstr ""
-"Puoi trovare informazioni aggiuntive sui dischi nella pagina del modulo <a "
-"href=\"%(storage_url)s\">storage</a> e configurare gli accessi condivisi "
-"nella pagina del modulo <a href=\"%(users_url)s\">users</a>."
+"Puoi trovare ulteriori informazioni sui dischi nella pagina del modulo <a "
+"href=\"%(storage_url)s\">archiviazione</a> e configurare l'accesso alle "
+"condivisioni nella pagina del modulo <a href=\"%(users_url)s\">utenti</a>."
 
 #: freedombox/modules/samba/templates/samba.html:120
 msgid "Users who can currently access group and home shares"
-msgstr "Utenti con accesso alle condivisioni di gruppo e cartelle personali"
+msgstr ""
+"Utenti che, attualmente, possono accedere alle condivisioni di gruppo e "
+"personali"
 
 #: freedombox/modules/samba/templates/samba.html:124
 msgid ""
@@ -7736,11 +7768,11 @@ msgid ""
 "access group and home shares"
 msgstr ""
 "Gli utenti devono reinserire le loro password nella pagina di cambio "
-"password per accedere alle condivisioni di gruppo e alle cartelle personali"
+"password per accedere alle condivisioni di gruppo e personali"
 
 #: freedombox/modules/samba/templates/samba.html:129
 msgid "Unavailable Shares"
-msgstr "Shares disponibili"
+msgstr "Condivisioni non disponibili"
 
 #: freedombox/modules/samba/templates/samba.html:131
 msgid ""
@@ -7752,7 +7784,7 @@ msgstr ""
 
 #: freedombox/modules/samba/templates/samba.html:140
 msgid "Share name"
-msgstr "Nome Share"
+msgstr "Nome condivisione"
 
 #: freedombox/modules/samba/templates/samba.html:141
 msgid "Action"
@@ -7764,7 +7796,7 @@ msgstr "Disco del SO di FreedomBox"
 
 #: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:140
 msgid "Open Share"
-msgstr "Apri Share"
+msgstr "Condivisione pubblica"
 
 #: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:138
 msgid "Group Share"
@@ -7772,25 +7804,25 @@ msgstr "Condivisione di gruppo"
 
 #: freedombox/modules/samba/views.py:68
 msgid "Home Share"
-msgstr "Sharing di file personali"
+msgstr "Condivisione personale"
 
 #: freedombox/modules/samba/views.py:103
 msgid "Share enabled."
-msgstr "Share abilitato."
+msgstr "Condivisione abilitata."
 
 #: freedombox/modules/samba/views.py:108
 #, python-brace-format
 msgid "Error enabling share: {error_message}"
-msgstr "Errore installazione applicazione: {error_message}"
+msgstr "Errore nell'abilitazione della condivisione: {error_message}"
 
 #: freedombox/modules/samba/views.py:113
 msgid "Share disabled."
-msgstr "Share disabilitato."
+msgstr "Condivisione disabilitata."
 
 #: freedombox/modules/samba/views.py:118
 #, python-brace-format
 msgid "Error disabling share: {error_message}"
-msgstr "Errore installazione applicazione: {error_message}"
+msgstr "Errore nella disabilitazione della condivisione: {error_message}"
 
 #: freedombox/modules/searx/__init__.py:22
 msgid ""
@@ -8118,13 +8150,13 @@ msgstr "Consigliata"
 #: freedombox/modules/shadowsocksserver/forms.py:38
 msgid "Password used to encrypt data. Clients must use the same password."
 msgstr ""
-"Password usata per crittografare i dati. I clienti devono utilizzare la "
+"Password usata per crittografare i dati. I client devono utilizzare la "
 "stessa password."
 
 #: freedombox/modules/shadowsocksserver/forms.py:43
 msgid "Encryption method. Clients must use the same setting."
 msgstr ""
-"Metodo di crittografia. I clienti devono utilizzare la stessa impostazione."
+"Metodo di crittografia. I client devono utilizzare la stessa impostazione."
 
 #: freedombox/modules/shadowsocksserver/manifest.py:20
 msgid "Exit point"
@@ -8762,7 +8794,7 @@ msgstr "il pacchetto grub è configurato"
 
 #: freedombox/modules/storage/forms.py:63
 msgid "Invalid directory name."
-msgstr "Hostname non valido."
+msgstr "Nome directory non valido."
 
 #: freedombox/modules/storage/forms.py:73
 msgid "Directory does not exist."
@@ -8790,7 +8822,7 @@ msgstr "Subdirectory (opzionale)"
 
 #: freedombox/modules/storage/forms.py:136
 msgid "Share"
-msgstr "Partage"
+msgstr "Condivisione"
 
 #: freedombox/modules/storage/forms.py:144
 msgid "Other directory (specify below)"
@@ -9424,7 +9456,7 @@ msgid ""
 "activated now, they can be activated later."
 msgstr ""
 "Si raccomanda vivamente di attivare gli aggiornamenti frequenti delle "
-"funzionalità. E' anche possibile attivali in seguito."
+"funzionalità. E' anche possibile attivarli in seguito."
 
 #: freedombox/modules/upgrades/templates/backports-firstboot.html:39
 msgid ""
@@ -9645,7 +9677,7 @@ msgid ""
 "wish."
 msgstr ""
 "È disponibile una nuova distribuzione stable. L'aggiornamento di "
-"%(box_name)s averrà automaticamente entro %(period)s. Se vuoi, puoi "
+"%(box_name)s avverrà automaticamente entro %(period)s. Se vuoi, puoi "
 "eseguirlo ora."
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:137
@@ -9861,8 +9893,7 @@ msgstr "Inserisci un nome utente valido."
 msgid ""
 "Required. 150 characters or fewer. English letters, digits and @/./-/_ only."
 msgstr ""
-"Obbligatorio. Massimo 150 caratteri. Solo lettere , cifre ed i simboli @/./-/"
-"_"
+"Obbligatorio. Massimo 150 caratteri. Solo lettere, cifre ed i simboli @/./-/_"
 
 #: freedombox/modules/users/forms.py:162
 msgid "Authorization Password"
@@ -9880,7 +9911,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "Password non valida."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "Creazione utente LDAP non riuscita: {error}"
@@ -9944,12 +9975,12 @@ msgstr "Impossibile modificare lo stato dell'utente."
 msgid "Changing LDAP user password failed."
 msgstr "Modifica della password utente LDAP non riuscita."
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "Aggiunta del nuovo utente al gruppo admin fallita: {error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "Account utente creato, ora sei connesso"
 
@@ -10039,7 +10070,7 @@ msgstr "Modifica l'utente %(username)s"
 
 #: freedombox/modules/users/templates/users_login.html:30
 msgid "Logging in with passkey failed: "
-msgstr "Aaccesso con passkey non riuscito: "
+msgstr "Accesso con passkey non riuscito: "
 
 #: freedombox/modules/users/templates/users_login.html:41
 #: freedombox/modules/users/templates/users_passkeys.html:41
@@ -10064,7 +10095,7 @@ msgid "Adding passkey failed: "
 msgstr "Aggiunta di passkey non riuscita: "
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr "Passkey"
 
@@ -10121,16 +10152,11 @@ msgstr "Elimina passkey <em class=\"passkey-name\"></em>?"
 #: freedombox/modules/users/templates/users_passkeys.html:145
 msgid "You will need this passkey's device to add it back again."
 msgstr ""
-"Avrai bisogno di questa passkey per aggiungere di nuovo il dispositivo."
+"Avrai bisogno del dispositivo di questa passkey per aggiungerla di nuovo."
 
 #: freedombox/modules/users/templates/users_passkeys.html:152
 msgid "Delete passkey"
 msgstr "Cancella Passkey"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "Cancella"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -10206,15 +10232,15 @@ msgstr "Cambia password"
 msgid "Password changed successfully."
 msgstr "La password è stata aggiornata."
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 msgid "Passkey with that identifier already exists."
 msgstr "Esiste già un Passkey con quell'identificatore."
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 msgid "Edit Passkey"
 msgstr "Modifica Passkey"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr "Passkey sconosciuta."
 
@@ -10247,31 +10273,41 @@ msgstr ""
 msgid "Invalid key."
 msgstr "Chiave non valida."
 
-#: freedombox/modules/wireguard/forms.py:63
-msgid "Not a valid IP address."
+#: freedombox/modules/wireguard/forms.py:64
+#, fuzzy
+#| msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "Non è un indirizzo IP valido."
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "Chiave pubblico"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
 msgstr ""
-"Chiave pubblica del nodo. Esempio: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs="
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr "Endpoint del server"
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
@@ -10279,11 +10315,11 @@ msgstr ""
 "Nome di dominio e porta nel formato \"ip:porta\". Esempio: "
 "demo.wireguard.com:12912"
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "Chiave pubblica del server"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
@@ -10291,17 +10327,26 @@ msgstr ""
 "Fornito dal gestore del server, una lunga sequenza di caratteri. Esempio: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs="
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "Indirizzo IP client fornito dal server"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
+#, fuzzy
+#| msgid ""
+#| "IP address assigned to this machine on the VPN after connecting to the "
+#| "endpoint. This value is usually provided by the server operator. Example: "
+#| "192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
+#| "specify the network. This will allow reaching machines in the network. "
+#| "Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 "Indirizzo IP assegnato a questa macchina sulla VPN dopo la connessione "
 "all'endpoint. Questo valore è generalmente fornito dal gestore del server. "
@@ -10309,11 +10354,11 @@ msgstr ""
 "inoltre possibile specificare la rete. Ciò consentirà di raggiungere le "
 "macchine nella rete. Esempi: 10.68.12.43/24 o 10.68.12.43/255.255.255.0."
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr "Chiave privata di questa macchina"
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -10325,11 +10370,11 @@ msgstr ""
 "metodo consigliato. Tuttavia, alcuni gestori del server insistono per "
 "fornirla. Esempio: MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs="
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr "Chiave condivisa"
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
@@ -10339,11 +10384,11 @@ msgstr ""
 "ulteriore livello di sicurezza. Inserirla solo se vien fornita. Esempio: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs="
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr "Usa questa connessione per veicolare tutto il traffico in uscita"
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr ""
 "Solitamente selezionato per un servizio VPN attraverso cui viene inviato "
@@ -10357,188 +10402,186 @@ msgstr "Client VPN"
 msgid "As a Server"
 msgstr "Come server"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
+#: freedombox/modules/wireguard/templates/wireguard.html:15
 #, python-format
-msgid "Information for this %(box_name)s:"
-msgstr "Informazioni su %(box_name)s:"
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
-msgstr "Proprietà"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr "Valore"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:33
-msgid "Endpoint(s)"
-msgstr "Endpoint"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, python-format
-msgid "%(box_name)s VPN IP for services"
-msgstr "VPN IP per i servizi %(box_name)s"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr "Nodi"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
+#: freedombox/modules/wireguard/templates/wireguard.html:24
+#, fuzzy
+#| msgid "Peers allowed to connect to this server:"
+msgid "Clients allowed to connect to this server:"
 msgstr "Nodi autorizzati a connettersi a questo server:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr "IP autorizzati"
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "Client IP Address"
+msgid "Client IP addresses"
+msgstr "Indirizzo IP del client"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "Data dell'ultima connessione"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
 msgstr "Non ci sono nodi autorizzati a connettersi a %(box_name)s."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-msgid "Auto add a new peer"
-msgstr "Aggiungi automaticamente un nuovo nodo"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
-msgstr "Aggiungi client automaticamente"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "Aggiungere Client"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
-msgstr "Aggiungi un nuovo nodo"
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
-msgstr "Aggiungi client autorizzato"
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 msgid "WireGuard server not started yet."
 msgstr "Il server WireGuard non è stato ancora avviato."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 msgid "Start WireGuard Server"
 msgstr "Avvia WireGuard server"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "Come Client"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr "Server a cui %(box_name)s si connetterà:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr "Endpoint"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "Non sono configurate connessioni a server remoti."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr "Aggiungi un nuovo server"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "Aggiungi Connessione a Server"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-msgid "IP address that will be assigned to this client"
-msgstr "Indirizzo IP che sarà assegnato al client"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "Aggiungere Client"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+#| msgid "Client Private Key"
+msgid "Private Key"
+msgstr "Chiave privata del client"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "Configurazione %(box_name)s"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server/Peer Endpoint"
+msgid "Server/Peer"
+msgstr "Endpoint server/peer"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+msgid "Endpoint(s)"
+msgstr "Endpoint"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "(None)"
+msgid "(Use one)"
+msgstr "(Nessun)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr "IP autorizzati"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-#, fuzzy
-#| msgid "Client public key:"
-msgid "New client added with public key:"
-msgstr "Chiave pubblica del client:"
+#, fuzzy, python-format
+#| msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
+msgstr "Nuovo client aggiunto con chiave pubblica:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
 "This information can't be shown again. Be sure to get it before navigating "
 "away from this page. Keep this information confidential."
 msgstr ""
+"Per configurare l'app client, scarica il file di configurazione (.conf) da "
+"importare, scansiona il codice QR oppure usa i parametri per configurarla da "
+"zero. Queste informazioni non verranno più mostrate, quindi assicurati di "
+"salvarle prima di uscire da questa pagina. Tieni al sicuro queste "
+"informazioni."
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
-#, fuzzy
-#| msgid "Serving Domains"
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 msgid "Using domain:"
-msgstr "Domini gestiti"
+msgstr "Dominio in uso:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 msgid "Download config file"
 msgstr "Download del file di configurazione"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
-#, fuzzy
-#| msgid "Show QR Code"
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 msgid "Show QR code"
-msgstr "Mostra QR Code"
+msgstr "Mostra QR code"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
-#, fuzzy
-#| msgid "Show connection %(name)s"
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 msgid "Show config parameters"
-msgstr "Mostra connessione %(name)s"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-#, fuzzy
-#| msgid "Client public key:"
-msgid "Client Public Key"
-msgstr "Chiave pubblica del client:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-#, fuzzy
-#| msgid "Private Key"
-msgid "Client Private Key"
-msgstr "Chiave privata"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-#, fuzzy
-#| msgid "IP Address"
-msgid "Client IP Address"
-msgstr "Indirizzo IP"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-#, fuzzy
-#| msgid "Current DNS Server"
-msgid "Client DNS Server"
-msgstr "Server DNS attuale"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-#, fuzzy
-#| msgid "Server public key:"
-msgid "Server/Peer Public Key"
-msgstr "Chiave pubblica del server:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-#, fuzzy
-#| msgid "Server endpoint:"
-msgid "Server/Peer Endpoint"
-msgstr "Endpoint del server:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-#, fuzzy
-#| msgid "Allowed IPs"
-msgid "Server/Peer Allowed IPs"
-msgstr "IP autorizzati"
+msgstr "Mostra parametri di configurazione"
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -10565,45 +10608,32 @@ msgstr ""
 "%(box_name)s consentirà la connessione di questo client. Controlla che esso "
 "sia configurato con le seguenti informazioni."
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr "Chiave pubblica del client:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr "Indirizzo IP da utilizzare sul client:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr "Chiave condivisa:"
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "Endpoint del server:"
+msgid "(Not stored on server)"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "Chiave pubblica del server:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "Pre-shared key"
+msgid "Pre-shared Key"
+msgstr "Chiave condivisa"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
-msgstr "Indirizzo IP VPN server per i servizi:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+#, fuzzy
+#| msgid "Data transmitted:"
+msgid "Data transmitted"
 msgstr "Dati trasmessi:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+#, fuzzy
+#| msgid "Data received:"
+msgid "Data received"
 msgstr "Dati ricevuti:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+#, fuzzy
+#| msgid "Latest handshake:"
+msgid "Latest handshake"
 msgstr "Ultimo handshake:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -10621,86 +10651,104 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "Endpoint del server:"
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "Chiave pubblica del server:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr "Chiave condivisa:"
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr "Chiave pubblica di questa macchina:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+#, fuzzy
+#| msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr "Indirizzo IP di questa macchina:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr "Tutto il traffico in uscita utilizza questo collegamento:"
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr "Dati trasmessi:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr "Dati ricevuti:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr "Ultimo handshake:"
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr "Client aggiunto."
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "Il cliente con chiave pubblica esiste già"
 
-#: freedombox/modules/wireguard/views.py:137
-#, fuzzy
-#| msgid "Client deleted."
+#: freedombox/modules/wireguard/views.py:171
 msgid "Client Added"
-msgstr "Client cancellato."
+msgstr "Client aggiunto"
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "Client autorizzato"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "Client aggiornato."
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "Modifica client"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "Elimina client autorizzato"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "Client cancellato."
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "Cliente non trovato"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "Aggiunto nuovo server."
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "Connessione al server"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "Aggiornato server."
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
-msgstr "Modifica Concessione a server"
+msgstr "Modifica connessione a server"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
-msgstr "Cancella Connessione a server"
+msgstr "Cancella connessione a server"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "Server cancellato."
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 msgid "WireGuard server started successfully."
 msgstr "Il server WireGuard è stato correttamente avviato."
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr "Avvio del server WireGuard non riuscito: {}"
 
@@ -11046,7 +11094,7 @@ msgstr ""
 
 #: freedombox/templates/app-header.html:27
 msgid "Installation"
-msgstr "Istallazione"
+msgstr "Installazione"
 
 #: freedombox/templates/app-logs.html:13
 msgid ""
@@ -11073,14 +11121,12 @@ msgid "Service <em>%(service_name)s</em> is not running."
 msgstr "Il servizio <em>%(service_name)s</em> non è in esecuzione."
 
 #: freedombox/templates/apps-add.html:16
-#, fuzzy
-#| msgid "Add new app"
 msgid "Add New App"
 msgstr "Aggiungi una nuova app"
 
 #: freedombox/templates/apps-add.html:21
 msgid "There are no more apps available to add."
-msgstr ""
+msgstr "Non ci sono ulteriori applicazioni da aggiungere."
 
 #: freedombox/templates/apps.html:20
 msgid "Add new app"
@@ -11088,7 +11134,7 @@ msgstr "Aggiungi una nuova app"
 
 #: freedombox/templates/apps.html:27
 msgid "There are currently no apps added."
-msgstr ""
+msgstr "Al momento non è stata aggiunta alcuna applicazione."
 
 #: freedombox/templates/base.html:31
 msgid ""
@@ -11245,7 +11291,7 @@ msgid ""
 "Your FreedomBox is <a href=\"%(networks_url)s\">not behind a router</a>. No "
 "action is necessary."
 msgstr ""
-"Il tuo FreedomBox è <a href=\"%(networks_url)s\">non dietro un router</a>. "
+"Il tuo FreedomBox <a href=\"%(networks_url)s\">non è dietro un router</a>. "
 "Non è necessaria alcuna azione."
 
 #: freedombox/templates/port-forwarding-info.html:22
@@ -11255,8 +11301,8 @@ msgid ""
 "are using the DMZ feature to forward all ports. No further router "
 "configuration is necessary."
 msgstr ""
-"La tua FreedomBox è <a href=\"%(networks_url)s\">dietro un router</a> e stai "
-"usando la funzione DMZ per inoltrare tutte le porte. Non è necessaria "
+"La tua FreedomBox <a href=\"%(networks_url)s\"> è dietro un router</a> e "
+"stai usando la funzione DMZ per inoltrare tutte le porte. Non è necessaria "
 "nessuna ulteriore configurazione del router."
 
 #: freedombox/templates/port-forwarding-info.html:31
@@ -11266,7 +11312,7 @@ msgid ""
 "are not using the DMZ feature. You will need to set up port forwarding on "
 "your router. You should forward the following ports for %(service_name)s:"
 msgstr ""
-"La tua FreedomBox è <a href=\"%(networks_url)s\">dietro un router</a> e non "
+"La tua FreedomBox <a href=\"%(networks_url)s\"> è dietro un router</a> e non "
 "stai usando la funzione DMZ. Dovrai configurare l'inoltro delle porte sul "
 "router. Attiva l'inoltro per le seguenti porte %(service_name)s:"
 
@@ -11401,6 +11447,81 @@ msgstr "Prima della disinstallazione di {app_id}"
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "Gujarati"
+
+#~ msgid "More emails"
+#~ msgstr "Altre email"
+
+#~ msgid "Same mailbox"
+#~ msgstr "Stessa mailbox"
+
+#~ msgid "Aliases"
+#~ msgstr "Alias"
+
+#~ msgid ""
+#~ "Public key of the peer. Example: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+#~ msgstr ""
+#~ "Chiave pubblica del nodo. Esempio: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs="
+
+#, python-format
+#~ msgid "Information for this %(box_name)s:"
+#~ msgstr "Informazioni su %(box_name)s:"
+
+#~ msgid "Property"
+#~ msgstr "Proprietà"
+
+#~ msgid "Value"
+#~ msgstr "Valore"
+
+#, python-format
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "VPN IP per i servizi %(box_name)s"
+
+#~ msgid "Peers"
+#~ msgstr "Nodi"
+
+#~ msgid "Auto add a new peer"
+#~ msgstr "Aggiungi automaticamente un nuovo nodo"
+
+#~ msgid "Add Client Automatically"
+#~ msgstr "Aggiungi client automaticamente"
+
+#~ msgid "Add a new peer"
+#~ msgstr "Aggiungi un nuovo nodo"
+
+#~ msgid "Add Allowed Client"
+#~ msgstr "Aggiungi client autorizzato"
+
+#~ msgid "IP address that will be assigned to this client"
+#~ msgstr "Indirizzo IP che sarà assegnato al client"
+
+#~ msgid "Client Public Key"
+#~ msgstr "Chiave pubblica del client"
+
+#~ msgid "Client DNS Server"
+#~ msgstr "Server DNS del client"
+
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "Chiave pubblica server/peer"
+
+#~ msgid "Server/Peer Allowed IPs"
+#~ msgstr "IP autorizzati server/peer"
+
+#~ msgid "Client public key:"
+#~ msgstr "Chiave pubblica del client:"
+
+#~ msgid "IP address to use for client:"
+#~ msgstr "Indirizzo IP da utilizzare sul client:"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "Endpoint del server:"
+
+#~ msgid "Server VPN IP address for services:"
+#~ msgstr "Indirizzo IP VPN server per i servizi:"
+
+#~ msgid "Allowed Client"
+#~ msgstr "Client autorizzato"
 
 #~ msgid "Click to reveal"
 #~ msgstr "Clicca per visualizzare"

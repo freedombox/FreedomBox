@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
-"PO-Revision-Date: 2026-06-03 05:01+0000\n"
-"Last-Translator: Besnik Bleta <besnik@programeshqip.org>\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
+"PO-Revision-Date: 2026-11-21 22:31+0000\n"
+"Last-Translator: Besnik Bleta <besnik_b@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Albanian <https://hosted.weblate.org/projects/freedombox/"
 "freedombox/sq/>\n"
 "Language: sq\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 
 #: freedombox/config.py:103
 #, python-brace-format
@@ -354,6 +354,11 @@ msgstr "Depo"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "Emër"
 
@@ -531,7 +536,7 @@ msgstr "Formësim"
 msgid "Borg"
 msgstr "Borg"
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
@@ -539,41 +544,41 @@ msgstr ""
 "Lidhja u hodh poshtë - sigurohuni se keni dhënë kredencialet e duhura dhe se "
 "shërbyesi është në funksionim."
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "Lidhja u hodh poshtë"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "S’u gjet depo"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "Frazëkalim i pasaktë fshehtëzimesh"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "Hyrje SSH e mohuar"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr ""
 "Shtegu i depos s’është i zbrazët, as është një depo ekzistuese "
 "kopjeruajtjesh."
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "Te depoja ka tashmë një arkiv me emrin e dhënë."
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr "Te depoja s’u gjet arkiv me emrin e dhënë."
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr "Sistemi i kojeruajtjeve është i zënë me një tjetër veprim."
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr ""
 "S’ka mbetur hapësirë e mjaftueshme te disku apo te vendndodhja e largët."
@@ -1080,7 +1085,6 @@ msgstr "Listë"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1088,9 +1092,10 @@ msgstr "Listë"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "Fshije"
@@ -1111,7 +1116,7 @@ msgstr "Përgjegjës"
 msgid "Configuration updated."
 msgstr "Formësimi u përditësua."
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1172,7 +1177,6 @@ msgstr "DNS"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "Shërbyes"
 
@@ -1215,7 +1219,7 @@ msgstr "Rifresko adresë IP dhe përkatësi"
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -2070,6 +2074,8 @@ msgid ""
 "Select based on what your ISP provides: a public IPv4 address, a public IPv6 "
 "address, or both."
 msgstr ""
+"Përzgjidheni në bazë të asaj çka jep ISP-ja juaj: një adresë publike IPv4, "
+"një adresë publike IPv6, ose që të dyja."
 
 #: freedombox/modules/dynamicdns/forms.py:52
 msgid "GnuDIP"
@@ -2080,22 +2086,16 @@ msgid "Other update URL"
 msgstr "Tjetër URL përditësimesh"
 
 #: freedombox/modules/dynamicdns/forms.py:57
-#, fuzzy
-#| msgid "IP address"
 msgid "IPv4 address only"
-msgstr "Adresë IP"
+msgstr "Vetëm adresë IPv4"
 
 #: freedombox/modules/dynamicdns/forms.py:58
-#, fuzzy
-#| msgid "IP address"
 msgid "IPv6 address only"
-msgstr "Adresë IP"
+msgstr "Vetëm adresë IPv6"
 
 #: freedombox/modules/dynamicdns/forms.py:59
-#, fuzzy
-#| msgid "Not a valid IP address."
 msgid "Both IPv4 and IPv6 addresses"
-msgstr "Adresë IP jo e vlefshme."
+msgstr "Si adresa IPv4, ashtu edhe IPv6"
 
 #: freedombox/modules/dynamicdns/forms.py:61
 msgid "Service Type"
@@ -2145,10 +2145,8 @@ msgid "Show password"
 msgstr "Shfaq fjalëkalim"
 
 #: freedombox/modules/dynamicdns/forms.py:100
-#, fuzzy
-#| msgid "IP Address"
 msgid "IP Address Type"
-msgstr "Adresë IP"
+msgstr "Lloj Adrese IP"
 
 #: freedombox/modules/dynamicdns/forms.py:117
 msgid "This field is required."
@@ -2197,8 +2195,9 @@ msgid "Last update"
 msgstr "Përditësimi i fundit më"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
-#, fuzzy
-#| msgid "IP addresses"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 msgid "IP Addresses"
 msgstr "Adresa IP"
 
@@ -2444,7 +2443,7 @@ msgstr "XMPP"
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "Gjendje"
@@ -2529,23 +2528,11 @@ msgstr ""
 msgid "Postfix/Dovecot"
 msgstr "Postfix/Dovecot"
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr "Më tepër email-e"
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr "E njëjta kuti postare"
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "Aliaset e Mi Email"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "Përkatësi parësore"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
@@ -2553,25 +2540,25 @@ msgstr ""
 "Email-et merren për krejt përkatësitë e formësuara në sistem. Me këtyre, "
 "përzgjidhni një më të rëndësishmen."
 
-#: freedombox/modules/email/forms.py:34
+#: freedombox/modules/email/forms.py:41
 msgid "New alias (without @domain)"
 msgstr "Alias i ri (pa @përkatësi)"
 
-#: freedombox/modules/email/forms.py:41
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr "Përmban shenja të paligjshme"
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr "Duhet të fillojë dhe të përfundojë me a-z ose 0-9"
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr "S’mund të jetë një numër"
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "Aliase"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2604,23 +2591,57 @@ msgstr "IMAP"
 msgid "Spam control"
 msgstr "Kontroll të padëshiruarish"
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "Administroni Aliase"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr "S’keni aliase email-i."
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add new app"
+msgid "Add new alias"
+msgstr "Shtoni aplikacion të ri"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "Krijoni një alias të ri email-i"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr "Mbylle"
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "Shtoje"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "Anuloje"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr "S’keni aliase email-i."
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "Aliaset e Mi Email"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "Përdorues"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3084,7 +3105,7 @@ msgstr ""
 
 #: freedombox/modules/first_boot/__init__.py:47
 msgid "First Boot"
-msgstr ""
+msgstr "Nisja e Parë"
 
 #: freedombox/modules/first_boot/__init__.py:68
 msgid "Setup complete! Next steps:"
@@ -3108,19 +3129,15 @@ msgid "See next steps"
 msgstr "Shihni hapat vijues"
 
 #: freedombox/modules/first_boot/forms.py:14
-#, fuzzy, python-brace-format
-#| msgid ""
-#| "Enter the secret generated during FreedomBox installation. This secret "
-#| "can also be obtained by running the command \"sudo cat /var/lib/plinth/"
-#| "firstboot-wizard-secret\" on your {box_name}"
+#, python-brace-format
 msgid ""
 "Enter the secret generated during {box_name} installation. This secret can "
 "be obtained by running the command \"sudo cat /var/lib/plinth/firstboot-"
 "wizard-secret\" on your {box_name}"
 msgstr ""
-"Jepni të fshehtën e prodhuar gjatë instalimit të FreedomBox-it. Kjo e "
-"fshehtë mund të merret edhe duke xhiruar urdhrin “sudo cat /var/lib/plinth/"
-"firstboot-wizard-secret” në {box_name} tuaj"
+"Jepni të fshehtën e prodhuar gjatë instalimit të {box_name}. Kjo e fshehtë "
+"mund të merret duke xhiruar urdhrin “sudo cat /var/lib/plinth/firstboot-"
+"wizard-secret” në {box_name} tuaj"
 
 #: freedombox/modules/first_boot/forms.py:19
 msgid "Firstboot Wizard Secret"
@@ -3437,14 +3454,14 @@ msgstr "Doracak"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "Merrni Asistencë"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr "Parashtroni Përshtypjet"
@@ -3452,7 +3469,7 @@ msgstr "Parashtroni Përshtypjet"
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "Jepni Ndihmesë"
@@ -3792,16 +3809,23 @@ msgstr ""
 "Ose dërgonani një email te <a href=\"mailto:freedombox-discuss@alioth-"
 "lists.debian.net\">list jonë e postimeve</a>."
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "Dokumentim dhe PBR"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "Mbi {box_name}"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "Doracak për {box_name}"
@@ -4109,7 +4133,7 @@ msgstr "Janus"
 
 #: freedombox/modules/janus/manifest.py:7
 msgid "Janus Video Room"
-msgstr "Janus Video Room"
+msgstr "Dhomë Videosh Janus"
 
 #: freedombox/modules/janus/manifest.py:16
 msgid "WebRTC"
@@ -4143,6 +4167,12 @@ msgstr "Fjalosje në Web"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "Klient"
 
@@ -4819,7 +4849,7 @@ msgstr ""
 
 #: freedombox/modules/minetest/__init__.py:36
 msgid "Luanti offers several educational benefits, including:"
-msgstr ""
+msgstr "Luanti ofron disa përfitime edukative, përfshi:"
 
 #: freedombox/modules/minetest/__init__.py:37
 msgid ""
@@ -4828,6 +4858,10 @@ msgid ""
 "exploration.</li><li>Fostering social interaction and collaboration among "
 "players.</li></ul>"
 msgstr ""
+"<ul><li>Zhvillim aftësish për orientim hapësinor dhe zgjidhjeje problemesh.</"
+"li><li>Nxitje e frymës krijuese dhe shprehjes së vetes përmes ndërtimi dhe "
+"eksplorimi.</li><li>Ushqyerje ndërveprimesh shoqërore dhe bashkëpunimi mes "
+"lojtarësh.</li></ul>"
 
 #: freedombox/modules/minetest/__init__.py:43
 #, python-brace-format
@@ -4838,6 +4872,11 @@ msgid ""
 "please refer to the official <a href=\"https://docs.luanti.org/\">Minetest "
 "documentation</a> or online resources."
 msgstr ""
+"Për t’ia filluar, instaloni <a href=\"https://www.luanti.org/downloads/"
+"\">klientin Luanti</a> në pajisjet e përdoruesve dhe lidhini te shërbyesi "
+"Luanti duke përdorur IP-në e {box_name} dhe portën parazgjedhje (30000). Për "
+"më tepër informacion, ju lutemi, shihni <a href=\"https://docs.luanti.org/"
+"\">dokumentimin zyrtar të Minetest-it</a>, ose burime në internet."
 
 #: freedombox/modules/minetest/__init__.py:68
 #: freedombox/modules/minetest/manifest.py:9
@@ -5370,7 +5409,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5562,6 +5602,9 @@ msgstr "Vlerë opsionale."
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "Shërbyes DNS"
 
@@ -6172,15 +6215,6 @@ msgstr "Përpunoni Lidhje"
 #: freedombox/templates/messages.html:15
 msgid "Error:"
 msgstr "Gabim:"
-
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr "Mbylle"
 
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
@@ -9894,7 +9928,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "Fjalëkalim i pavlefshëm."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "S’u arrit të krijohej përdorues LDAP: {error}"
@@ -9960,12 +9994,12 @@ msgstr "S’u arrit të ndryshohej gjendje përdoruesi."
 msgid "Changing LDAP user password failed."
 msgstr "Ndryshimi i fjalëkalimit për përdorues LDAP dështoi."
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "S’u arrit të shtohej përdorues i ri te grupi i përgjegjësve: {error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "Llogaria e përdoruesit u krijua, tani jeni i futur në llogari"
 
@@ -10082,7 +10116,7 @@ msgid "Adding passkey failed: "
 msgstr "Shtimi i kyçkalimit dështoi: "
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr "Kyçkalime"
 
@@ -10143,11 +10177,6 @@ msgstr "Që ta rishtoni, do t’ju duhet pajisja e këtij kyçkalimi."
 #: freedombox/modules/users/templates/users_passkeys.html:152
 msgid "Delete passkey"
 msgstr "Fshije kyçkalimin"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "Anuloje"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -10224,15 +10253,15 @@ msgstr "Ndryshoni Fjalëkalimin"
 msgid "Password changed successfully."
 msgstr "Fjalëkalimi u ndryshua me sukses."
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 msgid "Passkey with that identifier already exists."
 msgstr "Ka tashmë një kyçkalim me atë identifikues."
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 msgid "Edit Passkey"
 msgstr "Përpunoni Kyçkalim"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr "Kyçkalimi i përdorur s’njihet."
 
@@ -10266,31 +10295,41 @@ msgstr ""
 msgid "Invalid key."
 msgstr "Kyç i pavlefshëm."
 
-#: freedombox/modules/wireguard/forms.py:63
-msgid "Not a valid IP address."
+#: freedombox/modules/wireguard/forms.py:64
+#, fuzzy
+#| msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "Adresë IP jo e vlefshme."
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "Kyç Publik"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
 msgstr ""
-"Kyç publik i ortakut. Shembull: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr "Pikëmbarim i shërbyesit"
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
@@ -10298,11 +10337,11 @@ msgstr ""
 "Emër përkatësie dhe portë, në trajtën “ip:portë”. Shembull: "
 "demo.wireguard.com:12912 ."
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "Kyç publik i shërbyesit"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
@@ -10310,17 +10349,26 @@ msgstr ""
 "Dhënë nga operatori i shërbyesit, një listë e gjatë shenjash. Shembull: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "Adresë IP klienti e furnizuar nga shërbyesi\\"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
+#, fuzzy
+#| msgid ""
+#| "IP address assigned to this machine on the VPN after connecting to the "
+#| "endpoint. This value is usually provided by the server operator. Example: "
+#| "192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
+#| "specify the network. This will allow reaching machines in the network. "
+#| "Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 "Adresë IP caktuar kësaj makine te VPN-ja, pas lidhjes me pikëmbarimin. Kjo "
 "vlerë zakonisht jepet nga operatori i shërbyesit. Shembull: 192.168.0.10, "
@@ -10328,11 +10376,11 @@ msgstr ""
 "rrjetin. Kjo do të lejojë të arrihet te makina te rrjeti. Shembuj: "
 "10.68.12.43/24 ose 10.68.12.43/255.255.255.0."
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr "Kyç privat i kësaj makine"
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -10344,11 +10392,11 @@ msgstr ""
 "Megjithatë, disa operatorë shërbyesish këmbëngulin në dhënien e tij. "
 "Shembull: MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr "Kyç i përbashkët"
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
@@ -10358,11 +10406,11 @@ msgstr ""
 "një shtresë shtesë sigurie. Plotësojeni vetëm nëse është dhënë. Shembull: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs=."
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr "Përdoreni këtë lidhje për të dërguar krejt trafikun që del"
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr ""
 "Zakonisht e zgjedhur për një shërbim VPN përmes të cilit dërgohet krejt "
@@ -10376,188 +10424,185 @@ msgstr "Klient VPN"
 msgid "As a Server"
 msgstr "Si Shërbyes"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
+#: freedombox/modules/wireguard/templates/wireguard.html:15
 #, python-format
-msgid "Information for this %(box_name)s:"
-msgstr "Informacion për këtë %(box_name)s:"
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
-msgstr "Veti"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr "Vlerë"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:33
-msgid "Endpoint(s)"
-msgstr "Pikëmbarim(e)"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, python-format
-msgid "%(box_name)s VPN IP for services"
-msgstr "IP VPN-je %(box_name)s për shërbime"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr "Ortakë"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
+#: freedombox/modules/wireguard/templates/wireguard.html:24
+#, fuzzy
+#| msgid "Peers allowed to connect to this server:"
+msgid "Clients allowed to connect to this server:"
 msgstr "Ortakë të lejuar për t’u lidhur me këtë shërbyes:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr "IP të Lejuara"
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "Client IP Address"
+msgid "Client IP addresses"
+msgstr "Adresë IP Klienti"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "Kohë e Lidhjes së Fundit"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
 msgstr "Ende s’ka ortakë të formësuar për t’u lidhur te ky %(box_name)s."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-msgid "Auto add a new peer"
-msgstr "Shto automatikisht ortak të ri"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
-msgstr "Shto Klient Automatikisht"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "Shtoni Klient"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
-msgstr "Shtoni ortak të ri"
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
-msgstr "Shtoni Klient të Lejuar"
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 msgid "WireGuard server not started yet."
 msgstr "Shërbyesi WireGuard s’është nisur ende."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 msgid "Start WireGuard Server"
 msgstr "Nis Shërbyes WireGuard"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "Si Klient"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr "Shërbyes me të cilët do të lidhet %(box_name)s:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr "Pikëmbarim"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "S’janë formësuar ende lidhje te shërbyes të largët."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr "Shtoni një shërbyes të ri"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "Shtoni Lidhje me Shërbyesin"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-msgid "IP address that will be assigned to this client"
-msgstr "Adresë IP që do t’i jepet këtij klienti"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "Shtoni Klient"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+#| msgid "Client Private Key"
+msgid "Private Key"
+msgstr "Kyç Privat Klienti"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "Ujdisje e %(box_name)s"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server/Peer Endpoint"
+msgid "Server/Peer"
+msgstr "Pikëmbarim Shërbyesi/Ane Tjetër"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+msgid "Endpoint(s)"
+msgstr "Pikëmbarim(e)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "(None)"
+msgid "(Use one)"
+msgstr "(Asnjë)"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr "IP të Lejuara"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-#, fuzzy
-#| msgid "Client public key:"
-msgid "New client added with public key:"
-msgstr "Kyç publik klienti:"
+#, fuzzy, python-format
+#| msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
+msgstr "U shtua klient i ri me kyç publik:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
 "This information can't be shown again. Be sure to get it before navigating "
 "away from this page. Keep this information confidential."
 msgstr ""
+"Që të formësoni aplikacionin klient, shkarkoni kartelën e formësimit (.conf) "
+"për importim, skanoni kodin QR, ose përdorni parametra për ta formësuar nga "
+"fillimi. Ky informacion s’mund të rishfaqet. Sigurohuni ta merrni para se të "
+"largoheni nga kjo faqe. Mbajeni të fshehtë këtë informacion."
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
-#, fuzzy
-#| msgid "Serving Domains"
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 msgid "Using domain:"
-msgstr "Shërbim Përkatësish"
+msgstr "Duke përdorur përkatësinë:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 msgid "Download config file"
 msgstr "Shkarko kartelë formësimi"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
-#, fuzzy
-#| msgid "Show QR Code"
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 msgid "Show QR code"
-msgstr "Shfaq Kod QR"
+msgstr "Shfaq kod QR"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
-#, fuzzy
-#| msgid "Show connection %(name)s"
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 msgid "Show config parameters"
-msgstr "Shfaq lidhjen %(name)s"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-#, fuzzy
-#| msgid "Client public key:"
-msgid "Client Public Key"
-msgstr "Kyç publik klienti:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-#, fuzzy
-#| msgid "Private Key"
-msgid "Client Private Key"
-msgstr "Kyç Privat"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-#, fuzzy
-#| msgid "IP Address"
-msgid "Client IP Address"
-msgstr "Adresë IP"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-#, fuzzy
-#| msgid "Current DNS Server"
-msgid "Client DNS Server"
-msgstr "Shërbyes DNS Aktual"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-#, fuzzy
-#| msgid "Server public key:"
-msgid "Server/Peer Public Key"
-msgstr "Kyç publik shërbyesi:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-#, fuzzy
-#| msgid "Server endpoint:"
-msgid "Server/Peer Endpoint"
-msgstr "Pikëmbarim shërbyesi:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-#, fuzzy
-#| msgid "Allowed IPs"
-msgid "Server/Peer Allowed IPs"
-msgstr "IP të Lejuara"
+msgstr "Shfaq parametra formësimi"
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -10584,45 +10629,32 @@ msgstr ""
 "%(box_name)s do ta lejojë këtë klient të lidhet me të. Garantoni që klienti "
 "të jetë formësuar me hollësitë vijuese."
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr "Kyç publik klienti:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr "Adresë IP për t’u përdorur për klientin:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr "Kyç i përbashkët:"
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "Pikëmbarime shërbyesi:"
+msgid "(Not stored on server)"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "Kyç publik shërbyesi:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "Pre-shared key"
+msgid "Pre-shared Key"
+msgstr "Kyç i përbashkët"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
-msgstr "Adresë IP shërbyesi VPN për shërbime:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+#, fuzzy
+#| msgid "Data transmitted:"
+msgid "Data transmitted"
 msgstr "Të dhëna të transmetuara:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+#, fuzzy
+#| msgid "Data received:"
+msgid "Data received"
 msgstr "U morën të dhëna:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+#, fuzzy
+#| msgid "Latest handshake:"
+msgid "Latest handshake"
 msgstr "Duarshtrëngimi i fundit:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -10640,86 +10672,104 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "Pikëmbarim shërbyesi:"
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "Kyç publik shërbyesi:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr "Kyç i përbashkët:"
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr "Kyç publik i kësaj makine:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+#, fuzzy
+#| msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr "Adresë IP e kësaj makine:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr "Krejt trafiku ikës dërgohet duke përdorur këtë lidhje:"
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr "Të dhëna të transmetuara:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr "U morën të dhëna:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr "Duarshtrëngimi i fundit:"
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr "U shtua klient i ri."
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "Ka tashmë klient me kyç publik"
 
-#: freedombox/modules/wireguard/views.py:137
-#, fuzzy
-#| msgid "Client deleted."
+#: freedombox/modules/wireguard/views.py:171
 msgid "Client Added"
-msgstr "Klienti u fshi."
+msgstr "Klienti u Shtua"
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "Klient i Lejuar"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "Klienti u përditësua."
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "Ndryshoni Klientin"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "Fshi Klientin e Lejuar"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "Klienti u fshi."
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "S’u gjet klient"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "U shtua shërbyes i ri."
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "Lidhje me Shërbyesin"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "Shërbyesi u përditësua."
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
 msgstr "Ndryshoni Lidhjen me Shërbyesin"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
 msgstr "Fshije Lidhjen me Shërbyesin"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "Shërbyesi u fshi."
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 msgid "WireGuard server started successfully."
 msgstr "Shërbyesi WireGuard u nis me sukses."
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr "S’u arrit të niset shërbyes WireGuard: {}"
 
@@ -11094,24 +11144,20 @@ msgid "Service <em>%(service_name)s</em> is not running."
 msgstr "Shërbimi <em>%(service_name)s</em> s’po xhiron."
 
 #: freedombox/templates/apps-add.html:16
-#, fuzzy
-#| msgid "Add a new peer"
 msgid "Add New App"
-msgstr "Shtoni ortak të ri"
+msgstr "Shtoni Aplikacion të Ri"
 
 #: freedombox/templates/apps-add.html:21
 msgid "There are no more apps available to add."
-msgstr ""
+msgstr "S’ka më aplikacione për të shtuar."
 
 #: freedombox/templates/apps.html:20
-#, fuzzy
-#| msgid "Add a new peer"
 msgid "Add new app"
-msgstr "Shtoni ortak të ri"
+msgstr "Shtoni aplikacion të ri"
 
 #: freedombox/templates/apps.html:27
 msgid "There are currently no apps added."
-msgstr ""
+msgstr "Aktualisht s’ka aplikacione të shtuar."
 
 #: freedombox/templates/base.html:31
 msgid ""
@@ -11204,7 +11250,7 @@ msgstr "F-Droid"
 
 #: freedombox/templates/clients.html:95
 msgid "App Store"
-msgstr "App Store"
+msgstr "Shitore Aplikacionesh"
 
 #: freedombox/templates/clients.html:110
 msgid "Package"
@@ -11423,6 +11469,81 @@ msgstr "para çinstalimit të {app_id}"
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "Gujaratase"
+
+#~ msgid "More emails"
+#~ msgstr "Më tepër email-e"
+
+#~ msgid "Same mailbox"
+#~ msgstr "E njëjta kuti postare"
+
+#~ msgid "Aliases"
+#~ msgstr "Aliase"
+
+#~ msgid ""
+#~ "Public key of the peer. Example: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+#~ msgstr ""
+#~ "Kyç publik i ortakut. Shembull: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+
+#, python-format
+#~ msgid "Information for this %(box_name)s:"
+#~ msgstr "Informacion për këtë %(box_name)s:"
+
+#~ msgid "Property"
+#~ msgstr "Veti"
+
+#~ msgid "Value"
+#~ msgstr "Vlerë"
+
+#, python-format
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "IP VPN-je %(box_name)s për shërbime"
+
+#~ msgid "Peers"
+#~ msgstr "Ortakë"
+
+#~ msgid "Auto add a new peer"
+#~ msgstr "Shto automatikisht ortak të ri"
+
+#~ msgid "Add Client Automatically"
+#~ msgstr "Shto Klient Automatikisht"
+
+#~ msgid "Add a new peer"
+#~ msgstr "Shtoni ortak të ri"
+
+#~ msgid "Add Allowed Client"
+#~ msgstr "Shtoni Klient të Lejuar"
+
+#~ msgid "IP address that will be assigned to this client"
+#~ msgstr "Adresë IP që do t’i jepet këtij klienti"
+
+#~ msgid "Client Public Key"
+#~ msgstr "Kyç Publik Klienti"
+
+#~ msgid "Client DNS Server"
+#~ msgstr "Shërbyes DNS Klienti"
+
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "Kyç Publik Shërbyesi/Ane Tjetër"
+
+#~ msgid "Server/Peer Allowed IPs"
+#~ msgstr "IP të Lejuara Shërbyesi/Ane Tjetër"
+
+#~ msgid "Client public key:"
+#~ msgstr "Kyç publik klienti:"
+
+#~ msgid "IP address to use for client:"
+#~ msgstr "Adresë IP për t’u përdorur për klientin:"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "Pikëmbarime shërbyesi:"
+
+#~ msgid "Server VPN IP address for services:"
+#~ msgstr "Adresë IP shërbyesi VPN për shërbime:"
+
+#~ msgid "Allowed Client"
+#~ msgstr "Klient i Lejuar"
 
 #~ msgid "Click to reveal"
 #~ msgstr "Klikoni që të shfaqet"

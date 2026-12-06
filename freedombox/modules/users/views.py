@@ -261,6 +261,16 @@ class FirstBootView(django.views.generic.CreateView):
 
     def dispatch(self, request, *args, **kwargs):
         """Check if there is no possibility to create a new admin account."""
+        # Don't allow calls if this step is already completed.
+        if first_boot.is_step_done('users_firstboot'):
+            return HttpResponseRedirect(reverse(first_boot.next_step()))
+
+        # Don't allow calls unless the first wizard secret has been provided
+        # (but only if it exists in the first place.)
+        if (first_boot.firstboot_wizard_secret_exists() and
+                not request.session.get('firstboot_secret_provided', False)):
+            return HttpResponseRedirect(reverse('first_boot:welcome'))
+
         if request.method == 'POST' and 'skip' in request.POST:
             first_boot.mark_step_done('users_firstboot')
             return HttpResponseRedirect(reverse(first_boot.next_step()))
@@ -430,6 +440,11 @@ class PasskeyEdit(ContextMixin, UpdateView):
     pk_url_kwarg = 'passkey_id'
     title = _('Edit Passkey')
 
+    # Match username when querying object with passkey_id
+    query_pk_and_slug = True
+    slug_field = 'user__username'
+    slug_url_kwarg = 'username'
+
     def get_template_names(self):
         """Return the template name to use."""
         return ['users_passkey_edit.html']
@@ -445,6 +460,11 @@ class PasskeyDelete(DeleteView):
     """View to delete a passkey."""
     model = UserPasskey
     pk_url_kwarg = 'passkey_id'
+
+    # Match username when querying object with passkey_id
+    query_pk_and_slug = True
+    slug_field = 'user__username'
+    slug_url_kwarg = 'username'
 
     def get_success_url(self):
         """Return the URL to visit if form edit succeeds."""

@@ -2,31 +2,102 @@
 """Utilities for managing WireGuard."""
 
 import datetime
+import itertools
+import json
 import logging
+import socket
 import subprocess
 import time
+from ipaddress import IPv4Address, IPv6Address, ip_interface
+from typing import Tuple
+
+from django.utils.translation import gettext_lazy as _
 
 from freedombox import app as app_module
-from freedombox import network
+from freedombox import kvstore, network
 from freedombox.utils import import_from_gi
 
 from . import privileged
 
 nm = import_from_gi('NM', '1.0')
 
-IP_TEMPLATE = '10.84.0.{}'
+_IPV4_ADDRESS = IPv4Address('10.84.0.1')
+_IPV6_ADDRESS = IPv6Address('fd84:8484:8484::1')
 
 logger = logging.getLogger(__name__)
 
+_CLIENT_NAMES_KEY = 'wireguard_client_names'
 
-def _get_nm_address_info(settings_ipv4, settings_ipv6) -> tuple[str, str]:
+
+def _client_load_names() -> dict[str, str]:
+    """Return client names as a dictionary of public keys to names."""
+    return json.loads(kvstore.get_default(_CLIENT_NAMES_KEY, '{}'))
+
+
+def _client_save_names(names: dict[str, str]):
+    """Save the dict of public keys to client names."""
+    kvstore.set(_CLIENT_NAMES_KEY, json.dumps(names))
+
+
+def client_get_free_name() -> str:
+    """Return an unused client name."""
+    client_names = _client_load_names()
+    client_names_set = set(client_names.values())
+    for index in range(1, 10000):
+        client_name = _('Client') + ' ' + str(index)
+        if client_name not in client_names_set:
+            return client_name
+    else:
+        raise Exception('Client limit reached')
+
+
+def client_get_name(public_key: str) -> str:
+    """Return a client's name, automatically setting one if not present."""
+    client_names = _client_load_names()
+    try:
+        return client_names[public_key]
+    except KeyError:
+        client_names_set = set(client_names.values())
+        for index in range(1, 10000):
+            client_name = _('Client') + ' ' + str(index)
+            if client_name not in client_names_set:
+                client_names[public_key] = client_name
+                _client_save_names(client_names)
+                return client_name
+        else:
+            raise Exception('Client limit reached')
+
+
+def client_set_name(public_key: str, name: str):
+    """Set a name for a client or remove it."""
+    client_names = _client_load_names()
+    client_names[public_key] = name
+    _client_save_names(client_names)
+
+
+def _client_remove_name(public_key: str):
+    """Remove a name stored for a client."""
+    client_names = _client_load_names()
+    try:
+        del client_names[public_key]
+    except KeyError:
+        return
+
+    _client_save_names(client_names)
+
+
+def client_remove_all_names():
+    """Remove all client names."""
+    kvstore.delete(_CLIENT_NAMES_KEY, ignore_missing=True)
+
+
+def _get_nm_address_info(settings) -> tuple[str, str]:
     """Extract IP address info from NM IPv4/IPv6 settings."""
-    for settings in [settings_ipv4, settings_ipv6]:
-        if settings and settings.get_num_addresses():
-            nm_address = settings.get_address(0)
-            address = nm_address.get_address()
-            prefix = str(nm_address.get_prefix())
-            return address, address + '/' + prefix
+    if settings and settings.get_num_addresses():
+        nm_address = settings.get_address(0)
+        address = nm_address.get_address()
+        prefix = str(nm_address.get_prefix())
+        return address, address + '/' + prefix
 
     return '', ''
 
@@ -55,12 +126,14 @@ def get_nm_info():
         info['peers'] = {}
         for peer_index in range(settings.get_peers_len()):
             peer = settings.get_peer(peer_index)
+            public_key = peer.get_public_key()
             peer_info = {
                 'endpoint': peer.get_endpoint(),
-                'public_key': peer.get_public_key(),
+                'public_key': public_key,
                 'preshared_key': peer.get_preshared_key(),
                 'persistent_keepalive': peer.get_persistent_keepalive(),
-                'allowed_ips': []
+                'allowed_ips': [],
+                'name': client_get_name(public_key)
             }
             for index in range(peer.get_allowed_ips_len()):
                 allowed_ip = peer.get_allowed_ip(index, None)
@@ -78,11 +151,24 @@ def get_nm_info():
         settings_ipv4 = connection.get_setting_ip4_config()
         settings_ipv6 = connection.get_setting_ip6_config()
 
-        ip_address, ip_address_and_network = _get_nm_address_info(
-            settings_ipv4, settings_ipv6)
+        ipv4_address, ipv4_address_and_network = _get_nm_address_info(
+            settings_ipv4)
+        ipv6_address, ipv6_address_and_network = _get_nm_address_info(
+            settings_ipv6)
 
-        info['ip_address'] = ip_address
-        info['ip_address_and_network'] = ip_address_and_network
+        info['ipv4_address'] = ipv4_address
+        info['ipv4_address_and_network'] = ipv4_address_and_network
+        info['ipv6_address'] = ipv6_address
+        info['ipv6_address_and_network'] = ipv6_address_and_network
+
+        ip_addresses = []
+        if ipv4_address_and_network:
+            ip_addresses.append(ipv4_address_and_network)
+
+        if ipv6_address_and_network:
+            ip_addresses.append(ipv6_address_and_network)
+
+        info['ip_addresses'] = ip_addresses
 
         connections[info['interface']] = info
 
@@ -171,16 +257,17 @@ def _get_public_key_from_private_key(private_key: str | None) -> str | None:
     return process.stdout.decode().strip()
 
 
-def _generate_private_key():
+def _generate_private_key() -> str:
     """Return a private key generated by 'wg' command."""
     process = subprocess.run(['wg', 'genkey'], check=True, capture_output=True)
     return process.stdout.decode().strip()
 
 
-def generate_client_keypair():
+def generate_client_keypair() -> Tuple[str, str]:
     """Generate client private/public keypair."""
     private_key = _generate_private_key()
     public_key = _get_public_key_from_private_key(private_key)
+    assert public_key
     return private_key, public_key
 
 
@@ -212,12 +299,12 @@ def add_server(settings):
 
     # Wait upto 10 seconds for server to appear
     public_key = settings['wireguard']['peer_public_key']
-    for _ in range(10):
+    for _index in range(10):
         info = get_info()
         if info['my_client'] and info['my_client']['servers']:
             found = False
-            for _, server in info['my_client']['servers'].items():
-                for _, peer in server['peers'].items():
+            for _server_index, server in info['my_client']['servers'].items():
+                for _public_key, peer in server['peers'].items():
                     if 'public_key' in peer and peer[
                             'public_key'] == public_key:
                         found = True
@@ -252,7 +339,7 @@ def delete_server(interface):
     network.delete_connection(connection.get_uuid())
 
     # Wait upto 10 seconds for server to disappear
-    for _ in range(10):
+    for _index in range(10):
         info = get_nm_info()
         if interface not in info:
             break
@@ -277,8 +364,16 @@ def setup_server():
         },
         'ipv4': {
             'method': 'manual',
-            'address': IP_TEMPLATE.format(1),
+            'address': str(_IPV4_ADDRESS),
             'netmask': '255.255.255.0',
+            'gateway': '',
+            'dns': '',
+            'second_dns': '',
+        },
+        'ipv6': {
+            'method': 'manual',
+            'address': str(_IPV6_ADDRESS),
+            'prefix': '64',
             'gateway': '',
             'dns': '',
             'second_dns': '',
@@ -292,7 +387,7 @@ def setup_server():
     logger.info('Created new WireGuard server connection')
 
     # Wait upto 10 seconds for server to appear
-    for _ in range(10):
+    for _index in range(10):
         info = get_info()
         if info['my_server'] and info['my_server']['public_key']:
             break
@@ -302,8 +397,48 @@ def setup_server():
         logging.warning('Could not add server')
 
 
-def _get_next_available_ip_address(settings):
-    """Get the next available IP address to allocate to a client."""
+def upgrade_server():
+    """Upgrade server to add IPv6 address."""
+    info = get_info()
+    if info['my_server']['ipv6_address']:
+        return
+
+    connection = _server_connection()
+
+    # Add an IPv6 address to server
+    settings_ipv6 = connection.get_setting_ip6_config()
+    ip_address = nm.IPAddress.new(socket.AF_INET6, str(_IPV6_ADDRESS), 128)
+    settings_ipv6.add_address(ip_address)
+    settings_ipv6.set_property(nm.SETTING_IP_CONFIG_METHOD,
+                               nm.SETTING_IP6_CONFIG_METHOD_MANUAL)
+
+    # Add an IPv6 address to all clients
+    setting_name = nm.SETTING_WIREGUARD_SETTING_NAME
+    settings = connection.get_setting_by_name(setting_name)
+    for peer_index in range(settings.get_peers_len()):
+        peer = settings.get_peer(peer_index)
+        if peer.get_allowed_ips_len() == 1:
+            allowed_ip = ip_interface(peer.get_allowed_ip(0))
+            if allowed_ip.ip.version == 4:
+                number = int(str(allowed_ip.ip).rpartition('.')[2])
+                ipv6_address = _IPV6_ADDRESS + number - 1
+
+                new_peer = peer.new_clone(True)
+                new_peer.append_allowed_ip(str(ipv6_address), False)
+                settings.set_peer(new_peer, peer_index)
+
+    connection.commit_changes_async(True)
+    network.reactivate_connection(connection.get_uuid())
+
+
+def get_next_available_ip_addresses(
+        settings=None) -> Tuple[IPv4Address, IPv6Address]:
+    """Get the next available IPv4/IPv6 address to allocate to a client."""
+    if not settings:
+        setting_name = nm.SETTING_WIREGUARD_SETTING_NAME
+        connection = _server_connection()
+        settings = connection.get_setting_by_name(setting_name)
+
     allocated_ips = set()
     for peer_index in range(settings.get_peers_len()):
         peer = settings.get_peer(peer_index)
@@ -312,18 +447,28 @@ def _get_next_available_ip_address(settings):
             # We assume these are simple IP addresses but they can be subnets.
             allocated_ips.add(allowed_ip)
 
-    for index in range(2, 254):
-        ip_address = IP_TEMPLATE.format(index)
-        if ip_address not in allocated_ips:
-            return ip_address
+    for network_index, ip_index in itertools.product(range(0, 256),
+                                                     range(1, 254)):
+        ipv4_address = _IPV4_ADDRESS + network_index * 256 + ip_index
+        if str(ipv4_address) not in allocated_ips:
+            break
+    else:
+        raise IndexError('Reached client limit')
 
-    raise IndexError('Reached client limit')
+    for index in range(1, 256 * 256):
+        ipv6_address = _IPV6_ADDRESS + index
+        if str(ipv6_address) not in allocated_ips:
+            break
+    else:
+        raise IndexError('Reached client limit')
+
+    return ipv4_address, ipv6_address
 
 
 def _server_connection():
     """Return a server connection."""
     setting_name = nm.SETTING_WIREGUARD_SETTING_NAME
-    for _ in range(10):
+    for _index in range(10):
         connection = network.get_connection_by_interface_name('wg0')
         if connection:
             break
@@ -341,8 +486,13 @@ def _server_connection():
     return connection
 
 
-def add_client(public_key):
-    """Add a permission for a client to connect our server."""
+def add_client(public_key: str, name: str) -> Tuple[IPv4Address, IPv6Address]:
+    """Add a permission for a client to connect our server.
+
+    Return the allocated IPv4 and IPv6 addresses.
+    """
+    client_set_name(public_key, name)
+
     setting_name = nm.SETTING_WIREGUARD_SETTING_NAME
     connection = _server_connection()
     settings = connection.get_setting_by_name(setting_name)
@@ -350,12 +500,14 @@ def add_client(public_key):
     if peer:
         raise ValueError('Peer with public key already exists')
 
+    ipv4_address, ipv6_address = get_next_available_ip_addresses(settings)
     peer = nm.WireGuardPeer.new()
     peer.set_public_key(public_key, False)
     peer.set_persistent_keepalive(25)  # To keep NAT 'connections' alive
-    peer.append_allowed_ip(_get_next_available_ip_address(settings), False)
+    peer.append_allowed_ip(str(ipv4_address), False)
+    peer.append_allowed_ip(str(ipv6_address), False)
     settings.append_peer(peer)
-    connection.commit_changes(True)
+    connection.commit_changes_async(True)
     network.reactivate_connection(connection.get_uuid())
 
     # Wait upto 10 seconds for client to appear
@@ -373,11 +525,16 @@ def add_client(public_key):
 
         time.sleep(1)
     else:
-        logging.warning('Could not add client %s', public_key)
+        logging.warning('Error adding client %s', public_key)
+        raise RuntimeError('Error adding client')
+
+    return ipv4_address, ipv6_address
 
 
 def remove_client(public_key):
     """Remove permission for a client to connect our server."""
+    _client_remove_name(public_key)
+
     setting_name = nm.SETTING_WIREGUARD_SETTING_NAME
     connection = _server_connection()
     settings = connection.get_setting_by_name(setting_name)
@@ -386,15 +543,15 @@ def remove_client(public_key):
         raise KeyError('Client not found')
 
     settings.remove_peer(peer_index)
-    connection.commit_changes(True)
+    connection.commit_changes_async(True)
     network.reactivate_connection(connection.get_uuid())
 
     # Wait upto 10 seconds for client to disappear
-    for _ in range(10):
+    for _index in range(10):
         info = get_info()
         if info['my_server']:
             found = False
-            for _, peer in info['my_server']['peers'].items():
+            for _public_key, peer in info['my_server']['peers'].items():
                 if 'public_key' in peer and peer['public_key'] == public_key:
                     found = True
                     break
@@ -407,8 +564,9 @@ def remove_client(public_key):
         logging.warning('Could not remove client %s', public_key)
 
 
-def build_client_config(client_ip: str, client_privkey: str,
-                        client_pubkey: str, endpoint: str) -> str:
+def build_client_config(client_ipv4: str, client_ipv6: str,
+                        client_privkey: str, client_pubkey: str, endpoint: str,
+                        server_ipv4_address: str) -> str:
     """Generate WireGuard client config."""
     info = get_info()
     server_info = info['my_server']
@@ -419,11 +577,11 @@ def build_client_config(client_ip: str, client_privkey: str,
 
     return f"""[Interface]
 PrivateKey = {client_privkey}
-Address = {client_ip}/32
-DNS = 10.84.0.1
+Address = {client_ipv4}/32, {client_ipv6}/128
+DNS = {server_ipv4_address}
 
 [Peer]
 PublicKey = {server_pubkey}
-AllowedIPs = 0.0.0.0/0
+AllowedIPs = 0.0.0.0/0, ::0/0
 Endpoint = {endpoint}
 PersistentKeepalive = 25"""

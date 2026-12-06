@@ -10,52 +10,25 @@
 {% block configuration %}
   <h3>{% trans "As a Server" %}</h3>
 
+  <p>
+    {% url 'bind:index' as bind_url %}
+    {% blocktrans trimmed %}
+      {{ box_name }} acts a VPN server. Devices can connect to it and route
+      traffic safely using {{ box_name }}'s internet connection no matter
+      where they are. <a href="{{ bind_url }}">Bind</a> app must be installed
+      and enabled for this.
+    {% endblocktrans %}
+  </p>
+
   {% if server.public_key %}
-    <h4>{% trans "Server" %}</h4>
-
-    <p>
-      {% blocktrans trimmed %}
-        Information for this {{ box_name }}:
-      {% endblocktrans %}
-    </p>
-
-    <div class="table-responsive">
-      <table class="table" id="server-info-table">
-        <tr>
-          <th>{% trans "Property" %}</th>
-          <th>{% trans "Value" %}</th>
-        </tr>
-          <tr>
-            <td>{% trans "Public Key" %}</td>
-            <td>{{ server.public_key }}</td>
-          </tr>
-            <tr>
-              <td>{% trans "Endpoint(s)" %}</td>
-              <td>
-                <pre>{% for endpoint in server_endpoints %}{{ endpoint }}
-{% endfor %}</pre>
-              </td>
-          </tr>
-          <tr>
-            <td>
-              {% blocktrans trimmed %}
-                {{ box_name }} VPN IP for services
-              {% endblocktrans %}
-            </td>
-            <td>{{ server.ip_address }}</td>
-          </tr>
-      </table>
-    </div>
-
-    <h4>{% trans "Peers" %}</h4>
-
-    <p>{% trans "Peers allowed to connect to this server:" %}</p>
+    <p>{% trans "Clients allowed to connect to this server:" %}</p>
 
     <div class="table-responsive">
       <table class="table" id="server-peers-list">
         <tr>
+          <th>{% trans "Name" %}</th>
           <th>{% trans "Public Key" %}</th>
-          <th>{% trans "Allowed IPs" %}</th>
+          <th>{% trans "Client IP addresses" %}</th>
           <th>{% trans "Last Connected Time" %}</th>
         </tr>
         {% if server.peers %}
@@ -64,9 +37,10 @@
               <tr>
                 <td>
                   <a href="{% url 'wireguard:show-client' peer.public_key|urlencode:'' %}">
-                    {{ peer.public_key }}
+                    {{ peer.name }}
                   </a>
                 </td>
+                <td>{{ peer.public_key }}</td>
                 <td>{{ peer.allowed_ips|join:", " }}</td>
                 <td>{{ peer.status.latest_handshake|default:'' }}</td>
               </tr>
@@ -87,17 +61,18 @@
     <div class="btn-toolbar">
       <form method="post" action="{% url 'wireguard:auto-add-client' %}">
         {% csrf_token %}
-        <button type="submit" title="{% trans 'Auto add a new peer' %}"
+        <button type="submit"
+                title="{% trans 'Add a client after generating its keys' %}"
                 class="btn btn-primary btn-auto-add-client">
-          {% icon 'magic' %}
-          {% trans "Add Client Automatically" %}
+          {% icon 'plus' %}
+          {% trans "Add Client" %}
         </button>
       </form>
-      <a title="{% trans 'Add a new peer' %}"
+      <a title="{% trans 'Add a client with an existing key' %}"
          role="button" class="btn btn-default btn-add-client"
          href="{% url 'wireguard:add-client' %}">
         {% icon 'plus' %}
-        {% trans "Add Allowed Client" %}
+        {% trans "Add Client with an Existing Key" %}
       </a>
     </div>
   {% else %}
@@ -117,7 +92,12 @@
   <h3>{% trans "As a Client" %}</h3>
   <p>
     {% blocktrans trimmed %}
-    Servers that {{ box_name }} will connect to:
+      {{ box_name }} can connect to a VPN server and route it's traffic
+      through the internet connection of a VPN provider.
+    {% endblocktrans %}
+  <p>
+    {% blocktrans trimmed %}
+      Servers that {{ box_name }} will connect to:
     {% endblocktrans %}
   </p>
   <div class="table-responsive">

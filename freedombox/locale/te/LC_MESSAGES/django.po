@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: FreedomBox UI\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 02:24+0000\n"
+"POT-Creation-Date: 2026-12-02 01:31+0000\n"
 "PO-Revision-Date: 2025-05-14 17:03+0000\n"
 "Last-Translator: Sripath Roy Koganti <sripathroy@swecha.net>\n"
 "Language-Team: Telugu <https://hosted.weblate.org/projects/freedombox/"
@@ -353,6 +353,11 @@ msgstr "రిపోజిటరీ"
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
 #: freedombox/modules/users/templates/users_passkeys.html:92
+#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/templates/wireguard.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:26
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:25
 msgid "Name"
 msgstr "పేరు"
 
@@ -539,46 +544,46 @@ msgstr "ఆకృతీకరణ"
 msgid "Borg"
 msgstr "బోర్గ్"
 
-#: freedombox/modules/backups/privileged.py:34
+#: freedombox/modules/backups/privileged.py:35
 msgid ""
 "Connection refused - make sure you provided correct credentials and the "
 "server is running."
 msgstr ""
 "కనెక్షన్ నిరాకరించబడింది - మీరు సరైన ఆధారాలను అందించారని మరియు సర్వర్ రన్ అవుతుందని నిర్ధారించుకోండి."
 
-#: freedombox/modules/backups/privileged.py:41
+#: freedombox/modules/backups/privileged.py:42
 msgid "Connection refused"
 msgstr "కనెక్షన్ తిరస్కరించబడింది"
 
-#: freedombox/modules/backups/privileged.py:48
+#: freedombox/modules/backups/privileged.py:49
 msgid "Repository not found"
 msgstr "రిపోజిటరీ దొరకలేదు"
 
-#: freedombox/modules/backups/privileged.py:53
+#: freedombox/modules/backups/privileged.py:54
 msgid "Incorrect encryption passphrase"
 msgstr "తప్పుడు ఎన్ క్రిప్షన్ వ్యాఖ్య"
 
-#: freedombox/modules/backups/privileged.py:58
+#: freedombox/modules/backups/privileged.py:59
 msgid "SSH access denied"
 msgstr "SSH యాక్సెస్ నిరాకరించబడింది"
 
-#: freedombox/modules/backups/privileged.py:64
+#: freedombox/modules/backups/privileged.py:65
 msgid "Repository path is neither empty nor is an existing backups repository."
 msgstr "రిపోజిటరీ మార్గం ఖాళీగా లేదు లేదా ఇప్పటికే ఉన్న బ్యాకప్ రిపోజిటరీ."
 
-#: freedombox/modules/backups/privileged.py:77
+#: freedombox/modules/backups/privileged.py:78
 msgid "An archive with given name already exists in the repository."
 msgstr "ఇచ్చిన పేరుతో ఒక ఆర్కైవ్ ఇప్పటికే రిపోజిటరీలో ఉంది."
 
-#: freedombox/modules/backups/privileged.py:84
+#: freedombox/modules/backups/privileged.py:85
 msgid "Archive with given name was not found in the repository."
 msgstr "ఇచ్చిన పేరుతో ఉన్న ఆర్కైవ్ రిపోజిటరీలో కనుగొనబడలేదు."
 
-#: freedombox/modules/backups/privileged.py:90
+#: freedombox/modules/backups/privileged.py:91
 msgid "Backup system is busy with another operation."
 msgstr "బ్యాకప్ సిస్టమ్ మరొక ఆపరేషన్‌తో బిజీగా ఉంది."
 
-#: freedombox/modules/backups/privileged.py:95
+#: freedombox/modules/backups/privileged.py:96
 msgid "Not enough space left on the disk or remote location."
 msgstr "డిస్క్ లేదా రిమోట్ స్థానంలో తగినంత స్థలం లేదు."
 
@@ -1083,7 +1088,6 @@ msgstr "జాబితా"
 
 #: freedombox/modules/bepasty/views.py:50
 #: freedombox/modules/dynamicdns/templates/dynamicdns-domain-delete.html:22
-#: freedombox/modules/email/templates/email-aliases.html:24
 #: freedombox/modules/featherwiki/templates/featherwiki_delete.html:34
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:86
 #: freedombox/modules/names/templates/names-domain-delete.html:22
@@ -1091,9 +1095,10 @@ msgstr "జాబితా"
 #: freedombox/modules/networks/templates/connection_show.html:61
 #: freedombox/modules/samba/templates/samba.html:154
 #: freedombox/modules/tiddlywiki/templates/tiddlywiki_delete.html:34
-#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:33
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:35
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:82
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:108
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:90
 msgid "Delete"
 msgstr "తొలగించు"
@@ -1114,7 +1119,7 @@ msgstr "నిర్వాహకుడు"
 msgid "Configuration updated."
 msgstr "ఆకృతీకరణ నవీకరించబడింది."
 
-#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:48
+#: freedombox/modules/bepasty/views.py:91 freedombox/modules/email/views.py:51
 #: freedombox/modules/gitweb/views.py:117 freedombox/modules/searx/views.py:38
 #: freedombox/modules/searx/views.py:49 freedombox/modules/zoph/views.py:77
 msgid "An error occurred during configuration."
@@ -1172,7 +1177,6 @@ msgstr "DNS"
 #: freedombox/modules/mumble/manifest.py:67
 #: freedombox/modules/radicale/manifest.py:91
 #: freedombox/modules/shadowsocks/forms.py:24
-#: freedombox/modules/wireguard/templates/wireguard.html:14
 msgid "Server"
 msgstr "సర్వర్"
 
@@ -1215,7 +1219,7 @@ msgstr "IP చిరునామా మరియు డొమైన్‌లన�
 #: freedombox/modules/bind/views.py:61 freedombox/modules/config/views.py:67
 #: freedombox/modules/coturn/views.py:40 freedombox/modules/deluge/views.py:35
 #: freedombox/modules/dynamicdns/views.py:100
-#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:45
+#: freedombox/modules/ejabberd/views.py:95 freedombox/modules/email/views.py:48
 #: freedombox/modules/matrixsynapse/views.py:149
 #: freedombox/modules/minetest/views.py:55
 #: freedombox/modules/mumble/views.py:37 freedombox/modules/names/views.py:68
@@ -2188,6 +2192,9 @@ msgid "Last update"
 msgstr "చివరి నవీకరణ"
 
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:29
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:44
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:81
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:37
 #, fuzzy
 #| msgid "IP addresses"
 msgid "IP Addresses"
@@ -2427,7 +2434,7 @@ msgstr "XMPP"
 #: freedombox/modules/samba/templates/samba.html:67
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:59
 msgid "Status"
 msgstr "స్థితి"
@@ -2509,47 +2516,35 @@ msgstr "ఇన్‌స్టాలేషన్ సమయంలో, సిస్
 msgid "Postfix/Dovecot"
 msgstr "పోస్ట్ ఫిక్స్/డోవ్ కాట్"
 
-#: freedombox/modules/email/__init__.py:80
-msgid "More emails"
-msgstr "మరిన్ని ఇమెయిల్‌లు"
-
-#: freedombox/modules/email/__init__.py:80
-msgid "Same mailbox"
-msgstr "అదే మెయిల్‌బాక్స్"
-
-#: freedombox/modules/email/__init__.py:82
-msgid "My Email Aliases"
-msgstr "నా ఇమెయిల్ మారుపేర్లు"
-
-#: freedombox/modules/email/forms.py:24
+#: freedombox/modules/email/forms.py:25
 msgid "Primary domain"
 msgstr "ప్రాథమిక అనుసంధానం"
 
-#: freedombox/modules/email/forms.py:26 freedombox/modules/sogo/forms.py:20
+#: freedombox/modules/email/forms.py:27 freedombox/modules/sogo/forms.py:20
 msgid ""
 "Mails are received for all domains configured in the system. Among these, "
 "select the most important one."
 msgstr "సిస్టమ్‌లో కాన్ఫిగర్ చేయబడిన అన్ని డొమైన్‌లకు మెయిల్స్ అందుతాయి. వీటిలో ముఖ్యమైనది ఎంచుకోండి."
 
-#: freedombox/modules/email/forms.py:34
+#: freedombox/modules/email/forms.py:41
 msgid "New alias (without @domain)"
 msgstr "కొత్త మారుపేరు (@డొమైన్ లేకుండా)"
 
-#: freedombox/modules/email/forms.py:41
+#: freedombox/modules/email/forms.py:43
+msgid "User account to forward email to"
+msgstr ""
+
+#: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
 msgstr "చట్టవిరుద్ధమైన పాత్రలను కలిగి ఉంది"
 
-#: freedombox/modules/email/forms.py:44
+#: freedombox/modules/email/forms.py:53
 msgid "Must start and end with a-z or 0-9"
 msgstr "తప్పనిసరిగా a-z లేదా 0-9తో ప్రారంభించి ముగించాలి"
 
-#: freedombox/modules/email/forms.py:48
+#: freedombox/modules/email/forms.py:57
 msgid "Cannot be a number"
 msgstr "సంఖ్య కాకూడదు"
-
-#: freedombox/modules/email/forms.py:58
-msgid "Aliases"
-msgstr "మారుపేర్లు"
 
 #: freedombox/modules/email/manifest.py:12
 #: freedombox/modules/roundcube/__init__.py:50
@@ -2582,23 +2577,57 @@ msgstr "IMAP"
 msgid "Spam control"
 msgstr "స్పామ్ నియంత్రణ"
 
-#: freedombox/modules/email/templates/email-aliases.html:13
+#: freedombox/modules/email/templates/email-aliases.html:14
 #: freedombox/modules/email/templates/email.html:16
 msgid "Manage Aliases"
 msgstr "మారుపేర్లను నిర్వహించండి"
 
-#: freedombox/modules/email/templates/email-aliases.html:16
-msgid "You have no email aliases."
-msgstr "మీకు ఇమెయిల్ మారుపేర్లు లేవు."
+#: freedombox/modules/email/templates/email-aliases.html:20
+#, fuzzy
+#| msgid "Add a new peer"
+msgid "Add new alias"
+msgstr "కొత్త పరిచయకర్తని జోడించండి"
 
-#: freedombox/modules/email/templates/email-aliases.html:28
+#: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
 msgstr "కొత్త ఇమెయిల్ అలియాస్‌ను సృష్టించండి"
 
-#: freedombox/modules/email/templates/email-aliases.html:34
+#: freedombox/modules/email/templates/email-aliases.html:32
+#: freedombox/modules/networks/templates/connections_fields.html:21
+#: freedombox/modules/users/templates/users_login.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:33
+#: freedombox/modules/users/templates/users_passkeys.html:140
+#: freedombox/modules/users/templates/users_update.html:55
+#: freedombox/templates/messages.html:31
+msgid "Close"
+msgstr "దగ్గరగా"
+
+#: freedombox/modules/email/templates/email-aliases.html:46
 #: freedombox/modules/names/templates/names.html:79
 msgid "Add"
 msgstr "జోడించు"
+
+#: freedombox/modules/email/templates/email-aliases.html:49
+#: freedombox/modules/users/templates/users_passkeys.html:155
+#: freedombox/modules/users/templates/users_update.html:72
+msgid "Cancel"
+msgstr "రద్దుచేయి"
+
+#: freedombox/modules/email/templates/email-aliases.html:59
+msgid "You have no email aliases."
+msgstr "మీకు ఇమెయిల్ మారుపేర్లు లేవు."
+
+#: freedombox/modules/email/templates/email-aliases.html:65
+#, fuzzy
+#| msgid "My Email Aliases"
+msgid "Email Alias"
+msgstr "నా ఇమెయిల్ మారుపేర్లు"
+
+#: freedombox/modules/email/templates/email-aliases.html:66
+#, fuzzy
+#| msgid "Users"
+msgid "User"
+msgstr "వినియోగదారులు"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3390,14 +3419,14 @@ msgstr "నిర్దేశిక"
 
 #: freedombox/modules/help/__init__.py:41
 #: freedombox/modules/help/templates/help_support.html:9
-#: freedombox/modules/help/views.py:91 freedombox/templates/help-menu.html:28
+#: freedombox/modules/help/views.py:93 freedombox/templates/help-menu.html:28
 #: freedombox/templates/help-menu.html:29
 msgid "Get Support"
 msgstr "సహాయం పొందు"
 
 #: freedombox/modules/help/__init__.py:45
 #: freedombox/modules/help/templates/help_feedback.html:9
-#: freedombox/modules/help/views.py:85 freedombox/templates/help-menu.html:34
+#: freedombox/modules/help/views.py:87 freedombox/templates/help-menu.html:34
 #: freedombox/templates/help-menu.html:35
 msgid "Submit Feedback"
 msgstr "అభిప్రాయాన్ని సమర్పించండి"
@@ -3405,7 +3434,7 @@ msgstr "అభిప్రాయాన్ని సమర్పించండ�
 #: freedombox/modules/help/__init__.py:49
 #: freedombox/modules/help/templates/help_about.html:114
 #: freedombox/modules/help/templates/help_contribute.html:10
-#: freedombox/modules/help/views.py:74 freedombox/templates/help-menu.html:40
+#: freedombox/modules/help/views.py:76 freedombox/templates/help-menu.html:40
 #: freedombox/templates/help-menu.html:41
 msgid "Contribute"
 msgstr "దోహదం చేయండి"
@@ -3728,16 +3757,23 @@ msgstr ""
 "irc.oftc.net</li> <li>#freedombox:matrix.org</li> </ul> లేదా మాకు ఇమెయిల్ పంపండి <a "
 "href=\"mailto:freedombox-discuss@alioth-lists.debian.net\">mailing list</a>."
 
-#: freedombox/modules/help/views.py:27
+#: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
 msgstr "పత్రావళి మరియు తరచూ అడిగే ప్రశ్నలు"
 
-#: freedombox/modules/help/views.py:96
+#: freedombox/modules/help/views.py:98
 #, python-brace-format
 msgid "About {box_name}"
 msgstr "{box_name} గురించి"
 
-#: freedombox/modules/help/views.py:133
+#: freedombox/modules/help/views.py:132
+#, python-format
+msgid ""
+"This manual page is not available in your language. Help <a "
+"href=\"%(url)s\">translate it</a>."
+msgstr ""
+
+#: freedombox/modules/help/views.py:142
 #, python-brace-format
 msgid "{box_name} Manual"
 msgstr "{box_name} కరదీపిక"
@@ -4052,6 +4088,12 @@ msgstr "వెబ్ చాట్"
 
 #: freedombox/modules/jsxc/manifest.py:16
 #: freedombox/modules/quassel/manifest.py:54
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:23
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:70
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
+#: freedombox/modules/wireguard/utils.py:47
+#: freedombox/modules/wireguard/utils.py:62
+#: freedombox/modules/wireguard/views.py:191
 msgid "Client"
 msgstr "క్లయింట్"
 
@@ -5216,7 +5258,8 @@ msgstr ""
 
 #: freedombox/modules/names/templates/names.html:42
 #: freedombox/modules/networks/templates/connection_show.html:41
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:103
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:85
 #: freedombox/templates/base.html:172 freedombox/templates/base.html:173
 msgid "Edit"
@@ -5399,6 +5442,9 @@ msgstr "ఐచ్ఛిక విలువ."
 
 #: freedombox/modules/networks/forms.py:116
 #: freedombox/modules/networks/forms.py:155
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:48
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:85
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:45
 msgid "DNS Server"
 msgstr "DNS సేవకం"
 
@@ -5985,15 +6031,6 @@ msgstr "అనుసంధానాన్ని సవరించండి"
 #: freedombox/templates/messages.html:15
 msgid "Error:"
 msgstr "లోపం:"
-
-#: freedombox/modules/networks/templates/connections_fields.html:21
-#: freedombox/modules/users/templates/users_login.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:33
-#: freedombox/modules/users/templates/users_passkeys.html:140
-#: freedombox/modules/users/templates/users_update.html:55
-#: freedombox/templates/messages.html:31
-msgid "Close"
-msgstr "దగ్గరగా"
 
 #: freedombox/modules/networks/templates/connections_fields.html:33
 msgid "General"
@@ -9565,7 +9602,7 @@ msgstr "వినియోగదారు కోసం పాస్‌వర్�
 msgid "Invalid password."
 msgstr "చెల్లని రహస్యపదం."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:462
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "ల్డప్ వినియోగదారుని సృష్టించడం విఫలమైంది: {error}"
@@ -9629,12 +9666,12 @@ msgstr "వినియోగదారు స్థితిని మార్�
 msgid "Changing LDAP user password failed."
 msgstr "ఎల్.డి.ఏ.పి వాడుకరి పాస్‌వర్డ్ మార్పిడి విఫలం."
 
-#: freedombox/modules/users/forms.py:470
+#: freedombox/modules/users/forms.py:482
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "నిర్వాహక సమూహానికి కొత్త వినియోగదారుని జోడించడంలో విఫలమైంది: {error}"
 
-#: freedombox/modules/users/forms.py:493
+#: freedombox/modules/users/forms.py:505
 msgid "User account created, you are now logged in"
 msgstr "వాడుకరి ఖాతా సృస్టించబడింది, మీరు లాగిన్ చేయబడ్డారు"
 
@@ -9757,7 +9794,7 @@ msgid "Adding passkey failed: "
 msgstr ""
 
 #: freedombox/modules/users/templates/users_passkeys.html:48
-#: freedombox/modules/users/views.py:314
+#: freedombox/modules/users/views.py:324
 msgid "Passkeys"
 msgstr ""
 
@@ -9817,11 +9854,6 @@ msgstr ""
 #| msgid "Delete user"
 msgid "Delete passkey"
 msgstr "వినియోగదారుని తొలగించు"
-
-#: freedombox/modules/users/templates/users_passkeys.html:155
-#: freedombox/modules/users/templates/users_update.html:72
-msgid "Cancel"
-msgstr "రద్దుచేయి"
 
 #: freedombox/modules/users/templates/users_update.html:16
 #, python-format
@@ -9895,19 +9927,19 @@ msgstr "పాస్‌వర్డ్ మార్చు"
 msgid "Password changed successfully."
 msgstr "పాస్‌వర్డ్ విజయవంతంగా మార్చబడినది."
 
-#: freedombox/modules/users/views.py:420
+#: freedombox/modules/users/views.py:430
 #, fuzzy
 #| msgid "A share with this name already exists."
 msgid "Passkey with that identifier already exists."
 msgstr "ఈ పేరుతో ఒక వాటా ఇప్పటికే ఉంది."
 
-#: freedombox/modules/users/views.py:431
+#: freedombox/modules/users/views.py:441
 #, fuzzy
 #| msgid "Edit User"
 msgid "Edit Passkey"
 msgstr "వినియోగదారి మార్పు"
 
-#: freedombox/modules/users/views.py:518 freedombox/modules/users/views.py:542
+#: freedombox/modules/users/views.py:538 freedombox/modules/users/views.py:562
 msgid "Passkey used is not known."
 msgstr ""
 
@@ -9938,42 +9970,52 @@ msgstr ""
 msgid "Invalid key."
 msgstr "చెల్లని తాళంచెవి ."
 
-#: freedombox/modules/wireguard/forms.py:63
+#: freedombox/modules/wireguard/forms.py:64
 #, fuzzy
 #| msgid "Enter a valid username."
-msgid "Not a valid IP address."
+msgid "Not a valid list of IP addresses."
 msgstr "చెల్లుబాటు అయ్యే వినియోగదారు పేరును నమోదు చేయండి."
 
-#: freedombox/modules/wireguard/forms.py:69
-#: freedombox/modules/wireguard/templates/wireguard.html:29
-#: freedombox/modules/wireguard/templates/wireguard.html:57
-#: freedombox/modules/wireguard/templates/wireguard.html:127
+#: freedombox/modules/wireguard/forms.py:71
+msgid "A memorable name to associate with the client."
+msgstr ""
+
+#: freedombox/modules/wireguard/forms.py:74
+#: freedombox/modules/wireguard/templates/wireguard.html:30
+#: freedombox/modules/wireguard/templates/wireguard.html:107
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:32
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:63
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:73
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:100
+#: freedombox/modules/wireguard/templates/wireguard_delete_client.html:23
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:24
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:29
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:60
 msgid "Public Key"
 msgstr "ప్రజా తాళంచెవి"
 
-#: freedombox/modules/wireguard/forms.py:70
+#: freedombox/modules/wireguard/forms.py:75
 msgid ""
-"Public key of the peer. Example: "
-"MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
-msgstr "పీర్ యొక్క ప్రజా తాళంచెవి ఉదాహరణ:ఎంకోనేజ్ఫిగ్౬+డీఫ్హఙ౨జ్౧ణ్ణ౯శ్నలొసే౯కృ౦య్సద్ప్గ్మ్పజిబ్స్."
+"Public key of the client to add. Use the provided value or generate one "
+"yourself."
+msgstr ""
 
-#: freedombox/modules/wireguard/forms.py:78
+#: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
 msgstr "సర్వర్ యొక్క ముగింపు స్థానం"
 
-#: freedombox/modules/wireguard/forms.py:79
+#: freedombox/modules/wireguard/forms.py:83
 msgid ""
 "Domain name and port in the form \"ip:port\". Example: "
 "demo.wireguard.com:12912 ."
 msgstr ""
 "\"ip:port\" రూపంలోఅధికారక్షేత్రం పేరు మరియు పోర్ట్. ఉదాహరణ: demo.wireguard.com:12912 ."
 
-#: freedombox/modules/wireguard/forms.py:84
+#: freedombox/modules/wireguard/forms.py:88
 msgid "Public key of the server"
 msgstr "సర్వర్ యొక్క ప్రజా తాళంచెవి"
 
-#: freedombox/modules/wireguard/forms.py:85
+#: freedombox/modules/wireguard/forms.py:89
 msgid ""
 "Provided by the server operator, a long string of characters. Example: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
@@ -9981,31 +10023,33 @@ msgstr ""
 "సర్వర్ ఆపరేటర్ ద్వారా అందించబడింది, అక్షరాల యొక్క పొడవైన స్ట్రింగ్. ఉదాహరణ: "
 "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:90
-msgid "Client IP address provided by server"
+#: freedombox/modules/wireguard/forms.py:94
+#, fuzzy
+#| msgid "Client IP address provided by server"
+msgid "Client IP addresses provided by server"
 msgstr "సర్వర్ అందించిన క్లయింట్ IP చిరునామా"
 
-#: freedombox/modules/wireguard/forms.py:92
+#: freedombox/modules/wireguard/forms.py:96
 #, fuzzy
 #| msgid ""
 #| "IP address assigned to this machine on the VPN after connecting to the "
 #| "endpoint. This value is usually provided by the server operator. Example: "
 #| "192.168.0.10."
 msgid ""
-"IP address assigned to this machine on the VPN after connecting to the "
-"endpoint. This value is usually provided by the server operator. Example: "
-"192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-"specify the network. This will allow reaching machines in the network. "
-"Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
+"Comma separated list of IP addresses assigned to this machine on the VPN "
+"after connecting to the endpoint. This value is usually provided by server "
+"operator. Example: 192.168.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. "
+"You can also specify the network. This will allow reaching machines in the "
+"network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
 "ఎండ్ పాయింట్‌కి కనెక్ట్ చేసిన తర్వాత వపన్ లో ఈ మెషీన్‌కు ఇప్ చిరునామా కేటాయించబడుతుంది. ఈ విలువ సాధారణంగా "
 "సర్వర్ ఆపరేటర్ ద్వారా అందించబడుతుంది. ఉదాహరణ: ౧౯౨.౧౬౮.౦.౧౦."
 
-#: freedombox/modules/wireguard/forms.py:101
+#: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
 msgstr "ఈ యంత్రం యొక్క స్వంత తాళం"
 
-#: freedombox/modules/wireguard/forms.py:102
+#: freedombox/modules/wireguard/forms.py:106
 msgid ""
 "Optional. New public/private keys are generated if left blank. Public key "
 "can then be provided to the server. This is the recommended way. However, "
@@ -10016,11 +10060,11 @@ msgstr ""
 "సిఫార్సు చేయబడిన మార్గం. అయితే, కొంతమంది సర్వర్ ఆపరేటర్లు దీన్ని అందించాలని పట్టుబట్టారు. "
 "ఉదాహరణ:MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
-#: freedombox/modules/wireguard/forms.py:110
+#: freedombox/modules/wireguard/forms.py:114
 msgid "Pre-shared key"
 msgstr "ముందుగా భాగస్వామ్యం చేసిన తాళం"
 
-#: freedombox/modules/wireguard/forms.py:111
+#: freedombox/modules/wireguard/forms.py:115
 msgid ""
 "Optional. A shared secret key provided by the server to add an additional "
 "layer of security. Fill in only if provided. Example: "
@@ -10029,11 +10073,11 @@ msgstr ""
 "ఐచ్ఛికం. అదనపు భద్రతా పొరను జోడించడానికి సర్వర్ అందించిన షేర్డ్ సీక్రెట్ కీ. అందించినట్లయితే మాత్రమే "
 "పూరించండి. ఉదాహరణ: MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs=."
 
-#: freedombox/modules/wireguard/forms.py:117
+#: freedombox/modules/wireguard/forms.py:121
 msgid "Use this connection to send all outgoing traffic"
 msgstr "అవుట్‌గోయింగ్ ట్రాఫిక్ మొత్తాన్ని పంపడానికి ఈ కనెక్షన్‌ని ఉపయోగించండి"
 
-#: freedombox/modules/wireguard/forms.py:119
+#: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr "సాధారణంగా ట్రాఫిక్ మొత్తం పంపబడే వపన్ సేవ కోసం తనిఖీ చేయబడుతుంది."
 
@@ -10045,130 +10089,164 @@ msgstr "VPN క్లయింట్"
 msgid "As a Server"
 msgstr "ఛాయస్ ఆ సర్వర్"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:17
-#, fuzzy, python-format
-#| msgid "Public key for this %(box_name)s:"
-msgid "Information for this %(box_name)s:"
-msgstr "ఈ %(box_name)s కోసం స్వయం తాళం :"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:25
-msgid "Property"
+#: freedombox/modules/wireguard/templates/wireguard.html:15
+#, python-format
+msgid ""
+"%(box_name)s acts a VPN server. Devices can connect to it and route traffic "
+"safely using %(box_name)s's internet connection no matter where they are. <a "
+"href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:26
-msgid "Value"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:33
+#: freedombox/modules/wireguard/templates/wireguard.html:24
 #, fuzzy
-#| msgid "Endpoint"
-msgid "Endpoint(s)"
-msgstr "ఎండ్ పాయింట్"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:41
-#, fuzzy, python-format
-#| msgid "To %(box_name)s Ports"
-msgid "%(box_name)s VPN IP for services"
-msgstr "%(box_name)s పోర్ట్‌లకు"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:50
-msgid "Peers"
-msgstr ""
-
-#: freedombox/modules/wireguard/templates/wireguard.html:52
-msgid "Peers allowed to connect to this server:"
+#| msgid "Peers allowed to connect to this server:"
+msgid "Clients allowed to connect to this server:"
 msgstr "ఈ సర్వర్‌కి కనెక్ట్ చేయడానికి సహచరులు అనుమతించబడ్డారు:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:58
-msgid "Allowed IPs"
-msgstr "అనుమతించబడిన ఐపిలు"
+#: freedombox/modules/wireguard/templates/wireguard.html:31
+#, fuzzy
+#| msgid "IP Address"
+msgid "Client IP addresses"
+msgstr "IP చిరునామా"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:59
-#: freedombox/modules/wireguard/templates/wireguard.html:128
+#: freedombox/modules/wireguard/templates/wireguard.html:32
+#: freedombox/modules/wireguard/templates/wireguard.html:108
 msgid "Last Connected Time"
 msgstr "చివరిగా కనెక్ట్ చేయబడిన సమయం"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:78
+#: freedombox/modules/wireguard/templates/wireguard.html:52
 #, python-format
 msgid "No peers configured to connect to this %(box_name)s yet."
 msgstr "ఈ %(box_name)s కు కనెక్ట్ చేయడానికి సహచరులు ఇంకా కాన్ఫిగర్ చేయబడలేదు."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:90
-#, fuzzy
-#| msgid "Add a new peer"
-msgid "Auto add a new peer"
-msgstr "కొత్త పరిచయకర్తని జోడించండి"
-
-#: freedombox/modules/wireguard/templates/wireguard.html:93
-msgid "Add Client Automatically"
+#: freedombox/modules/wireguard/templates/wireguard.html:65
+msgid "Add a client after generating its keys"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:96
-msgid "Add a new peer"
-msgstr "కొత్త పరిచయకర్తని జోడించండి"
+#: freedombox/modules/wireguard/templates/wireguard.html:68
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
+#: freedombox/modules/wireguard/views.py:81
+msgid "Add Client"
+msgstr "ఐ ర్ సి క్లయింట్ (Quassel)"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:100
-#: freedombox/modules/wireguard/views.py:62
-msgid "Add Allowed Client"
-msgstr "అనుమతించబడిన క్లయింట్‌ను జోడించండి"
+#: freedombox/modules/wireguard/templates/wireguard.html:71
+msgid "Add a client with an existing key"
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard.html:105
+#: freedombox/modules/wireguard/templates/wireguard.html:75
+msgid "Add Client with an Existing Key"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:80
 #, fuzzy
 #| msgid "Password changed successfully."
 msgid "WireGuard server not started yet."
 msgstr "పాస్‌వర్డ్ విజయవంతంగా మార్చబడినది."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:109
-#: freedombox/modules/wireguard/templates/wireguard.html:111
+#: freedombox/modules/wireguard/templates/wireguard.html:84
+#: freedombox/modules/wireguard/templates/wireguard.html:86
 #, fuzzy
 #| msgid "Standard Services"
 msgid "Start WireGuard Server"
 msgstr "ప్రామాణిక సేవలు"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:117
+#: freedombox/modules/wireguard/templates/wireguard.html:92
 msgid "As a Client"
 msgstr "చాట్ క్లయింట్"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:119
+#: freedombox/modules/wireguard/templates/wireguard.html:94
+#, python-format
+msgid ""
+"%(box_name)s can connect to a VPN server and route it's traffic through the "
+"internet connection of a VPN provider."
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
 msgid "Servers that %(box_name)s will connect to:"
 msgstr "%(box_name)s కి కనెక్ట్ అయ్యే సర్వర్లు:"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:126
+#: freedombox/modules/wireguard/templates/wireguard.html:106
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:104
 #: freedombox/modules/wireguard/templates/wireguard_delete_server.html:20
 msgid "Endpoint"
 msgstr "ఎండ్ పాయింట్"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:150
+#: freedombox/modules/wireguard/templates/wireguard.html:130
 msgid "No connections to remote servers are configured yet."
 msgstr "రిమోట్ సర్వర్ లకు కనెక్షన్ లు ఇంకా కాన్ఫిగర్ చేయబడలేదు."
 
-#: freedombox/modules/wireguard/templates/wireguard.html:160
+#: freedombox/modules/wireguard/templates/wireguard.html:140
 msgid "Add a new server"
 msgstr "కొత్త సర్వర్ జోడించండి"
 
-#: freedombox/modules/wireguard/templates/wireguard.html:164
-#: freedombox/modules/wireguard/views.py:239
+#: freedombox/modules/wireguard/templates/wireguard.html:144
+#: freedombox/modules/wireguard/views.py:286
 msgid "Add Connection to Server"
 msgstr "అనుసంధానాన్ని జతచేయండి"
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:21
-#, fuzzy
-#| msgid "IP address to use for client:"
-msgid "IP address that will be assigned to this client"
-msgstr "క్లయింట్ కోసం ఉపయోగించాల్సిన IP చిరునామా:"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
+msgid "Newly added client can be configured using the following information."
+msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_add_client.html:31
-msgid "Add Client"
-msgstr "ఐ ర్ సి క్లయింట్ (Quassel)"
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
+msgid "(Use this or set one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
+msgid "(Use this or generate one yourself)"
+msgstr ""
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
+#, fuzzy
+msgid "Private Key"
+msgstr "వినియోగదారుని సృష్టించు"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
+#, fuzzy, python-format
+#| msgid "%(box_name)s Setup"
+msgid "%(box_name)s Server"
+msgstr "%(box_name)s అమరిక"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
+#, fuzzy
+#| msgid "Server endpoint:"
+msgid "Server/Peer"
+msgstr "సర్వర్ ఎండ్ పాయింట్:"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
+#, fuzzy
+#| msgid "Endpoint"
+msgid "Endpoint(s)"
+msgstr "ఎండ్ పాయింట్"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
+#, fuzzy
+#| msgid "None"
+msgid "(Use one)"
+msgstr "ఏమీ లేదు"
+
+#: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:72
+msgid "Allowed IPs"
+msgstr "అనుమతించబడిన ఐపిలు"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-#, fuzzy
+#, fuzzy, python-format
 #| msgid "Client public key:"
-msgid "New client added with public key:"
+msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
 msgstr "క్లయింట్ పబ్లిక్ కీ:"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:19
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
 "To configure the client app, download the configuration file (.conf) for "
 "import, scan the QR code, or use the parameters to configure from scratch. "
@@ -10176,70 +10254,29 @@ msgid ""
 "away from this page. Keep this information confidential."
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:28
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:43
 #, fuzzy
 #| msgid "Serving Domains"
 msgid "Using domain:"
 msgstr "అధికారకక్షేత్రాలను అందిస్తోంది"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:33
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:48
 #, fuzzy
 #| msgid "Download my profile"
 msgid "Download config file"
 msgstr "నా స్థూలవివరంల దిగుమతి"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:39
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:54
 #, fuzzy
 #| msgid "Source Code"
 msgid "Show QR code"
 msgstr "మూల కోడ్"
 
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:45
+#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:60
 #, fuzzy
 #| msgid "Show connection %(name)s"
 msgid "Show config parameters"
 msgstr "అనుసంధానం చూపించు %(name)s"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:55
-#, fuzzy
-#| msgid "Client public key:"
-msgid "Client Public Key"
-msgstr "క్లయింట్ పబ్లిక్ కీ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:59
-#, fuzzy
-msgid "Client Private Key"
-msgstr "వినియోగదారుని సృష్టించు"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:63
-#, fuzzy
-#| msgid "IP Address"
-msgid "Client IP Address"
-msgstr "IP చిరునామా"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:67
-#, fuzzy
-#| msgid "Current DNS Server"
-msgid "Client DNS Server"
-msgstr "ప్రస్తుత DNS సర్వర్"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:71
-#, fuzzy
-#| msgid "Server public key:"
-msgid "Server/Peer Public Key"
-msgstr "సర్వర్ పబ్లిక్ కీ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:75
-#, fuzzy
-#| msgid "Server endpoint:"
-msgid "Server/Peer Endpoint"
-msgstr "సర్వర్ ఎండ్ పాయింట్:"
-
-#: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:79
-#, fuzzy
-#| msgid "Allowed IPs"
-msgid "Server/Peer Allowed IPs"
-msgstr "అనుమతించబడిన ఐపిలు"
 
 #: freedombox/modules/wireguard/templates/wireguard_delete_client.html:14
 msgid "Are you sure that you want to delete this client?"
@@ -10266,45 +10303,32 @@ msgstr ""
 "%(box_name)s ఈ క్లయింట్‌ని దానికి కనెక్ట్ చేయడానికి అనుమతిస్తుంది. క్లయింట్ కింది సమాచారంతో కాన్ఫిగర్ "
 "చేయబడిందని నిర్ధారించుకోండి."
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:22
-msgid "Client public key:"
-msgstr "క్లయింట్ పబ్లిక్ కీ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:26
-msgid "IP address to use for client:"
-msgstr "క్లయింట్ కోసం ఉపయోగించాల్సిన IP చిరునామా:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:30
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
-msgid "Pre-shared key:"
-msgstr "ముందే పంచుకున్న కీ:"
-
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
-msgid "Server endpoints:"
-msgstr "సర్వర్ ఎండ్ పాయింట్స్:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:42
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
-msgid "Server public key:"
-msgstr "సర్వర్ పబ్లిక్ కీ:"
-
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:46
-msgid "Server VPN IP address for services:"
+msgid "(Not stored on server)"
 msgstr ""
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:58
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
-msgid "Data transmitted:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
+#, fuzzy
+#| msgid "Pre-shared key"
+msgid "Pre-shared Key"
+msgstr "ముందుగా భాగస్వామ్యం చేసిన తాళం"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
+#, fuzzy
+#| msgid "Data transmitted:"
+msgid "Data transmitted"
 msgstr "డేటా బదిలీ:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:62
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
-msgid "Data received:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
+#, fuzzy
+#| msgid "Data received:"
+msgid "Data received"
 msgstr "అందిన సమాచారం:"
 
-#: freedombox/modules/wireguard/templates/wireguard_show_client.html:66
-#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
-msgid "Latest handshake:"
+#: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
+#, fuzzy
+#| msgid "Latest handshake:"
+msgid "Latest handshake"
 msgstr "తాజా హ్యాండ్‌షేక్:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
@@ -10321,88 +10345,108 @@ msgstr ""
 msgid "Server endpoint:"
 msgstr "సర్వర్ ఎండ్ పాయింట్:"
 
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:29
+msgid "Server public key:"
+msgstr "సర్వర్ పబ్లిక్ కీ:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:33
+msgid "Pre-shared key:"
+msgstr "ముందే పంచుకున్న కీ:"
+
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:37
 msgid "Public key of this machine:"
 msgstr "ఈ యంత్రం యొక్క పబ్లిక్ కీ:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-msgid "IP address of this machine:"
+#, fuzzy
+#| msgid "IP address of this machine:"
+msgid "IP addresses of this machine:"
 msgstr "ఈ యంత్రం యొక్క IP చిరునామా:"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:46
 msgid "All outgoing traffic is sent using this connection:"
 msgstr ""
 
-#: freedombox/modules/wireguard/views.py:57
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:64
+msgid "Data transmitted:"
+msgstr "డేటా బదిలీ:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:68
+msgid "Data received:"
+msgstr "అందిన సమాచారం:"
+
+#: freedombox/modules/wireguard/templates/wireguard_show_server.html:72
+msgid "Latest handshake:"
+msgstr "తాజా హ్యాండ్‌షేక్:"
+
+#: freedombox/modules/wireguard/views.py:58
 msgid "Added new client."
 msgstr "కొత్త క్లయింట్ జోడించబడింది."
 
-#: freedombox/modules/wireguard/views.py:82
-#: freedombox/modules/wireguard/views.py:199
+#: freedombox/modules/wireguard/views.py:118
+#: freedombox/modules/wireguard/views.py:242
 msgid "Client with public key already exists"
 msgstr "పబ్లిక్ కీతో క్లయింట్ ఇప్పటికే ఉంది"
 
-#: freedombox/modules/wireguard/views.py:137
+#: freedombox/modules/wireguard/views.py:171
 #, fuzzy
 #| msgid "Client deleted."
 msgid "Client Added"
 msgstr "క్లయింట్ తొలగించబడింది."
 
-#: freedombox/modules/wireguard/views.py:153
-msgid "Allowed Client"
-msgstr "అనుమతించబడిన క్లయింట్"
-
-#: freedombox/modules/wireguard/views.py:175
+#: freedombox/modules/wireguard/views.py:213
 msgid "Updated client."
 msgstr "నవీకరించబడిన క్లయింట్."
 
-#: freedombox/modules/wireguard/views.py:180
+#: freedombox/modules/wireguard/views.py:218
 msgid "Modify Client"
 msgstr "క్లయింట్‌ని సవరించండి"
 
-#: freedombox/modules/wireguard/views.py:213
-msgid "Delete Allowed Client"
+#: freedombox/modules/wireguard/views.py:258
+#, fuzzy
+#| msgid "Delete Allowed Client"
+msgid "Delete Client"
 msgstr "అనుమతించబడిన క్లయింట్‌ను తొలగించండి"
 
-#: freedombox/modules/wireguard/views.py:222
+#: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
 msgstr "క్లయింట్ తొలగించబడింది."
 
-#: freedombox/modules/wireguard/views.py:224
+#: freedombox/modules/wireguard/views.py:271
 msgid "Client not found"
 msgstr "క్లయింట్ దొరకలేదు"
 
-#: freedombox/modules/wireguard/views.py:234
+#: freedombox/modules/wireguard/views.py:281
 msgid "Added new server."
 msgstr "కొత్త సర్వర్ జోడించబడింది."
 
-#: freedombox/modules/wireguard/views.py:255
+#: freedombox/modules/wireguard/views.py:302
 msgid "Connection to Server"
 msgstr "సర్వర్‌కి కనెక్షన్"
 
-#: freedombox/modules/wireguard/views.py:273
+#: freedombox/modules/wireguard/views.py:320
 msgid "Updated server."
 msgstr "నవీకరించబడిన సర్వర్."
 
-#: freedombox/modules/wireguard/views.py:278
+#: freedombox/modules/wireguard/views.py:325
 msgid "Modify Connection to Server"
 msgstr "సర్వర్‌కి కనెక్షన్‌ని సవరించండి"
 
-#: freedombox/modules/wireguard/views.py:316
+#: freedombox/modules/wireguard/views.py:362
 msgid "Delete Connection to Server"
 msgstr "సర్వర్‌కు కనెక్షన్‌ని తొలగించండి"
 
-#: freedombox/modules/wireguard/views.py:335
+#: freedombox/modules/wireguard/views.py:381
 msgid "Server deleted."
 msgstr "సర్వర్ తొలగించబడింది."
 
-#: freedombox/modules/wireguard/views.py:347
+#: freedombox/modules/wireguard/views.py:393
 #, fuzzy
 #| msgid "Password changed successfully."
 msgid "WireGuard server started successfully."
 msgstr "పాస్‌వర్డ్ విజయవంతంగా మార్చబడినది."
 
-#: freedombox/modules/wireguard/views.py:351
+#: freedombox/modules/wireguard/views.py:397
 msgid "Failed to start WireGuard server: {}"
 msgstr ""
 
@@ -11104,6 +11148,78 @@ msgstr "{app_id} ని అన్ఇన్‌స్టాల్ చేయడా�
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "గుజరాతీ"
+
+#~ msgid "More emails"
+#~ msgstr "మరిన్ని ఇమెయిల్‌లు"
+
+#~ msgid "Same mailbox"
+#~ msgstr "అదే మెయిల్‌బాక్స్"
+
+#~ msgid "Aliases"
+#~ msgstr "మారుపేర్లు"
+
+#~ msgid ""
+#~ "Public key of the peer. Example: "
+#~ "MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
+#~ msgstr "పీర్ యొక్క ప్రజా తాళంచెవి ఉదాహరణ:ఎంకోనేజ్ఫిగ్౬+డీఫ్హఙ౨జ్౧ణ్ణ౯శ్నలొసే౯కృ౦య్సద్ప్గ్మ్పజిబ్స్."
+
+#, fuzzy, python-format
+#~| msgid "Public key for this %(box_name)s:"
+#~ msgid "Information for this %(box_name)s:"
+#~ msgstr "ఈ %(box_name)s కోసం స్వయం తాళం :"
+
+#, fuzzy, python-format
+#~| msgid "To %(box_name)s Ports"
+#~ msgid "%(box_name)s VPN IP for services"
+#~ msgstr "%(box_name)s పోర్ట్‌లకు"
+
+#, fuzzy
+#~| msgid "Add a new peer"
+#~ msgid "Auto add a new peer"
+#~ msgstr "కొత్త పరిచయకర్తని జోడించండి"
+
+#~ msgid "Add a new peer"
+#~ msgstr "కొత్త పరిచయకర్తని జోడించండి"
+
+#~ msgid "Add Allowed Client"
+#~ msgstr "అనుమతించబడిన క్లయింట్‌ను జోడించండి"
+
+#, fuzzy
+#~| msgid "IP address to use for client:"
+#~ msgid "IP address that will be assigned to this client"
+#~ msgstr "క్లయింట్ కోసం ఉపయోగించాల్సిన IP చిరునామా:"
+
+#, fuzzy
+#~| msgid "Client public key:"
+#~ msgid "Client Public Key"
+#~ msgstr "క్లయింట్ పబ్లిక్ కీ:"
+
+#, fuzzy
+#~| msgid "Current DNS Server"
+#~ msgid "Client DNS Server"
+#~ msgstr "ప్రస్తుత DNS సర్వర్"
+
+#, fuzzy
+#~| msgid "Server public key:"
+#~ msgid "Server/Peer Public Key"
+#~ msgstr "సర్వర్ పబ్లిక్ కీ:"
+
+#, fuzzy
+#~| msgid "Allowed IPs"
+#~ msgid "Server/Peer Allowed IPs"
+#~ msgstr "అనుమతించబడిన ఐపిలు"
+
+#~ msgid "Client public key:"
+#~ msgstr "క్లయింట్ పబ్లిక్ కీ:"
+
+#~ msgid "IP address to use for client:"
+#~ msgstr "క్లయింట్ కోసం ఉపయోగించాల్సిన IP చిరునామా:"
+
+#~ msgid "Server endpoints:"
+#~ msgstr "సర్వర్ ఎండ్ పాయింట్స్:"
+
+#~ msgid "Allowed Client"
+#~ msgstr "అనుమతించబడిన క్లయింట్"
 
 #, fuzzy
 #~| msgid "Key Import Date"

@@ -3,4 +3,4 @@
 Package init file.
 """
 
-__version__ = '26.15'
+__version__ = '26.16'

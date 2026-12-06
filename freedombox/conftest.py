@@ -3,6 +3,7 @@
 pytest configuration for all tests.
 """
 
+import functools
 import importlib
 import os
 import pathlib
@@ -57,6 +58,41 @@ def pytest_collection_modifyitems(config, items):
             if 'heavy' in item.keywords:
                 skip(item, ('Takes too much time. '
                             'Set EXTENDED_TESTING=1 to force run'))
+
+
+@pytest.fixture(name='rf')
+def fixture_rf():
+    """Override pytest-django's rf to accommodate storing messages."""
+    from django.contrib.messages.storage.fallback import FallbackStorage
+    from django.test import RequestFactory
+
+    def _assert_has_message(self, expected_message, exact=True):
+        """Test that a message is present in request."""
+        for message in self._messages:
+            if exact:
+                if expected_message == message.message:
+                    return
+            else:
+                if expected_message in message.message:
+                    return
+        else:
+            raise ValueError('Expected message not found.', expected_message)
+
+    class RequestFactoryWithMessages(RequestFactory):
+        """Add message storage to each request created."""
+
+        def generic(self, *args, **kwargs):
+            """Construct an arbitrary HTTP request with message storage."""
+            request = super().generic(*args, **kwargs)
+            setattr(request, 'session', 'session')
+            messages = FallbackStorage(request)
+            setattr(request, '_messages', messages)
+
+            request.assert_has_message = functools.partial(
+                _assert_has_message, request)
+            return request
+
+    return RequestFactoryWithMessages()
 
 
 @pytest.fixture(name='load_cfg')

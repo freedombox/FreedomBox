@@ -21,6 +21,129 @@ There are three types of snapshots:
 
 The Timeline and Software Installation snapshots can be turned on or off, and you can limit the number of each type of Timeline snapshot. You can also set a percentage of free disk space to be maintained.
 
+== How Snapshots Work ==
+
+Snapshots are organized as a tree. Every snapshot (including the current working state of the system, which is itself a writable snapshot) has a parent from which it was created. The stored snapshots are immutable, only current snapshot is editable.
+
+{{attachment:snapshot_structure.png|How snapshots are a tree|width=800}}
+{{{#!wiki comment
+Image generated using https://mermaid.ai/ with the following code.
+
+---
+title: "How Snapshots are a Tree"
+---
+flowchart TB
+    A["Snapshot A\nimmutable"]
+
+    A --> B["Snapshot B\nimmutable"]
+    A --> C["Snapshot C\nimmutable"]
+
+    C --> D["Snapshot D\nimmutable"]
+    C --> E["Snapshot E\nwritable\n(currently used)"]
+
+    B -. "Create writable snapshot" .-> F["Snapshot F\nwritable"]
+
+    style A fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style E fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style F fill:#dcfce7,stroke:#16a34a,color:#14532d
+}}}
+
+Taking a snapshot never copies any data. All snapshots share their data blocks with each other. When a snapshot is created, it simply refers to the same data blocks as its parent. When you modify a file in the working state, only the modified data blocks are copied and written to new locations (this is called "copy on write", CoW). Unmodified data blocks continue to be shared between all snapshots. This is why snapshots take up very little space until data actually changes.
+
+{{attachment:snapshot_cow.png|How data is shared across the snapshots|width=800}}
+{{{#!wiki comment
+Image generated using https://mermaid.ai/ with the following code.
+
+---
+title: "How Data is Shared Across the Snapshots"
+---
+flowchart TB
+    subgraph Before["Before"]
+        D11["Data block X"]
+        D12["Data block Y"]
+        A1["Snapshot A\nwritable"]
+        B1["Snapshot B\nimmutable"]
+        B1 --> D11
+        B1 --> D12
+        A1 --> D11
+        A1 --> D12
+    end
+
+    subgraph After["After"]
+        D21["Data block X"]
+        D22["Data block Y"]
+        D23["Data block X'"]
+        A2["Snapshot A\nwritable"]
+        B2["Snapshot B\nimmutable"]
+        A2 --> D22
+        A2 --> D23
+        B2 --> D21
+        B2 --> D22
+    end
+
+    Before -->|"Modify X"| After
+
+    style B1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style A1 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style A2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+}}}
+
+When you select "Restore from snapshot" in the interface, the following happens:
+  1. A read-only snapshot of the current system (D) is taken, preserving any recent changes as a reference point.
+  2. A new writable snapshot (B') is taken from the selected (B) snapshot, and the system is set to boot into it after a reboot.
+  3. Until you reboot, the system continues to run on its existing root subvolume. After rebooting, the system runs on the restored snapshot.
+
+{{attachment:snapshot_works.png|What happens when restoring a snapshot|width=800}}
+
+{{{#!wiki comment
+Image generated using https://mermaid.ai/ with the following code.
+
+---
+title: "What Happens When Restoring a Snapshot"
+---
+flowchart LR
+    subgraph Before["Before restore"]
+    	direction TB
+        A1["Snapshot A\nimmutable"]
+        B1["Snapshot B\nimmutable"]
+        C1["Snapshot C\nimmutable"]
+        D1["Snapshot D\nwritable"]
+        A1 --> B1
+        B1 --> C1
+        C1 --> D1
+    end
+    subgraph After["After restore"]
+    	direction TB
+        A2["Snapshot A\nimmutable"]
+        B2["Snapshot B\nimmutable"]
+        C2["Snapshot C\nimmutable"]
+        D2["Snapshot D\nimmutable\n(created during restore)"]
+        E2["Snapshot E\nwritable\n(currently being used)"]
+        BP2["Snapshot B'\nwritable\n(used after reboot)"]
+        A2 --> B2
+        B2 --> C2
+        C2 --> D2
+        D2 --> E2
+        B2 -->|"Create new writable\nsnapshot"| BP2
+    end
+    Before -->|"User selects restore\nfrom Snapshot B"| After
+    style A1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C1 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D1 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style A2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style B2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style C2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style D2 fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style E2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+    style BP2 fill:#dcfce7,stroke:#16a34a,color:#14532d
+}}}
+
 ## END_INCLUDE
 
 Back to [[FreedomBox/Features|Features introduction]] or [[FreedomBox/Manual|manual]] pages.
