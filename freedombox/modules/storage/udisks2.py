@@ -116,6 +116,7 @@ class Drive(Proxy):
     properties = {
         'id': ('s', 'Id'),
         'model': ('s', 'Model'),
+        'serial': ('s', 'Serial'),
     }
 
 
@@ -154,8 +155,14 @@ class BlockDevice(Proxy):
         if Partition.object_has_interface(self):
             ids.append(_('Partition'))
 
-        ids.append(self.drive.model)
-        return ' - '.join(ids)
+        drive = self.drive
+        ids.append(drive.model)
+        id_ = ' - '.join(ids)
+        if drive.serial:
+            id_ += ' ' + _('(Serial: {drive_serial_number})').format(
+                drive_serial_number=drive.serial)
+
+        return id_
 
     def is_filesystem(self) -> bool:
         """Return if the block device has a Filesystem."""
