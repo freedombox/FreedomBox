@@ -103,7 +103,13 @@
             <td class="border border-0">{{ member_device.block.size|format_bytes }}</td>
             <td class="border border-0">{{ member_device.num_read_errors }}</td>
             <td class="border border-0">{{ member_device.block.preferred_device }}</td>
-            <td class="border border-0">blah</td>
+            <td class="border border-0">
+              <a href="{% url 'storage:raid-remove-member' device.uuid member_device.block.preferred_device|urlencode:'' %}"
+                 role="button" class="btn btn-sm btn-default"
+                 title="{% trans 'Remove this member from array' %}">
+                {% icon 'trash-o' %}
+              </a>
+            </td>
           </tr>
           <tr>
             <td></td>
@@ -111,7 +117,7 @@
               {% for state in member_device.state %}
                 {% if state == "faulty" %}
                   <span class="raid-state-faulty">
-                    {% trans "❗ This device has failed and must be replaced." %}
+                    {% trans "❗ This device has failed and must be replaced. Start by removing it." %}
                   </span>
                 {% elif state == "in_sync" %}
                   {% trans "This device is fully synchronized and operating normally." %}

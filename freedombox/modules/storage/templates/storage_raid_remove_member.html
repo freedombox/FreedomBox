@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load extras %}
+
+{% block content %}
+
+  <h3>{% trans "Remove Member Device from Disk Array (RAID)?" %}</h3>
+
+  {% if device.level == 'raid0' %}
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+
+      <div>
+        {% blocktrans trimmed %}
+          This disk array does not provide redundancy. Removing a member
+          device may result in permanent loss of all data on the array and
+          render the disk array inoperable.
+        {% endblocktrans %}
+      </div>
+    </div>
+  {% elif device.degraded and "faulty" not in member_device.state and "spare" not in member_device.state %}
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+
+      <div>
+        {% blocktrans trimmed %}
+          One or more members of this disk array are faulty. Removing
+          additional member devices may result in permanent loss of all data
+          on the array and render the disk array inoperable. Instead, consider
+          replacing the faulty device first.
+        {% endblocktrans %}
+      </div>
+    </div>
+  {% endif %}
+
+  <p>{% trans "Note:" %}</p>
+  <ol>
+    <li>
+      {% blocktrans trimmed %}
+        After removing the member device, you may disconnect it and replace it
+        with another disk drive of the same or higher capacity.
+      {% endblocktrans %}
+    </li>
+    <li>
+      {% blocktrans trimmed %}
+        Turn off the machine before disconnecting the drive if your machine
+        does not support "hot-swapping".
+      {% endblocktrans %}
+    </li>
+    <li>
+      {% blocktrans trimmed %}
+        Next, the new drive needs to be added as a member of the disk array.
+        The disk array will reconstruct the data for the new device from the
+        other devices. This operation usually takes a lot of time.
+      {% endblocktrans %}
+    </li>
+  </ol>
+
+  <h4>{% trans "Disk Array Details" %}</h4>
+
+  <button class="btn btn-default btn-sm collapsible-button collapsed"
+          data-bs-toggle="collapse"
+          data-bs-target="#raid-device-details-table" aria-expanded="false"
+          aria-controls="raid-device-details-table">
+    {% icon "chevron-right" %}
+    {% trans "Show" %}
+  </button>
+
+  <table id="raid-device-details-table" class="table collapse">
+    <tbody>
+      <tr>
+        <th>{% trans "Name" %}</th>
+        <td>{{ device.simple_name }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "UUID" %}</th>
+        <td>{{ device.uuid }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "No. of devices" %}</th>
+        <td>{{ device.num_devices }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "RAID Level" %}</th>
+        <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
+      </tr>
+      <tr>
+        <th>{% trans "Device" %}</th>
+        <td>{{ device.block_device.preferred_device }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Status" %}</th>
+        <td>
+          {% if not device.degraded %}
+            <span class="badge text-bg-success">
+              {% trans 'Healthy' %}
+            </span>
+          {% else %}
+            <span class="badge text-bg-danger">
+              {% blocktrans trimmed with no_of_devices=device.degraded %}
+              {{ no_of_devices }} devices degraded
+              {% endblocktrans %}
+            </span>
+            {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h4>{% trans "Member Details" %}</h4>
+  <table class="table">
+    <tbody>
+      <tr>
+        <th>{% trans "Slot #" %}</th>
+        <td>
+          {% if member_device.slot != -1 %}
+            {{ member_device.slot }}
+          {% else %}
+            {% trans "N/A" %}
+          {% endif %}
+        </td>
+      </tr>
+      <tr>
+        <th>{% trans "Name" %}</th>
+        <td>{{ member_device.block.easy_id }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Size" %}</th>
+        <td>{{ member_device.block.size|format_bytes }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Device" %}</th>
+        <td>{{ member_device.block.preferred_device }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    <form class="form form-remove-member" method="post">
+      {% csrf_token %}
+
+      <input type="submit" class="btn btn-danger"
+             value="{% trans "Remove Member" %}"/>
+    </form>
+  </p>
+
+
+{% endblock %}
