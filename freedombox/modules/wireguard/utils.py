@@ -400,6 +400,9 @@ def setup_server():
 def upgrade_server():
     """Upgrade server to add IPv6 address."""
     info = get_info()
+    if not info['my_server']:
+        return
+
     if info['my_server']['ipv6_address']:
         return
 
