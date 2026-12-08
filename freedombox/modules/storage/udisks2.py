@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Handle disk operations using UDisk2 DBus API."""
 
+import functools
 import logging
+import sys
 import threading
 from dataclasses import dataclass
 from typing import Any
@@ -63,6 +65,89 @@ def _get_objects():
     return manager.GetManagedObjects()
 
 
+class Error(Exception):
+    """Base for exceptions raised during Udisks2 operations."""
+
+    @staticmethod
+    def create_from_dbus_message(error_message: str):
+        """Raise an exception object based on a generic error."""
+        error_message_parts = error_message.split(':')
+        try:
+            error_code = error_message_parts[1]
+            final_part = error_code.rpartition('.')[2]
+            class_name = f'Error{final_part}'
+            cls = getattr(sys.modules[__name__], class_name)
+            return cls(error_message_parts[2])
+        except (IndexError, AttributeError):
+            return Error(error_message_parts[2])
+
+
+class ErrorFailed(Error):
+    """The operation failed."""
+
+
+class ErrorCancelled(Error):
+    """The operation was cancelled."""
+
+
+class ErrorAlreadyCancelled(Error):
+    """The operation has already been cancelled."""
+
+
+class ErrorNotAuthorized(Error):
+    """Not authorized to perform the requested operation."""
+
+
+class ErrorNotAuthorizedCanObtain(ErrorNotAuthorized):
+    """Not authorized to perform the requested operation.
+
+    But authorization can be obtained through e.g. authentication.
+    """
+
+
+class ErrorNotAuthorizedDismissed(ErrorNotAuthorized):
+    """Not authorized to perform the requested operation.
+
+    An authentication dialog was shown and the user dismissed it.
+    """
+
+
+class ErrorAlreadyMounted(Error):
+    """The device is already mounted."""
+
+
+class ErrorNotMounted(Error):
+    """The device is not mounted."""
+
+
+class ErrorOptionNotPermitted(Error):
+    """Not permitted to use the requested option."""
+
+
+class ErrorMountedByOtherUser(Error):
+    """The device is mounted by another user."""
+
+
+class ErrorMountedAlreadyUnmounted(Error):
+    """The device is already unmounting."""
+
+
+class ErrorNotSupported(Error):
+    """The operation is not supported due to missing driver/tool support."""
+
+
+class ErrorTimedOut(Error):
+    """The operation timed out."""
+
+
+class ErrorWouldWakeup(Error):
+    """The operation would wake up a disk that is in a deep-sleep state."""
+
+
+class ErrorDeviceBusy(Error):
+    """Attempting to unmount a device that is busy."""
+
+
 class Proxy:
     """Base methods for abstraction over UDisks2 DBus proxy objects."""
     interface: str | None = None
@@ -76,7 +161,7 @@ class Proxy:
     def __getattr__(self, name):
         """Retrieve a property from underlying proxy or delegate."""
         if name not in self.properties:
-            return getattr(self._proxy, name)
+            return functools.partial(self.call, name)
 
         signature, original_name = self.properties[name]
         value = self._proxy.get_cached_property(original_name)
@@ -97,6 +182,13 @@ class Proxy:
             return glib.Variant.unpack(value)
 
         raise ValueError('Unhandled type')
+
+    def call(self, method_name, *args, **kwargs):
+        """Call a method in proxy object and handle errors."""
+        try:
+            return getattr(self._proxy, method_name)(*args, **kwargs)
+        except glib.GError as exception:
+            raise Error.create_from_dbus_message(exception.message)
 
     @classmethod
     def object_has_interface(cls, obj) -> bool:
