@@ -3,8 +3,14 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 {% endcomment %}
 
+{% load static %}
 {% load i18n %}
 {% load extras %}
+
+{% block page_head %}
+  <link type="text/css" rel="stylesheet"
+        href="{% static 'storage/storage.css' %}">
+{% endblock %}
 
 {% block content %}
 
@@ -76,22 +82,61 @@
       <thead>
         <tr>
           <th>{% trans "Slot #" %}</th>
-          <th>{% trans "Device" %}</th>
           <th>{% trans "Name" %}</th>
           <th>{% trans "Size" %}</th>
-          <th>{% trans "State" %}</th>
           <th>{% trans "Read errors" %}</th>
+          <th>{% trans "Device" %}</th>
         </tr>
       </thead>
       <tbody>
         {% for member_device in device.active_devices %}
           <tr>
-            <td>{{ member_device.slot }}</td>
-            <td>{{ member_device.block.preferred_device }}</td>
-            <td>{{ member_device.block.easy_id }}</td>
-            <td>{{ member_device.block.size|format_bytes }}</td>
-            <td>{{ member_device.state_verbose.0 }}</td>
-            <td>{{ member_device.num_read_errors }}</td>
+            <td class="border border-0">
+              {% if member_device.slot != -1 %}
+                {{ member_device.slot }}
+              {% else %}
+                {% trans "N/A" %}
+              {% endif %}
+            </td>
+            <td class="border border-0">{{ member_device.block.easy_id }}</td>
+            <td class="border border-0">{{ member_device.block.size|format_bytes }}</td>
+            <td class="border border-0">{{ member_device.num_read_errors }}</td>
+            <td class="border border-0">{{ member_device.block.preferred_device }}</td>
+          </tr>
+          <tr>
+            <td></td>
+            <td class="raid-state" colspan="4">
+              {% for state in member_device.state %}
+                {% if state == "faulty" %}
+                  <span class="raid-state-faulty">
+                    {% trans "❗ This device has failed and must be replaced." %}
+                  </span>
+                {% elif state == "in_sync" %}
+                  {% trans "This device is fully synchronized and operating normally." %}
+                {% elif state == "journal" %}
+                  {% trans "This device has been marked for use as a journal for other devices." %}
+                {% elif state == "spare" %}
+                  {% trans "This device is unused. It will be used when one of the other devices fail." %}
+                {% elif state == "blocked" %}
+                  {% trans "An error has occurred and writes are not currently allowed." %}
+                {% elif state == "write_mostly" %}
+                  {% trans "Reading from this device is avoided, if possible." %}
+                {% elif state == "write_error" %}
+                  {% trans "An error has been seen on this device." %}
+                {% elif state == "want_replacement" %}
+                  {% trans "This device is a candidate to be replaced." %}
+                {% elif state == "replacement" %}
+                  {% trans "This device is a replacement for another device." %}
+                {% elif state == "external_bbl" %}
+                  {% trans "Information about bad blocks on this device is stored externally." %}
+                {% elif state == "failfast" %}
+                  {% trans "Retries for failures on this device will be attempted minimally." %}
+                {% else %}
+                  {{ state }}
+                {% endif %}
+                {% if not forloop.last %}<br>{% endif %}
+              {% endfor %}
+            </td>
           </tr>
         {% endfor %}
       </tbody>
