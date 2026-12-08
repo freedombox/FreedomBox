@@ -86,6 +86,7 @@
           <th>{% trans "Size" %}</th>
           <th>{% trans "Read errors" %}</th>
           <th>{% trans "Device" %}</th>
+          <th>{% trans "Actions" %}</th>
         </tr>
       </thead>
       <tbody>
@@ -102,10 +103,11 @@
             <td class="border border-0">{{ member_device.block.size|format_bytes }}</td>
             <td class="border border-0">{{ member_device.num_read_errors }}</td>
             <td class="border border-0">{{ member_device.block.preferred_device }}</td>
+            <td class="border border-0">blah</td>
           </tr>
           <tr>
             <td></td>
-            <td class="raid-state" colspan="4">
+            <td class="raid-state" colspan="5">
               {% for state in member_device.state %}
                 {% if state == "faulty" %}
                   <span class="raid-state-faulty">
