@@ -6,7 +6,8 @@ polkit.addRule(function(action, subject) {
     if ((action.id == "org.freedesktop.udisks2.filesystem-mount" ||
          action.id == "org.freedesktop.udisks2.filesystem-mount-system" ||
          action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat" ||
-         action.id == "org.freedesktop.udisks2.filesystem-fstab") &&
+         action.id == "org.freedesktop.udisks2.filesystem-fstab" ||
+         action.id == "org.freedesktop.udisks2.manage-md-raid") &&
         subject.user == "plinth") {
         return polkit.Result.YES;
     }
