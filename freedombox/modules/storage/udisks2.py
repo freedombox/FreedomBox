@@ -8,7 +8,7 @@ import threading
 from dataclasses import dataclass
 from typing import Any
 
-from freedombox import cfg
+from freedombox import cfg, utils
 from freedombox.utils import import_from_gi
 
 from . import privileged
@@ -178,7 +178,7 @@ class Proxy:
         if signature == 'aay':
             return [bytes(value_item).decode()[:-1] for value_item in value]
 
-        if signature in ('s', 'b', 'o', 'u', 't'):
+        if signature in ('s', 'b', 'o', 'u', 't', 'd'):
             return glib.Variant.unpack(value)
 
         raise ValueError('Unhandled type')
@@ -401,6 +401,10 @@ class MDRaid(Proxy):
         'num_devices': ('u', 'NumDevices'),
         'running': ('b', 'Running'),
         'size': ('t', 'Size'),
+        'sync_action': ('s', 'SyncAction'),
+        'sync_completed': ('d', 'SyncCompleted'),
+        'sync_rate': ('t', 'SyncRate'),
+        'sync_remaining_time': ('t', 'SyncRemainingTime'),
         'uuid': ('s', 'UUID'),
     }
 
@@ -450,6 +454,16 @@ class MDRaid(Proxy):
             'raid10': _('combination of devices that are redundant copies'),
         }
         return level_map.get(self.level, _('Unknown'))
+
+    @property
+    def sync_percentage(self) -> int:
+        """Return the sync process in percentage value."""
+        return int(self.sync_completed * 100)
+
+    def sync_remaining_time_verbose(self) -> str:
+        """Return time remaining in verbose format."""
+        return utils.format_duration(seconds=int(self.sync_remaining_time /
+                                                 1_000_000))
 
     def __str__(self):
         """Return a string representation of the object."""

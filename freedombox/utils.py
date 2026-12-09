@@ -249,3 +249,50 @@ def format_bytes_si(size: float) -> str:
 
     size /= 1000**4
     return _('{disk_size:.1f} TB').format(disk_size=size)
+
+
+def format_speed(speed: float) -> str:
+    """Return human readable disk op. speed (KiB/s) from bytes/s."""
+    from django.utils.translation import gettext_lazy as _
+
+    if not speed:
+        return _('stalled')
+
+    if speed < 1024:
+        return _('{speed} bytes/s').format(speed=speed)
+
+    if speed < 1024**2:
+        speed /= 1024
+        return _('{speed:.1f} KiB/s').format(speed=speed)
+
+    if speed < 1024**3:
+        speed /= 1024**2
+        return _('{speed:.1f} MiB/s').format(speed=speed)
+
+    if speed < 1024**4:
+        speed /= 1024**3
+        return _('{speed:.1f} GiB/s').format(speed=speed)
+
+    speed /= 1024**4
+    return _('{speed:.1f} TiB/s').format(speed=speed)
+
+
+def format_duration(seconds: int) -> str:
+    """Return human readable duration from seconds."""
+    from django.utils.translation import gettext_lazy as _
+
+    if seconds < 60:
+        return _('{duration} sec').format(duration=seconds)
+
+    if seconds < 60 * 60:
+        return _('{minutes} min {seconds} sec').format(
+            minutes=int(seconds / 60), seconds=seconds % 60)
+
+    if seconds < 24 * 60 * 60:
+        minutes: int = int(seconds / 60)
+        return _('{hours} hr {minutes} min').format(hours=int(minutes / 60),
+                                                    minutes=minutes % 60)
+
+    hrs: int = int(seconds / (60 * 60))
+    return _('{days} days {hours} hr').format(days=int(hrs / 24),
+                                              hours=hrs % 24)

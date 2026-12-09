@@ -112,10 +112,13 @@ def raid_device(request, uuid):
     """View details of a RAID device."""
     device = _get_raid_device(uuid)
     title = _('Disk Array (RAID): {name}')
-    return TemplateResponse(request, 'storage_raid_device.html', {
-        'title': title.format(name=device.simple_name),
-        'device': device
-    })
+    refresh_page_sec = 3 if device.sync_action != 'idle' else None
+    return TemplateResponse(
+        request, 'storage_raid_device.html', {
+            'title': title.format(name=device.simple_name),
+            'device': device,
+            'refresh_page_sec': refresh_page_sec,
+        })
 
 
 class RaidRemoveMemberView(TemplateView):

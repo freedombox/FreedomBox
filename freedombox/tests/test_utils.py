@@ -12,8 +12,8 @@ from django.test.client import RequestFactory
 from ruamel.yaml.compat import StringIO
 
 from freedombox.utils import (SafeFormatter, YAMLFile, format_bytes,
-                              format_bytes_si, is_user_admin,
-                              is_valid_user_name)
+                              format_bytes_si, format_duration, format_speed,
+                              is_user_admin, is_valid_user_name)
 
 
 def test_is_valid_user_name():
@@ -203,5 +203,44 @@ def test_format_bytes(input_, output):
     (1000**5, '1000.0 TB'),
 ))
 def test_format_bytes_si(input_, output):
-    """Test formatting bytes into humar readable units (SI)."""
+    """Test formatting bytes into human readable units (SI)."""
     assert output == format_bytes_si(input_)
+
+
+@pytest.mark.parametrize('input_, output', (
+    (0, 'stalled'),
+    (10, '10 bytes/s'),
+    (1023, '1023 bytes/s'),
+    (1024, '1.0 KiB/s'),
+    (1124, '1.1 KiB/s'),
+    (1024**2 - 1, '1024.0 KiB/s'),
+    (1024**2, '1.0 MiB/s'),
+    (1024**3 - 1, '1024.0 MiB/s'),
+    (1024**3, '1.0 GiB/s'),
+    (1024**4 - 1, '1024.0 GiB/s'),
+    (1024**4, '1.0 TiB/s'),
+))
+def test_format_speed(input_, output):
+    """Test formatting bytes/s into human readable disk op. speed (KiB/s)."""
+    assert output == format_speed(input_)
+
+
+@pytest.mark.parametrize('input_, output', (
+    (0, '0 sec'),
+    (10, '10 sec'),
+    (59, '59 sec'),
+    (60, '1 min 0 sec'),
+    (66, '1 min 6 sec'),
+    (60 * 60 - 1, '59 min 59 sec'),
+    (60 * 60, '1 hr 0 min'),
+    (60 * 60 + 60, '1 hr 1 min'),
+    (60 * 60 + 61, '1 hr 1 min'),
+    (2 * 60 * 60 + 61, '2 hr 1 min'),
+    (24 * 60 * 60, '1 days 0 hr'),
+    (25 * 60 * 60, '1 days 1 hr'),
+    (25 * 60 * 60 + 10, '1 days 1 hr'),
+    (49 * 60 * 60, '2 days 1 hr'),
+))
+def test_format_duration(input_, output):
+    """Test formatting human readable duration from seconds."""
+    assert output == format_duration(input_)

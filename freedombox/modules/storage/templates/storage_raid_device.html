@@ -72,6 +72,44 @@
           {% endif %}
         </td>
       </tr>
+      {% if device.sync_action != 'idle' %}
+        <tr>
+          <th>{% trans "Operation" %}</th>
+          <td>
+            <strong>
+              {% if device.sync_action == 'resync' %}
+                {% trans "Redundancy is being recalculated after unclean shutdown or creation" %}
+              {% elif device.sync_action == 'recover' %}
+                {% trans "A spare device is being built to replace a failed/missing device" %}
+              {% elif device.sync_action == 'check' %}
+                {% trans "A full check of redundancy in progress, as requested" %}
+              {% elif device.sync_action == 'repair' %}
+                {% trans "A full check and repair is in progress, as requested" %}
+              {% endif %}
+            </strong>
+            <div class="progress" role="progressbar"
+                 aria-label="{% trans 'Operation progress' %}"
+                 aria-valuenow="{{ device.sync_percentage }}"
+                 aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar w-{{ device.sync_percentage }}">
+                {{ device.sync_percentage }}%
+              </div>
+            </div>
+            <div class="d-flex flex-row">
+              <div class="me-auto">
+                {% blocktrans trimmed with sync_rate=device.sync_rate|format_speed %}
+                  Speed: {{ sync_rate }}
+                {% endblocktrans %}
+              </div>
+              <div class="ms-auto">
+                {% blocktrans trimmed with time_remaining=device.sync_remaining_time_verbose %}
+                  {{ time_remaining }} remaining
+                {% endblocktrans %}
+              </div>
+            </div>
+          </td>
+        </tr>
+      {% endif %}
     </tbody>
   </table>
 
