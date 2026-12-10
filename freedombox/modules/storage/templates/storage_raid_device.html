@@ -20,6 +20,25 @@
     {% endblocktrans %}
   </h3>
 
+  <div class="btn-toolbar" role="toolbar">
+
+    <div class="btn-group button-secondary dropdown">
+      <button type="button" class="btn btn-default dropdown-toggle"
+              data-bs-toggle="dropdown" aria-haspopup="true"
+              aria-expanded="false" id="id_extra_actions_button">
+        {% icon 'cog' %}
+      </button>
+      <div class="dropdown-menu" aria-labelledby="id_extra_actions_button">
+        <a class="dropdown-item raid-delete-item"
+           href="{% url 'storage:raid-delete' uuid=device.uuid %}"
+           title="{% trans "Delete disk array" %}">
+          {% trans "Delete disk array" %}
+        </a>
+      </div>
+    </div>
+
+  </div>
+
   <table class="table">
     <tbody>
       <tr>
@@ -254,7 +273,6 @@
               </td>
               <td>{{ partition.offset|format_bytes }}</td>
               <td>{{ partition.size|format_bytes }}</td>
-              <td></td>
             </tr>
           {% endfor %}
         </tbody>

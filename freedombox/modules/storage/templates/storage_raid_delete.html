@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load extras %}
+
+{% block content %}
+  <h3>
+    {% blocktrans trimmed with name=device.simple_name %}
+      Delete Disk Array (RAID): {{ name }}?
+    {% endblocktrans %}
+  </h3>
+
+  <div class="alert alert-danger d-flex align-items-center" role="alert">
+    <div class="me-2">
+      {% icon 'exclamation-triangle' %}
+      <span class="visually-hidden">{% trans "Caution:" %}</span>
+    </div>
+
+    <div>
+      {% blocktrans trimmed %}
+        All data stored on the disk array and filesystems inside it will be
+        permanently wiped.
+      {% endblocktrans %}
+    </div>
+  </div>
+
+  <table class="table">
+    <tbody>
+      <tr>
+        <th>{% trans "Name" %}</th>
+        <td>{{ device.simple_name }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "UUID" %}</th>
+        <td>{{ device.uuid }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "Size" %}</th>
+        <td>{{ device.size|format_bytes }}, {{ device.size|format_bytes_si }}, {{ device.size }} {% trans "bytes" %}</td>
+      </tr>
+      <tr>
+        <th>{% trans "No. of devices" %}</th>
+        <td>{{ device.num_devices }}</td>
+      </tr>
+      <tr>
+        <th>{% trans "RAID Level" %}</th>
+        <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
+      </tr>
+      <tr>
+        <th>{% trans "Device" %}</th>
+        <td>{{ device.block_device.preferred_device }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  {% if not device.block_device %}
+    {% comment "MD RAID device is not running %}{% endcomment %}
+  {% elif device.block_device.is_filesystem and device.block_device.id_usage == 'filesystem' %}
+    {% with filesystem=device.block_device.filesystem %}
+      <h4>{% trans "Filesystem" %}</h4>
+      <table class="table">
+        <tbody>
+          <tr>
+            <th>{% trans "Type" %}</th>
+            <td>{{ device.block_device.id_type }}</td>
+          </tr>
+          <tr>
+            <th>{% trans "Label" %}</th>
+            <td>{{ device.block_device.id_label }}</td>
+          </tr>
+          <tr>
+            <th>{% trans "Size" %}</th>
+            <td>{{ filesystem.size|format_bytes }}, {{ filesystem.size|format_bytes_si }}, {{ filesystem.size }} {% trans "bytes" %}</td>
+          </tr>
+          <tr>
+            <th>{% trans "Mount points" %}</th>
+            <td>
+              {% for mount_point in filesystem.mount_points %}
+                {{ mount_point }}{% if not forloop.last %}<br>{% endif %}
+              {% endfor %}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    {% endwith %}
+  {% elif device.block_device.is_partition_table %}
+    <h4>{% trans "Partitions to Delete" %}</h4>
+    {% with table=device.block_device.partition_table %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>{% trans "#" %}</th>
+            <th>{% trans "Device" %}</th>
+            <th>{% trans "Type" %}</th>
+            <th>{% trans "Size" %}</th>
+            <th>{% trans "Mount points" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for partition in table.partitions %}
+            <tr>
+              <td>{{ partition.number }}</td>
+              <td>{{ partition.block.preferred_device }}</td>
+              <td>
+                {{ partition.type_verbose }}
+                {% if partition.block.id_usage == 'filesystem' %}
+                  ({{ partition.block.id_type }})
+                {% endif %}
+              </td>
+              <td>{{ partition.size|format_bytes }}</td>
+              <td>
+                {% if partition.block.id_usage == 'filesystem' %}
+                  {% for mount_point in partition.block.filesystem.mount_points %}
+                    {{ mount_point }}{% if not forloop.last %}<br>{% endif %}
+                  {% endfor %}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endwith %}
+  {% elif device.block_device.id_usage == '' %}
+    <h4>{% trans "Unformatted Data" %}</h4>
+  {% endif %}
+
+  <p>
+    <form class="form form-raid-delete" method="post">
+      {% csrf_token %}
+
+      <input type="submit" class="btn btn-danger"
+             value="{% trans "Wipe All Data and Delete Disk Array" %}"/>
+    </form>
+  </p>
+
+{% endblock %}

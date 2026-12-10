@@ -124,6 +124,35 @@ def raid_device(request, uuid):
         })
 
 
+class RaidDeleteView(TemplateView):
+    """Delete a RAID device and perform clean up on all members."""
+    template_name = 'storage_raid_delete.html'
+
+    def get_context_data(self, **kwargs):
+        """Return additional context for rendering the template."""
+        context = super().get_context_data(**kwargs)
+        context['title'] = _('Delete disk array (RAID)?')
+        context['device'] = _get_raid_device(self.kwargs['uuid'])
+        return context
+
+    def post(self, request, uuid):
+        """Delete the disk array."""
+        raid_device = _get_raid_device(uuid)
+
+        try:
+            # 'tear-down' all children will be cleaned up.
+            raid_device.Delete('(a{sv})',
+                               {'tear-down': udisks2.glib.Variant('b', True)})
+            messages.success(request, _('Disk array deleted.'))
+        except udisks2.Error as exception:
+            messages.error(
+                request,
+                _('Could not delete disk array: {error}').format(
+                    error=exception))
+
+        return redirect(reverse('storage:index'))
+
+
 class RaidAddMemberView(FormView):
     """Add a RAID member from a RAID device."""
     template_name = 'storage_raid_add_member.html'
