@@ -156,7 +156,7 @@ class BlockDevice(Proxy):
             ids.append(_('Partition'))
 
         drive = self.drive
-        ids.append(drive.model)
+        ids.append(drive.model or _('Drive'))
         id_ = ' - '.join(ids)
         if drive.serial:
             id_ += ' ' + _('(Serial: {drive_serial_number})').format(
