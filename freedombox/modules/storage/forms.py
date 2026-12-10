@@ -8,10 +8,11 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 
 from freedombox import app as app_module
+from freedombox import utils
 from freedombox.modules import storage
 from freedombox.modules.samba import privileged as samba_privileged
 
-from . import privileged
+from . import privileged, udisks2
 
 
 def get_available_samba_shares():
@@ -148,3 +149,23 @@ class DirectorySelectForm(forms.Form):
         self.fields['storage_dir'].choices = choices
         self.initial['storage_dir'] = initial_value
         self.initial['storage_subdir'] = subdir
+
+
+class RaidAddMemberForm(forms.Form):
+    """Form to add a member device to disk array (RAID)."""
+
+    device_to_add = forms.ChoiceField(
+        label=_('Select the device to add to the disk array'),
+        widget=forms.RadioSelect, required=True)
+
+    def __init__(self, *args, **kwargs):
+        """Receive and store the raid device to work on."""
+        super().__init__(*args, **kwargs)
+
+        addable_devices = udisks2.MDRaid.get_addable_devices()
+        self.fields['device_to_add'].choices = []
+        for device in addable_devices:
+            size = utils.format_bytes(device.size)
+            label = f'{size} - {device.easy_id} - {device.preferred_device}'
+            self.fields['device_to_add'].choices.append(
+                (device.object_path, label))

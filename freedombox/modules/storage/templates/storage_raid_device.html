@@ -116,6 +116,15 @@
   {% if device.active_devices %}
     <h4>{% trans "Member Devices" %}</h4>
 
+    <div class="btn-toolbar">
+      <a class="btn btn-default btn-md" role="button"
+         title="{% trans 'Add a member device' %}"
+         href="{% url 'storage:raid-add-member' uuid=device.uuid %}">
+        {% icon 'plus' %}
+        {% trans "Add a member device" %}
+      </a>
+    </div>
+
     <table class="table">
       <thead>
         <tr>

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load bootstrap %}
+{% load extras %}
+
+{% block content %}
+
+  <h3>{% trans "Add a New Member Device to Disk Array (RAID)" %}</h3>
+
+  {% if form.fields.device_to_add.choices %}
+    <div class="alert alert-danger d-flex align-items-center">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+      <div>
+        {% blocktrans trimmed %}
+        All data on the added device will be permanently wiped.
+        {% endblocktrans %}
+      </div>
+    </div>
+
+    <h4>{% trans "Disk Array Details" %}</h4>
+
+    <div class="btn-toolbar">
+      <button class="btn btn-default btn-sm collapsible-button collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#raid-device-details-table" aria-expanded="false"
+              aria-controls="raid-device-details-table">
+        {% icon "chevron-right" %}
+        {% trans "Show" %}
+      </button>
+    </div>
+
+    <table id="raid-device-details-table" class="table collapse">
+      <tbody>
+        <tr>
+          <th>{% trans "Name" %}</th>
+          <td>{{ device.simple_name }}</td>
+        </tr>
+        <tr>
+          <th>{% trans "UUID" %}</th>
+          <td>{{ device.uuid }}</td>
+        </tr>
+        <tr>
+          <th>{% trans "Size" %}</th>
+          <td>{{ device.size|format_bytes }}, {{ device.size|format_bytes_si }}, {{ device.size }} {% trans "bytes" %}</td>
+        </tr>
+        <tr>
+          <th>{% trans "No. of devices" %}</th>
+          <td>{{ device.num_devices }}</td>
+        </tr>
+        <tr>
+          <th>{% trans "RAID Level" %}</th>
+          <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
+        </tr>
+        <tr>
+          <th>{% trans "Device" %}</th>
+          <td>{{ device.block_device.preferred_device }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4>{% trans "Device to Add" %}</h4>
+
+    <form class="form form-add-edit" method="post">
+      {% csrf_token %}
+
+      {{ form|bootstrap }}
+
+      <input type="submit" class="btn btn-primary"
+             value="{% trans "Submit" %}"/>
+    </form>
+  {% else %}
+    <div class="alert alert-warning d-flex align-items-center">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+      <div>
+        {% blocktrans trimmed %}
+          There are no disk devices available that can be added to the disk
+          array. Ensure that intended devices are not mounted, part of other
+          disk arrays, or under use in other ways.
+        {% endblocktrans %}
+      </div>
+    </div>
+  {% endif %}
+
+{% endblock %}

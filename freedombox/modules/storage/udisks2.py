@@ -22,16 +22,21 @@ _INTERFACES: dict[str, str] = {
     'Ata': 'org.freedesktop.UDisks2.Drive.Ata',
     'Block': 'org.freedesktop.UDisks2.Block',
     'Drive': 'org.freedesktop.UDisks2.Drive',
+    'Encrypted': 'org.freedesktop.UDisks2.Encrypted',
     'Filesystem': 'org.freedesktop.UDisks2.Filesystem',
     'Job': 'org.freedesktop.UDisks2.Job',
+    'LogicalVolume': 'org.freedesktop.UDisks2.LogicalVolume',
     'Loop': 'org.freedesktop.UDisks2.Loop',
     'Manager': 'org.freedesktop.UDisks2.Manager',
     'MDRaid': 'org.freedesktop.UDisks2.MDRaid',
     'ObjectManager': 'org.freedesktop.DBus.ObjectManager',
     'Partition': 'org.freedesktop.UDisks2.Partition',
     'PartitionTable': 'org.freedesktop.UDisks2.PartitionTable',
+    'PhysicalVolume': 'org.freedesktop.UDisks2.PhysicalVolume',
     'Properties': 'org.freedesktop.DBus.Properties',
+    'Swapspace': 'org.freedesktop.UDisks2.Swapspace',
     'UDisks2': 'org.freedesktop.UDisks2',
+    'VolumeGroup': 'org.freedesktop.UDisks2.VolumeGroup',
 }
 
 _OBJECTS: dict[str, str] = {
@@ -279,6 +284,7 @@ class Partition(Proxy):
     """Abstraction for UDisks2 Partition."""
     interface = _INTERFACES['Partition']
     properties = {
+        'is_container': ('b', 'IsContainer'),
         'name': ('s', 'Name'),
         'number': ('u', 'Number'),
         'offset': ('t', 'Offset'),
@@ -364,6 +370,18 @@ class Loop(Proxy):
     """Abstraction for UDisks2 Loop."""
     interface = _INTERFACES['Loop']
     properties = {'backing_file': ('ay', 'BackingFile')}
+
+
+class Swapspace(Proxy):
+    """Abstraction for UDisks2 Swapspace."""
+    interface = _INTERFACES['Swapspace']
+    properties = {'active': ('b', 'Active')}
+
+
+class Encrypted(Proxy):
+    """Abstraction for UDisks2 Encrypted."""
+    interface = _INTERFACES['Encrypted']
+    properties = {'active': ('b', 'Active')}
 
 
 @dataclass
@@ -473,6 +491,108 @@ class MDRaid(Proxy):
             (f'device={device.block.device}:slot={device.slot}:'
              f'state={device.state[0]}' for device in self.active_devices))
         return f'MD Raid: {self.name} - {block} - {members}'
+
+    @staticmethod
+    def get_addable_devices() -> list[BlockDevice]:
+        """Return the list of devices that may be added to this array."""
+        addable_devices = []
+
+        objects = _get_objects()
+        for object_, interface_and_properties in objects.items():
+            if _INTERFACES['Block'] not in interface_and_properties:
+                continue
+
+            block = BlockDevice(object_)
+
+            # Asked to be ignored
+            if block.hint_ignore:
+                logger.debug('Device %s has ignore hint',
+                             block.preferred_device)
+                continue
+
+            # Zero sized
+            if block.size == 0:
+                logger.debug('Device %s is zero sized', block.preferred_device)
+                continue
+
+            # Disk array or a member of it
+            if block.md_raid != '/' or block.md_raid_member != '/':
+                logger.debug('Device %s is part of RAID',
+                             block.preferred_device)
+                continue
+
+            # Active swapspace
+            if Swapspace.object_has_interface(block):
+                swap = Swapspace(block.object_path)
+                if swap.active:
+                    logger.debug('Device %s is an active swap',
+                                 block.preferred_device)
+                    continue
+
+            # Part of LVM
+            if (block.id_usage == 'raid' and block.id_type == 'LVM2_member'):
+                logger.debug('Device %s is an LVM2 member',
+                             block.preferred_device)
+                continue
+
+            if (PhysicalVolume.object_has_interface(block)
+                    or VolumeGroup.object_has_interface(block)
+                    or LogicalVolume.object_has_interface(block)):
+                logger.debug('Device %s is an LVM2 member',
+                             block.preferred_device)
+                continue
+
+            # Encrypted device
+            if Encrypted.object_has_interface(block):
+                logger.debug('Device %s is an encrypted drive',
+                             block.preferred_device)
+                continue
+
+            # Partition table with at least one partition
+            if PartitionTable.object_has_interface(block):
+                partition_table = PartitionTable(block.object_path)
+                if partition_table.partitions:
+                    logger.debug('Device %s is a non-empty partition table',
+                                 block.preferred_device)
+                    continue
+
+            # Extended partition
+            if Partition.object_has_interface(block):
+                partition = Partition(block.object_path)
+                if partition.is_container:
+                    logger.debug('Device %s is an extended partition',
+                                 block.preferred_device)
+                    continue
+
+            # Mounted filesystem
+            if Filesystem.object_has_interface(block):
+                filesystem = Filesystem(block.object_path)
+                if filesystem.mount_points:
+                    logger.debug('Device %s is a mounted filesystem',
+                                 block.preferred_device)
+                    continue
+
+            addable_devices.append(block)
+
+        return addable_devices
+
+
+class PhysicalVolume(Proxy):
+    """Abstraction for UDisks2 PhysicalVolume of LVM."""
+    interface = _INTERFACES['PhysicalVolume']
+    properties = {}
+
+
+class VolumeGroup(Proxy):
+    """Abstraction for UDisks2 VolumeGroup of LVM."""
+    interface = _INTERFACES['VolumeGroup']
+    properties = {}
+
+
+class LogicalVolume(Proxy):
+    """Abstraction for UDisks2 LogicalVolume of LVM."""
+    interface = _INTERFACES['LogicalVolume']
+    properties = {}
 
 
 def _is_removable(object_path):

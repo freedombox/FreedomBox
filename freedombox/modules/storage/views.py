@@ -11,12 +11,12 @@ from django.template.response import TemplateResponse
 from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
-from django.views.generic import TemplateView
+from django.views.generic import FormView, TemplateView
 
 from freedombox import utils, views
 from freedombox.modules import storage
 
-from . import privileged, udisks2
+from . import forms, privileged, udisks2
 
 logger = logging.getLogger(__name__)
 
@@ -119,6 +119,44 @@ def raid_device(request, uuid):
             'device': device,
             'refresh_page_sec': refresh_page_sec,
         })
+
+
+class RaidAddMemberView(FormView):
+    """Add a RAID member from a RAID device."""
+    template_name = 'storage_raid_add_member.html'
+    form_class = forms.RaidAddMemberForm
+
+    def get_success_url(self):
+        """Return the URL to redirect to after processing a valid form."""
+        return reverse('storage:raid-device',
+                       kwargs={'uuid': self.raid_device.uuid})
+
+    def dispatch(self, request, *args, **kwargs):
+        """Dispatch request to one of methods of the class."""
+        self.raid_device = _get_raid_device(self.kwargs['uuid'])
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs):
+        """Add context related to the disk array."""
+        context = super().get_context_data(**kwargs)
+        context['title'] = _('Add member device')
+        context['device'] = self.raid_device
+        return context
+
+    def form_valid(self, form):
+        """Add the selected device to RAID array."""
+        device_to_add = form.cleaned_data['device_to_add']
+        try:
+            self.raid_device.AddDevice('(oa{sv})', device_to_add, {})
+            messages.success(self.request,
+                             _('Member device added to disk array.'))
+        except udisks2.Error as exception:
+            messages.error(
+                self.request,
+                _('Could not add member device to disk array: {error}').format(
+                    error=exception))
+
+        return super().form_valid(form)
 
 
 class RaidRemoveMemberView(TemplateView):
