@@ -14,6 +14,8 @@ urlpatterns = [
             views.eject, name='eject'),
     re_path(r'^sys/storage/raid/(?P<uuid>[a-f0-9:]+)/$', views.raid_device,
             name='raid-device'),
+    re_path(r'^sys/storage/raid/create/$', views.RaidCreateView.as_view(),
+            name='raid-create'),
     re_path(r'^sys/storage/raid/(?P<uuid>[a-f0-9:]+)/delete/$',
             views.RaidDeleteView.as_view(), name='raid-delete'),
     re_path(r'^sys/storage/raid/(?P<uuid>[a-f0-9:]+)/add/$',

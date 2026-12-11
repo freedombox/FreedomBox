@@ -100,6 +100,15 @@
     {% endblocktrans %}
   </p>
 
+  <div class="btn-toolbar">
+    <a class="btn btn-default btn-md" role="button"
+       title="{% trans 'Create a disk array' %}"
+       href="{% url 'storage:raid-create' %}">
+      {% icon 'plus' %}
+      {% trans "Create a disk array" %}
+    </a>
+  </div>
+
   {% if not raid_devices %}
     <p>{% trans 'No RAID devices configured.' %} </p>
   {% else %}

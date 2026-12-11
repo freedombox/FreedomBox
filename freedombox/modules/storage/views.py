@@ -124,6 +124,37 @@ def raid_device(request, uuid):
         })
 
 
+class RaidCreateView(FormView):
+    """Create a new RAID device."""
+    template_name = 'storage_raid_create.html'
+    form_class = forms.RaidCreateForm
+
+    def get_context_data(self, **kwargs):
+        """Add context related to the disk array."""
+        context = super().get_context_data(**kwargs)
+        context['title'] = _('Create a disk array (RAID)')
+        return context
+
+    def form_valid(self, form):
+        """Create a disk array from selected devices."""
+        devices_to_add = form.cleaned_data['devices_to_add']
+        level = form.cleaned_data['level']
+        name = form.cleaned_data['name']
+        try:
+            raid_device = udisks2.raid_create(devices_to_add, level, name)
+            messages.success(self.request, _('Disk array created.'))
+            return redirect(
+                reverse('storage:raid-device',
+                        kwargs={'uuid': raid_device.uuid}))
+        except udisks2.Error as exception:
+            messages.error(
+                self.request,
+                _('Could not create disk array: {error}').format(
+                    error=exception))
+
+        return redirect(reverse('storage:index'))
+
+
 class RaidDeleteView(TemplateView):
     """Delete a RAID device and perform clean up on all members."""
     template_name = 'storage_raid_delete.html'

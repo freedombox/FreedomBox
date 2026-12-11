@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load bootstrap %}
+{% load extras %}
+
+{% block content %}
+
+  <h3>{% trans "Create a New Disk Array (RAID)" %}</h3>
+
+  {% if form.fields.devices_to_add.choices %}
+    <div class="alert alert-danger d-flex align-items-center" role="alert">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+
+      <div>
+        {% blocktrans trimmed %}
+          All data stored on the selected devices and filesystems in them will be
+          permanently wiped.
+        {% endblocktrans %}
+      </div>
+    </div>
+
+    <form class="form form-add-edit" method="post">
+      {% csrf_token %}
+
+      {{ form|bootstrap }}
+
+      <input type="submit" class="btn btn-primary"
+             value="{% trans "Submit" %}"/>
+    </form>
+  {% else %}
+    <div class="alert alert-warning d-flex align-items-center">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+      <div>
+        {% blocktrans trimmed %}
+          There are no disk devices available that can be used in a disk array.
+          Ensure that intended devices are not mounted, part of other disk
+          arrays, or under use in other ways.
+        {% endblocktrans %}
+      </div>
+    </div>
+  {% endif %}
+
+
+{% endblock %}

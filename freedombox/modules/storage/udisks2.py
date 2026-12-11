@@ -408,6 +408,22 @@ class ActiveDevice:
         return [state_map.get(state, _('Unknown')) for state in self.state]
 
 
+def raid_get_levels() -> dict[str, tuple[object, object]]:
+    """Return a dict of RAID levels and their user visible strings."""
+    from django.utils.translation import gettext_lazy as _
+
+    return {
+        'raid0': (_('Raid 0'), _('devices combined without redundancy')),
+        'raid1':
+            (_('Raid 1'), _('devices are redundant copies of each other')),
+        'raid4': (_('Raid 4'), _('tolerates one device failure')),
+        'raid5': (_('Raid 5'), _('tolerates one device failure')),
+        'raid6': (_('Raid 6'), _('tolerates two device failures')),
+        'raid10': (_('Raid 10'),
+                   _('combination of devices that are redundant copies')),
+    }
+
+
 class MDRaid(Proxy):
     """Abstraction for Udisks2 MDRaid."""
     interface = _INTERFACES['MDRaid']
@@ -448,30 +464,16 @@ class MDRaid(Proxy):
         """Return the RAID level as a verbose user visible string."""
         from django.utils.translation import gettext_lazy as _
 
-        level_map = {
-            'raid0': _('Raid 0'),
-            'raid1': _('Raid 1'),
-            'raid4': _('Raid 4'),
-            'raid5': _('Raid 5'),
-            'raid6': _('Raid 6'),
-            'raid10': _('Raid 10'),
-        }
-        return level_map.get(self.level, _('Unknown'))
+        unknown = (_('Unknown'), _('Unknown'))
+        return raid_get_levels().get(self.level, unknown)[0]
 
     @property
     def level_description(self):
         """Return the description of RAID level as user visible string."""
         from django.utils.translation import gettext_lazy as _
 
-        level_map = {
-            'raid0': _('devices combined without redundancy'),
-            'raid1': _('devices are redundant copies of each other'),
-            'raid4': _('tolerates one device failure'),
-            'raid5': _('tolerates one device failure'),
-            'raid6': _('tolerates two device failures'),
-            'raid10': _('combination of devices that are redundant copies'),
-        }
-        return level_map.get(self.level, _('Unknown'))
+        unknown = (_('Unknown'), _('Unknown'))
+        return raid_get_levels().get(self.level, unknown)[1]
 
     @property
     def sync_percentage(self) -> int:
@@ -593,6 +595,29 @@ class LogicalVolume(Proxy):
     """Abstraction for UDisks2 LogicalVolume of LVM."""
     interface = _INTERFACES['LogicalVolume']
     properties = {}
+
+
+def raid_create(devices_to_add: list[str], level: str, name: str) -> MDRaid:
+    """Create a new RAID device and return a corresponding MDRaid object.
+
+    chunk_size is set to 0. It has to be zero for RAID1. For other levels, if
+    the chunk_size is zero --chunk option is not passed to mdadm by
+    libblockdev. mdadm's default of 512KiB will be used.
+
+    'version' is not set. Udisks2 will send NULL value to libblockdev's
+    bd_md_create(). This in turn skips setting --metadata argument to mdadm.
+    mdadm's default of '1.2' will be used.
+
+    'bitmap' is set. Udisks will send NULL value to libblockdev's
+    bd_md_create(). This in turn skips setting the --bitmap argument to mdadm.
+    mdadm's (>4.4) default of 'none' applies and bitmap is created and used.
+    This results in higher resync times but improves random write performance.
+    It is possible to enable bitmap later.
+    """
+    manager = _get_dbus_proxy(_OBJECTS['Manager'], _INTERFACES['Manager'])
+    new_object_path = manager.MDRaidCreate('(aossta{sv})', devices_to_add,
+                                           level, name, 0, {})
+    return MDRaid(new_object_path)
 
 
 def _is_removable(object_path):

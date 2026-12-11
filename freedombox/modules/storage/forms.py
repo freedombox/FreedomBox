@@ -5,6 +5,7 @@ import os
 
 from django import forms
 from django.core.exceptions import ValidationError
+from django.core.validators import RegexValidator
 from django.utils.translation import gettext_lazy as _
 
 from freedombox import app as app_module
@@ -149,6 +150,70 @@ class DirectorySelectForm(forms.Form):
         self.fields['storage_dir'].choices = choices
         self.initial['storage_dir'] = initial_value
         self.initial['storage_subdir'] = subdir
+
+
+class RaidCreateForm(forms.Form):
+    """Form to create a new disk array (RAID)."""
+
+    name = forms.CharField(
+        label=_('Name of the disk array'), max_length=32, required=True,
+        validators=[RegexValidator(r'^[a-zA-Z0-9_][a-zA-Z0-9\-_.]{,31}$')],
+        help_text=_('Must use English alphabets, numbers, dot, hyphen, '
+                    'or underscore.'))
+
+    level = forms.ChoiceField(
+        label=_('Level'), help_text=_(
+            'This decides how many devices may fail before data loss occurs.'),
+        required=True, initial='raid5')
+
+    devices_to_add = forms.MultipleChoiceField(
+        label=_('Member devices'),
+        help_text=_('Select the devices to create disk array with.'),
+        widget=forms.CheckboxSelectMultiple, required=True)
+
+    def __init__(self, *args, **kwargs):
+        """Populate initial values and choices for form fields."""
+        super().__init__(*args, **kwargs)
+
+        # Determine an unused RAID name
+        raid_devices = udisks2.get_raid_devices()
+        raid_names = {device.simple_name for device in raid_devices.values()}
+        for index in range(1024):
+            name = f'raid{index}'
+            if name not in raid_names:
+                self.fields['name'].initial = name
+                break
+        else:
+            raise Exception('Could not find a free disk array name.')
+
+        # RAID Level
+        self.fields['level'].choices = []
+        for level, (verbose, description) in udisks2.raid_get_levels().items():
+            self.fields['level'].choices.append(
+                (level, f'{verbose} ({description})'))
+
+        # Devices to add
+        addable_devices = udisks2.MDRaid.get_addable_devices()
+        self.fields['devices_to_add'].choices = []
+        for device in addable_devices:
+            size = utils.format_bytes(device.size)
+            label = f'{size} - {device.easy_id} - {device.preferred_device}'
+            self.fields['devices_to_add'].choices.append(
+                (device.object_path, label))
+
+    def clean(self):
+        """Check the number of devices selected."""
+        cleaned_data = super().clean()
+        minimum_devices = 2
+        if cleaned_data['level'] == 'raid6':
+            minimum_devices = 4
+
+        if len(cleaned_data.get('devices_to_add', [])) < minimum_devices:
+            raise ValidationError(
+                _('At least {no_of_devices} devices are required '
+                  'for this level.').format(no_of_devices=minimum_devices))
+
+        return cleaned_data
 
 
 class RaidAddMemberForm(forms.Form):
