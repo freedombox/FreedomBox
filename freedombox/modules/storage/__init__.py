@@ -348,7 +348,7 @@ def report_degraded_raid(raid_device: udisks2.MDRaid, degraded: int):
     data = {
         'app_icon': 'fa-hdd-o',
         'app_name': 'translate:' + gettext_noop('Storage'),
-        'name': raid_device.simple_name,
+        'simple_name': raid_device.simple_name,
         'uuid': raid_device.uuid,
         'size': raid_device.size,
         'num_devices': raid_device.num_devices,

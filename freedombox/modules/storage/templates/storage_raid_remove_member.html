@@ -76,46 +76,9 @@
     {% trans "Show" %}
   </button>
 
-  <table id="raid-device-details-table" class="table collapse">
-    <tbody>
-      <tr>
-        <th>{% trans "Name" %}</th>
-        <td>{{ device.simple_name }}</td>
-      </tr>
-      <tr>
-        <th>{% trans "UUID" %}</th>
-        <td>{{ device.uuid }}</td>
-      </tr>
-      <tr>
-        <th>{% trans "No. of devices" %}</th>
-        <td>{{ device.num_devices }}</td>
-      </tr>
-      <tr>
-        <th>{% trans "RAID Level" %}</th>
-        <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
-      </tr>
-      <tr>
-        <th>{% trans "Device" %}</th>
-        <td>{{ device.block_device.preferred_device }}</td>
-      </tr>
-      <tr>
-        <th>{% trans "Status" %}</th>
-        <td>
-          {% if not device.degraded %}
-            <span class="badge text-bg-success">
-              {% trans 'Healthy' %}
-            </span>
-          {% else %}
-            <span class="badge text-bg-danger">
-              {% blocktrans trimmed with no_of_devices=device.degraded %}
-              {{ no_of_devices }} devices degraded
-              {% endblocktrans %}
-            </span>
-            {% endif %}
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div id="raid-device-details-table" class="collapse">
+    {% include 'storage_raid_details.html' with device=device hide_operation=True hide_running=True %}
+  </div>
 
   <h4>{% trans "Member Details" %}</h4>
   <table class="table">

@@ -36,34 +36,9 @@
       </button>
     </div>
 
-    <table id="raid-device-details-table" class="table collapse">
-      <tbody>
-        <tr>
-          <th>{% trans "Name" %}</th>
-          <td>{{ device.simple_name }}</td>
-        </tr>
-        <tr>
-          <th>{% trans "UUID" %}</th>
-          <td>{{ device.uuid }}</td>
-        </tr>
-        <tr>
-          <th>{% trans "Size" %}</th>
-          <td>{{ device.size|format_bytes }}, {{ device.size|format_bytes_si }}, {{ device.size }} {% trans "bytes" %}</td>
-        </tr>
-        <tr>
-          <th>{% trans "No. of devices" %}</th>
-          <td>{{ device.num_devices }}</td>
-        </tr>
-        <tr>
-          <th>{% trans "RAID Level" %}</th>
-          <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
-        </tr>
-        <tr>
-          <th>{% trans "Device" %}</th>
-          <td>{{ device.block_device.preferred_device }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div id="raid-device-details-table" class="collapse">
+      {% include 'storage_raid_details.html' with device=device hide_running=True hide_operation=True %}
+    </div>
 
     <h4>{% trans "Device to Add" %}</h4>
 
