@@ -112,7 +112,10 @@ def raid_device(request, uuid):
     """View details of a RAID device."""
     device = _get_raid_device(uuid)
     title = _('Disk Array (RAID): {name}')
-    refresh_page_sec = 3 if device.sync_action != 'idle' else None
+    refresh_page_sec = None
+    if device.sync_action and device.sync_action != 'idle':
+        refresh_page_sec = 3
+
     return TemplateResponse(
         request, 'storage_raid_device.html', {
             'title': title.format(name=device.simple_name),
