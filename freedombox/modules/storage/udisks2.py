@@ -413,13 +413,13 @@ def raid_get_levels() -> dict[str, tuple[object, object]]:
     from django.utils.translation import gettext_lazy as _
 
     return {
-        'raid0': (_('Raid 0'), _('devices combined without redundancy')),
+        'raid0': (_('RAID 0'), _('devices combined without redundancy')),
         'raid1':
-            (_('Raid 1'), _('devices are redundant copies of each other')),
-        'raid4': (_('Raid 4'), _('tolerates one device failure')),
-        'raid5': (_('Raid 5'), _('tolerates one device failure')),
-        'raid6': (_('Raid 6'), _('tolerates two device failures')),
-        'raid10': (_('Raid 10'),
+            (_('RAID 1'), _('devices are redundant copies of each other')),
+        'raid4': (_('RAID 4'), _('tolerates one device failure')),
+        'raid5': (_('RAID 5'), _('tolerates one device failure')),
+        'raid6': (_('RAID 6'), _('tolerates two device failures')),
+        'raid10': (_('RAID 10'),
                    _('combination of devices that are redundant copies')),
     }
 
