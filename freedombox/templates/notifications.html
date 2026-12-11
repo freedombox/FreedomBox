@@ -25,7 +25,11 @@
             {% if note.data.app_name %}
               <div class="app-name">
                 {% if note.data.app_icon %}
-                  <div class="app-icon fa {{ note.data.app_icon }}"></div>
+                  {% if 'fa-' in note.data.app_icon %}
+                    {% icon note.data.app_icon|slice:"3:" alt=note.data.app_name class='notification-icon' %}
+                  {% else %}
+                    {% icon note.data.app_icon alt=note.data.app_name class='notification-icon' %}
+                  {% endif %}
                 {% elif note.data.app_icon_filename %}
                   {% if note.app_id %}
                     {% icon note.app_id|add:'/icons/'|add:note.data.app_icon_filename|add:'.svg' alt=note.data.app_name class='notification-icon' %}
