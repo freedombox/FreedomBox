@@ -1,0 +1,63 @@
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load static %}
+{% load extras %}
+
+<div class="notification-title">{{ title }}</div>
+
+<p>
+  {{ message }}
+</p>
+
+<table class="table">
+  <tbody>
+    <tr>
+      <th>{% trans "Name" %}</th>
+      <td>{{ data.name }}</td>
+    </tr>
+    <tr>
+      <th>{% trans "UUID" %}</th>
+      <td>{{ data.uuid }}</td>
+    </tr>
+    <tr>
+      <th>{% trans "Size" %}</th>
+      <td>{{ data.size|format_bytes }}, {{ data.size|format_bytes_si }}, {{ data.size }} {% trans "bytes" %}</td>
+    </tr>
+    <tr>
+      <th>{% trans "No. of devices" %}</th>
+      <td>{{ data.num_devices }}</td>
+    </tr>
+    <tr>
+      <th>{% trans "RAID Level" %}</th>
+      <td>{% trans data.level_verbose %} ({% trans data.level_description %})</td>
+    </tr>
+    <tr>
+      <th>{% trans "Status" %}</th>
+      <td>
+        {% if not data.degraded %}
+          <span class="badge text-bg-success">
+            {% trans 'Healthy' %}
+          </span>
+        {% else %}
+          <span class="badge text-bg-danger">
+            {% blocktrans trimmed with no_of_devices=data.degraded %}
+              {{ no_of_devices }} devices degraded
+            {% endblocktrans %}
+          </span>
+        {% endif %}
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="btn-toolbar">
+  <a href="{% url 'storage:raid-device' uuid=data.uuid %}" role="button"
+     class="btn btn-primary">
+    {% trans "View disk array" %}
+  </a>
+
+  {% include 'notifications-dismiss-button.html' with id=id %}
+</div>

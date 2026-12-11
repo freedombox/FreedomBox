@@ -839,12 +839,20 @@ def _on_properties_changed(_connection, _sender_name, object_path,
 
     """
     interface_changed, properties_changed, _properties_invalided = parameters
-    if interface_changed == _INTERFACES['Ata'] and \
-       'SmartFailing' in properties_changed:
+    if (interface_changed == _INTERFACES['Ata']
+            and 'SmartFailing' in properties_changed):
         drive = Drive(object_path)
         thread = threading.Thread(
             target=_report_failing_drive,
             args=[drive.id, properties_changed['SmartFailing']])
+        thread.start()
+
+    if (interface_changed == _INTERFACES['MDRaid']
+            and 'Degraded' in properties_changed):
+        raid_device = MDRaid(object_path)
+        thread = threading.Thread(
+            target=_report_degraded_raid,
+            args=[raid_device, properties_changed['Degraded']])
         thread.start()
 
 
@@ -857,6 +865,22 @@ def _report_failing_drive(id_, is_failing):
 
     from . import report_failing_drive
     report_failing_drive(id_, is_failing)
+
+
+def _report_degraded_raid(raid_device: MDRaid, degraded: int):
+    """Show or withdraw notification about failing RAID device."""
+    if degraded:
+        logger.warning(
+            'Disk array %s (%s members, %s) has %s degraded members.',
+            raid_device.simple_name, raid_device.num_devices,
+            raid_device.level_verbose, degraded)
+    else:
+        logger.info('Disk array %s (%s members, %s) is healthy.',
+                    raid_device.simple_name, raid_device.num_devices,
+                    raid_device.level_verbose)
+
+    from . import report_degraded_raid
+    report_degraded_raid(raid_device, degraded)
 
 
 def _connect():
@@ -889,6 +913,13 @@ def _check_failing_drives():
                 interface_and_properties[_INTERFACES['Ata']]['SmartFailing'])
 
 
+def _check_degraded_raid() -> None:
+    """Check if any of the RAID drives have degraded members."""
+    raid_devices = get_raid_devices()
+    for device in raid_devices.values():
+        _report_degraded_raid(device, device.degraded)
+
+
 def _mount_initial_devices():
     """Check if any of the block devices need mounting."""
     manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
@@ -907,4 +938,5 @@ def init(_data):
     """
     _connect()
     _check_failing_drives()
+    _check_degraded_raid()
     _mount_initial_devices()

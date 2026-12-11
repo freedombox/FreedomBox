@@ -335,6 +335,35 @@ def report_failing_drive(id, is_failing):
     note.dismiss(should_dismiss=not is_failing)
 
 
+def report_degraded_raid(raid_device: udisks2.MDRaid, degraded: int):
+    """Show or withdraw notification about RAID with degraded members."""
+    notification_id = 'storage-raid-degraded-' + base64.b32encode(
+        raid_device.uuid.encode()).decode()
+
+    from freedombox.notification import Notification
+    title = gettext_noop('Disk array (RAID) degraded')
+    message = gettext_noop(
+        'A disk array is reporting that one or more of its members devices '
+        'have degraded. Replace them immediately to avoid data loss.')
+    data = {
+        'app_icon': 'fa-hdd-o',
+        'app_name': 'translate:' + gettext_noop('Storage'),
+        'name': raid_device.simple_name,
+        'uuid': raid_device.uuid,
+        'size': raid_device.size,
+        'num_devices': raid_device.num_devices,
+        'level_verbose': 'translate:' + raid_device.level_verbose,
+        'level_description': 'translate:' + raid_device.level_description,
+        'degraded': degraded,
+    }
+    note = Notification.update_or_create(
+        id=notification_id, app_id='storage', severity='error', title=title,
+        message=message,
+        body_template='storage_raid_degraded_notification.html', data=data,
+        group='admin')
+    note.dismiss(should_dismiss=not bool(degraded))
+
+
 def is_partition_read_only(mount_point='/'):
     """Return True if the partition is mounted read-only."""
     for partition in psutil.disk_partitions(all=True):
