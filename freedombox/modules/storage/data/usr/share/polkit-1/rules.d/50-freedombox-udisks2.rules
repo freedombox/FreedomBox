@@ -8,6 +8,9 @@ polkit.addRule(function(action, subject) {
          action.id == "org.freedesktop.udisks2.filesystem-mount-other-seat" ||
          action.id == "org.freedesktop.udisks2.filesystem-fstab" ||
          action.id == "org.freedesktop.udisks2.manage-md-raid" ||
+         action.id == "org.freedesktop.udisks2.modify-device" ||
+         action.id == "org.freedesktop.udisks2.modify-device-system" ||
+         action.id == "org.freedesktop.udisks2.modify-device-other-seat" ||
          action.id == "org.freedesktop.udisks2.modify-system-configuration") &&
         subject.user == "plinth") {
         return polkit.Result.YES;

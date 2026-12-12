@@ -9,7 +9,6 @@ from django.core.validators import RegexValidator
 from django.utils.translation import gettext_lazy as _
 
 from freedombox import app as app_module
-from freedombox import utils
 from freedombox.modules import storage
 from freedombox.modules.samba import privileged as samba_privileged
 
@@ -152,6 +151,12 @@ class DirectorySelectForm(forms.Form):
         self.initial['storage_subdir'] = subdir
 
 
+def _get_addable_device_choices() -> list[tuple[str, str]]:
+    """Return choices for devices that can be added to disk arrays."""
+    return [(device.to_string(), device.label_verbose)
+            for device in udisks2.MDRaid.get_addable_devices()]
+
+
 class RaidCreateForm(forms.Form):
     """Form to create a new disk array (RAID)."""
 
@@ -193,13 +198,7 @@ class RaidCreateForm(forms.Form):
                 (level, f'{verbose} ({description})'))
 
         # Devices to add
-        addable_devices = udisks2.MDRaid.get_addable_devices()
-        self.fields['devices_to_add'].choices = []
-        for device in addable_devices:
-            size = utils.format_bytes(device.size)
-            label = f'{size} - {device.easy_id} - {device.preferred_device}'
-            self.fields['devices_to_add'].choices.append(
-                (device.object_path, label))
+        self.fields['devices_to_add'].choices = _get_addable_device_choices()
 
     def clean(self):
         """Check the number of devices selected."""
@@ -227,10 +226,4 @@ class RaidAddMemberForm(forms.Form):
         """Receive and store the raid device to work on."""
         super().__init__(*args, **kwargs)
 
-        addable_devices = udisks2.MDRaid.get_addable_devices()
-        self.fields['device_to_add'].choices = []
-        for device in addable_devices:
-            size = utils.format_bytes(device.size)
-            label = f'{size} - {device.easy_id} - {device.preferred_device}'
-            self.fields['device_to_add'].choices.append(
-                (device.object_path, label))
+        self.fields['device_to_add'].choices = _get_addable_device_choices()

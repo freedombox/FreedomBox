@@ -137,10 +137,13 @@ class RaidCreateView(FormView):
 
     def form_valid(self, form):
         """Create a disk array from selected devices."""
-        devices_to_add = form.cleaned_data['devices_to_add']
         level = form.cleaned_data['level']
         name = form.cleaned_data['name']
         try:
+            devices_to_add = [
+                udisks2.RaidAddableDevice.new_from_string(device).prepare()
+                for device in form.cleaned_data['devices_to_add']
+            ]
             raid_device = udisks2.raid_create(devices_to_add, level, name)
             messages.success(self.request, _('Disk array created.'))
             return redirect(
@@ -208,8 +211,11 @@ class RaidAddMemberView(FormView):
 
     def form_valid(self, form):
         """Add the selected device to RAID array."""
-        device_to_add = form.cleaned_data['device_to_add']
+        addable_device_string = form.cleaned_data['device_to_add']
         try:
+            addable_device = udisks2.RaidAddableDevice.new_from_string(
+                addable_device_string)
+            device_to_add = addable_device.prepare()
             self.raid_device.AddDevice('(oa{sv})', device_to_add, {})
             messages.success(self.request,
                              _('Member device added to disk array.'))

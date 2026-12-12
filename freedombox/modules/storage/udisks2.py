@@ -2,6 +2,7 @@
 """Handle disk operations using UDisk2 DBus API."""
 
 import functools
+import json
 import logging
 import sys
 import threading
@@ -408,6 +409,57 @@ class ActiveDevice:
         return [state_map.get(state, _('Unknown')) for state in self.state]
 
 
+@dataclass
+class RaidAddableDevice:
+    """Information about a device that can be added to the disk array."""
+    block_device: BlockDevice
+    is_free_space: bool = False
+    offset: None | int = None
+    size: None | int = None
+
+    @staticmethod
+    def new_from_string(string: str) -> 'RaidAddableDevice':
+        """Return an object create from de-serialized string."""
+        values = json.loads(string)
+        values['block_device'] = BlockDevice(values['block_device'])
+        return RaidAddableDevice(**values)
+
+    def to_string(self) -> str:
+        """Return a string representing the object."""
+        return json.dumps({
+            'block_device': self.block_device.object_path,
+            'is_free_space': self.is_free_space,
+            'offset': self.offset,
+            'size': self.size
+        })
+
+    def prepare(self) -> str:
+        """Create a partition for free space if needed."""
+        if not self.is_free_space:
+            return self.block_device.object_path
+
+        partition_table = PartitionTable(self.block_device.object_path)
+        return partition_table.CreatePartition('(ttssa{sv})', self.offset,
+                                               self.size, '', '', {})
+
+    @property
+    def label_verbose(self) -> str:
+        """Return a label that can be present to the user."""
+        from django.utils.translation import gettext_lazy as _
+        if not self.is_free_space:
+            label = _('{size} - {drive_id} - {device_path}')
+            size = self.block_device.size
+        else:
+            label = _('{size} - Free space on {drive_id} - {device_path}')
+            size = self.size
+
+        drive_id = self.block_device.easy_id
+        device_path = self.block_device.preferred_device
+        size_string = utils.format_bytes(size)
+        return label.format(size=size_string, drive_id=drive_id,
+                            device_path=device_path)
+
+
 def raid_get_levels() -> dict[str, tuple[object, object]]:
     """Return a dict of RAID levels and their user visible strings."""
     from django.utils.translation import gettext_lazy as _
@@ -495,7 +547,41 @@ class MDRaid(Proxy):
         return f'MD Raid: {self.name} - {block} - {members}'
 
     @staticmethod
-    def get_addable_devices() -> list[BlockDevice]:
+    def _get_empty_spaces(block: BlockDevice) -> list[RaidAddableDevice]:
+        """Return the list of empty spaces in a partition table."""
+        partition_table = PartitionTable(block.object_path)
+        free_spaces: list[RaidAddableDevice] = []
+
+        def _add(start, end):
+            if end - start < 100 * 1024 * 1024:
+                # 100 MiB minimum. The size limit avoids tiny free spaces left
+                # between partitions due to alignment to 1MiB boundaries (to
+                # improve performance). It also avoids spaces that are
+                # impractically small to create filesystem inside. Btrfs seems
+                # to need around 100 MiB at least.
+                return
+
+            free_space = RaidAddableDevice(is_free_space=True,
+                                           block_device=block, offset=start,
+                                           size=end - start)
+            free_spaces.append(free_space)
+
+        partitions = sorted(partition_table.partitions,
+                            key=lambda partition: partition.offset)
+        last_end = 0
+        for index, partition in enumerate(partitions):
+            # Free space before the current partition
+            _add(last_end, partition.offset)
+
+            last_end = partition.offset + partition.size
+
+        # Free space at the end
+        _add(last_end, block.size)
+
+        return free_spaces
+
+    @staticmethod
+    def get_addable_devices() -> list[RaidAddableDevice]:
         """Return the list of devices that may be added to this array."""
         addable_devices = []
 
@@ -550,14 +636,6 @@ class MDRaid(Proxy):
                              block.preferred_device)
                 continue
 
-            # Partition table with at least one partition
-            if PartitionTable.object_has_interface(block):
-                partition_table = PartitionTable(block.object_path)
-                if partition_table.partitions:
-                    logger.debug('Device %s is a non-empty partition table',
-                                 block.preferred_device)
-                    continue
-
             # Extended partition
             if Partition.object_has_interface(block):
                 partition = Partition(block.object_path)
@@ -574,7 +652,16 @@ class MDRaid(Proxy):
                                  block.preferred_device)
                     continue
 
-            addable_devices.append(block)
+            if not PartitionTable.object_has_interface(block):
+                addable_devices.append(RaidAddableDevice(block_device=block))
+            else:
+                # Partition table
+                free_spaces = MDRaid._get_empty_spaces(block)
+                addable_devices.extend(free_spaces)
+                if not free_spaces:
+                    logger.debug('Device %s has a full partition table',
+                                 block.preferred_device)
+                    continue
 
         return addable_devices
 
