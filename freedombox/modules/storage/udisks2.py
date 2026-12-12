@@ -610,7 +610,7 @@ class MDRaid(Proxy):
                 continue
 
             # Active swapspace
-            if Swapspace.object_has_interface(block):
+            if _INTERFACES['Swapspace'] in interface_and_properties:
                 swap = Swapspace(block.object_path)
                 if swap.active:
                     logger.debug('Device %s is an active swap',
@@ -623,21 +623,22 @@ class MDRaid(Proxy):
                              block.preferred_device)
                 continue
 
-            if (PhysicalVolume.object_has_interface(block)
-                    or VolumeGroup.object_has_interface(block)
-                    or LogicalVolume.object_has_interface(block)):
+            if (_INTERFACES['PhysicalVolume'] in interface_and_properties
+                    or _INTERFACES['VolumeGroup'] in interface_and_properties
+                    or _INTERFACES['LogicalVolume']
+                    in interface_and_properties):
                 logger.debug('Device %s is an LVM2 member',
                              block.preferred_device)
                 continue
 
             # Encrypted device
-            if Encrypted.object_has_interface(block):
+            if _INTERFACES['Encrypted'] in interface_and_properties:
                 logger.debug('Device %s is an encrypted drive',
                              block.preferred_device)
                 continue
 
             # Extended partition
-            if Partition.object_has_interface(block):
+            if _INTERFACES['Partition'] in interface_and_properties:
                 partition = Partition(block.object_path)
                 if partition.is_container:
                     logger.debug('Device %s is an extended partition',
@@ -645,14 +646,14 @@ class MDRaid(Proxy):
                     continue
 
             # Mounted filesystem
-            if Filesystem.object_has_interface(block):
+            if _INTERFACES['Filesystem'] in interface_and_properties:
                 filesystem = Filesystem(block.object_path)
                 if filesystem.mount_points:
                     logger.debug('Device %s is a mounted filesystem',
                                  block.preferred_device)
                     continue
 
-            if not PartitionTable.object_has_interface(block):
+            if _INTERFACES['PartitionTable'] not in interface_and_properties:
                 addable_devices.append(RaidAddableDevice(block_device=block))
             else:
                 # Partition table
