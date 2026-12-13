@@ -705,7 +705,25 @@ def raid_create(devices_to_add: list[str], level: str, name: str) -> MDRaid:
     manager = _get_dbus_proxy(_OBJECTS['Manager'], _INTERFACES['Manager'])
     new_object_path = manager.MDRaidCreate('(aossta{sv})', devices_to_add,
                                            level, name, 0, {})
-    return MDRaid(new_object_path)
+    raid_device = MDRaid(new_object_path)
+    if not raid_device.running:
+        # Newly created arrays are usually running
+        return raid_device
+
+    # Create a partition table
+    raid_devices = get_raid_devices()
+    block_device = raid_devices[new_object_path].block_device
+    block_device.Format('(sa{sv})', 'gpt', {})
+    partition_table = PartitionTable(block_device.object_path)
+
+    # Create a partition and format it with BTRFS filesystem
+    partition_table.CreatePartitionAndFormat(
+        '(ttssa{sv}sa{sv})', 0, 0, '', name, {
+            'partition-uuid':
+                glib.Variant('s', '0fc63daf-8483-4772-8e79-3d69d8477de4')
+        }, 'btrfs', {'label': glib.Variant('s', name)})
+
+    return raid_device
 
 
 def _is_removable(object_path):
