@@ -1,0 +1,29 @@
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load static %}
+{% load extras %}
+
+<div class="notification-title">{{ title }}</div>
+
+<p>
+  {{ message }}
+</p>
+
+<ul class="list-group">
+  {% for drive in data.drives %}
+    <li class="list-group-item">
+      {{ drive.size|format_bytes }} {{ drive.easy_id }}
+    </li>
+  {% endfor %}
+</ul>
+
+<div class="btn-toolbar">
+  <a href="{% url 'storage:raid-create' %}" role="button" class="btn btn-primary">
+    {% trans "Create disk array" %}
+  </a>
+
+  {% include 'notifications-dismiss-button.html' with id=id %}
+</div>

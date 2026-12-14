@@ -215,7 +215,15 @@ class Drive(Proxy):
         'id': ('s', 'Id'),
         'model': ('s', 'Model'),
         'serial': ('s', 'Serial'),
+        'size': ('t', 'Size'),
+        'vendor': ('s', 'Vendor'),
     }
+
+    @property
+    def easy_id(self):
+        """Return a user visible string that can be used to identification."""
+        parts = filter(bool, [self.vendor, self.model, self.serial])
+        return ' '.join(parts) or self.serial
 
 
 class BlockDevice(Proxy):
@@ -240,9 +248,10 @@ class BlockDevice(Proxy):
     }
 
     @property
-    def drive(self):
+    def drive(self) -> Drive | None:
         """Return the Drive object associated with the block device."""
-        return Drive(self.__getattr__('drive'))
+        object_path = self.__getattr__('drive')
+        return Drive(object_path) if object_path != '/' else None
 
     @property
     def easy_id(self):
@@ -254,9 +263,13 @@ class BlockDevice(Proxy):
             ids.append(_('Partition'))
 
         drive = self.drive
-        ids.append(drive.model or _('Drive'))
+        if drive and drive.model:
+            ids.append(drive.model)
+        else:
+            ids.append(_('Drive'))
+
         id_ = ' - '.join(ids)
-        if drive.serial:
+        if drive and drive.serial:
             id_ += ' ' + _('(Serial: {drive_serial_number})').format(
                 drive_serial_number=drive.serial)
 
@@ -922,6 +935,10 @@ def _on_interfaces_added(_connection, _sender_name, _object_path,
     if _INTERFACES['Filesystem'] in interfaces:
         _on_filesystem_added(object_path, interfaces)
 
+    if _INTERFACES['Drive'] in interfaces:
+        thread = threading.Thread(target=_check_raid_creation)
+        thread.start()
+
 
 def _on_interfaces_removed(_connection, _sender_name, _object_path,
                            _interface_name, _signal_name, parameters,
@@ -989,6 +1006,15 @@ def _report_degraded_raid(raid_device: MDRaid, degraded: int):
     report_degraded_raid(raid_device, degraded)
 
 
+def _report_raid_creation(drives: dict[str, Drive]):
+    """."""
+    logger.info('Reporting capacity for creating disk arrays - %s',
+                [drive.easy_id for drive in drives.values()])
+
+    from . import report_raid_creation
+    report_raid_creation(drives)
+
+
 def _connect():
     """Connect to all necessary signals from UDisks2."""
     udisks = _get_dbus_proxy(_OBJECTS['UDisks2'], _INTERFACES['UDisks2'])
@@ -1026,6 +1052,29 @@ def _check_degraded_raid() -> None:
         _report_degraded_raid(device, device.degraded)
 
 
+def _check_raid_creation() -> None:
+    """Check if any RAID arrays can be created."""
+    addable_devices = MDRaid.get_addable_devices()
+    drives = {}
+    for addable_device in addable_devices:
+        drive = addable_device.block_device.drive
+        if drive:
+            drives[drive.object_path] = drive
+
+    objects = _get_objects()
+    for object_, interface_and_properties in objects.items():
+        if _INTERFACES['Filesystem'] not in interface_and_properties:
+            continue
+
+        filesystem = Filesystem(object_)
+        if '/' in filesystem.mount_points:
+            root_drive = BlockDevice(object_).drive
+            if root_drive:
+                drives.pop(root_drive.object_path, None)
+
+    _report_raid_creation(drives)
+
+
 def _mount_initial_devices():
     """Check if any of the block devices need mounting."""
     manager = _get_dbus_proxy(_OBJECTS['UDisks2'],
@@ -1045,4 +1094,5 @@ def init(_data):
     _connect()
     _check_failing_drives()
     _check_degraded_raid()
+    _check_raid_creation()
     _mount_initial_devices()

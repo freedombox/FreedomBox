@@ -364,6 +364,48 @@ def report_degraded_raid(raid_device: udisks2.MDRaid, degraded: int):
     note.dismiss(should_dismiss=not bool(degraded))
 
 
+def report_raid_creation(drives: dict[str, udisks2.Drive]):
+    """Show or withdraw notification about RAID with degraded members."""
+    from freedombox.notification import Notification
+    notification_id = 'storage-raid-creation'
+
+    if len(drives) < 2:
+        # Need at least two drives to create a disk array.
+        return
+
+    try:
+        # Don't show the notification again if it has been shown once.
+        Notification.get(notification_id)
+        return
+    except KeyError:
+        pass
+
+    title = gettext_noop('You can create a disk array (RAID)')
+    message = gettext_noop(
+        'Disk arrays can tolerate failure of one or more disk drives without '
+        'losing data. If you have two or more disk drives in addition to '
+        'primary operation system drive, it is recommended that you create a '
+        'disk array with them to store data. The following drives are '
+        'available:')
+    data = {
+        'app_icon':
+            'fa-hdd-o',
+        'app_name':
+            'translate:' + gettext_noop('Storage'),
+        'drives': [{
+            'object_path': drive.object_path,
+            'size': drive.size,
+            'easy_id': drive.easy_id
+        } for drive in drives.values()]
+    }
+    note = Notification.update_or_create(
+        id='storage-raid-creation', app_id='storage', severity='info',
+        title=title, message=message,
+        body_template='storage_raid_creation_notification.html', data=data,
+        group='admin')
+    note.dismiss(should_dismiss=False)
+
+
 def is_partition_read_only(mount_point='/'):
     """Return True if the partition is mounted read-only."""
     for partition in psutil.disk_partitions(all=True):
