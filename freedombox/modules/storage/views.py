@@ -175,8 +175,7 @@ class RaidDeleteView(TemplateView):
 
         try:
             # 'tear-down' all children will be cleaned up.
-            raid_device.Delete('(a{sv})',
-                               {'tear-down': udisks2.glib.Variant('b', True)})
+            raid_device.delete({'tear-down': udisks2.glib.Variant('b', True)})
             messages.success(request, _('Disk array deleted.'))
         except udisks2.Error as exception:
             messages.error(
@@ -216,7 +215,7 @@ class RaidAddMemberView(FormView):
             addable_device = udisks2.RaidAddableDevice.new_from_string(
                 addable_device_string)
             device_to_add = addable_device.prepare()
-            self.raid_device.AddDevice('(oa{sv})', device_to_add, {})
+            self.raid_device.add_device(device_to_add, {})
             messages.success(self.request,
                              _('Member device added to disk array.'))
         except udisks2.Error as exception:
@@ -264,9 +263,9 @@ class RaidRemoveMemberView(TemplateView):
         try:
             # 'wipe' will remove RAID device signature from the removed device.
             # After that it can be added back again if needed.
-            raid_device.RemoveDevice('(oa{sv})',
-                                     member_device.block.object_path,
-                                     {'wipe': udisks2.glib.Variant('b', True)})
+            raid_device.remove_device(
+                member_device.block.object_path,
+                {'wipe': udisks2.glib.Variant('b', True)})
             messages.success(request,
                              _('Member device removed from disk array.'))
         except udisks2.Error as exception:

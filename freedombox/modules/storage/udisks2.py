@@ -158,6 +158,7 @@ class Proxy:
     """Base methods for abstraction over UDisks2 DBus proxy objects."""
     interface: str | None = None
     properties: dict[str, tuple[str, str]] = {}
+    methods: dict[str, tuple[str, str]] = {}
 
     def __init__(self, object_path):
         """Return an object instance."""
@@ -191,8 +192,10 @@ class Proxy:
 
     def call(self, method_name, *args, **kwargs):
         """Call a method in proxy object and handle errors."""
+        signature, original_name = self.methods[method_name]
         try:
-            return getattr(self._proxy, method_name)(*args, **kwargs)
+            return getattr(self._proxy, original_name)(signature, *args,
+                                                       **kwargs)
         except glib.GError as exception:
             raise Error.create_from_dbus_message(exception.message)
 
@@ -206,6 +209,14 @@ class Proxy:
             return False
 
         return cls.interface in interfaces
+
+
+class Manager(Proxy):
+    """Abstration for UDisks2 Manager."""
+    interface = _INTERFACES['Manager']
+    methods = {
+        'mdraid_create': ('(aossta{sv})', 'MDRaidCreate'),
+    }
 
 
 class Drive(Proxy):
@@ -245,6 +256,9 @@ class BlockDevice(Proxy):
         'preferred_device': ('ay', 'PreferredDevice'),
         'size': ('t', 'Size'),
         'symlinks': ('aay', 'Symlinks'),
+    }
+    methods = {
+        'format': ('(sa{sv})', 'Format'),
     }
 
     @property
@@ -362,6 +376,11 @@ class PartitionTable(Proxy):
         'partitions': ('ao', 'Partitions'),
         'type': ('s', 'Type'),
     }
+    methods = {
+        'create_partition': ('(ttssa{sv})', 'CreatePartition'),
+        'create_partition_and_format':
+            ('(ttssa{sv}sa{sv})', 'CreatePartitionAndFormat'),
+    }
 
     @property
     def partitions(self):
@@ -452,8 +471,8 @@ class RaidAddableDevice:
             return self.block_device.object_path
 
         partition_table = PartitionTable(self.block_device.object_path)
-        return partition_table.CreatePartition('(ttssa{sv})', self.offset,
-                                               self.size, '', '', {})
+        return partition_table.create_partition(self.offset, self.size, '', '',
+                                                {})
 
     @property
     def label_verbose(self) -> str:
@@ -506,8 +525,13 @@ class MDRaid(Proxy):
         'sync_remaining_time': ('t', 'SyncRemainingTime'),
         'uuid': ('s', 'UUID'),
     }
+    methods = {
+        'add_device': ('(oa{sv})', 'AddDevice'),
+        'delete': ('(a{sv})', 'Delete'),
+        'remove_device': ('(oa{sv})', 'RemoveDevice'),
+    }
 
-    block_device = None
+    block_device: BlockDevice | None = None
 
     @property
     def simple_name(self):
@@ -715,9 +739,8 @@ def raid_create(devices_to_add: list[str], level: str, name: str) -> MDRaid:
     This results in higher resync times but improves random write performance.
     It is possible to enable bitmap later.
     """
-    manager = _get_dbus_proxy(_OBJECTS['Manager'], _INTERFACES['Manager'])
-    new_object_path = manager.MDRaidCreate('(aossta{sv})', devices_to_add,
-                                           level, name, 0, {})
+    manager = Manager(_OBJECTS['Manager'])
+    new_object_path = manager.mdraid_create(devices_to_add, level, name, 0, {})
     raid_device = MDRaid(new_object_path)
     if not raid_device.running:
         # Newly created arrays are usually running
@@ -726,12 +749,15 @@ def raid_create(devices_to_add: list[str], level: str, name: str) -> MDRaid:
     # Create a partition table
     raid_devices = get_raid_devices()
     block_device = raid_devices[new_object_path].block_device
-    block_device.Format('(sa{sv})', 'gpt', {})
+    if not block_device:
+        return raid_device
+
+    block_device.format('gpt', {})
     partition_table = PartitionTable(block_device.object_path)
 
     # Create a partition and format it with BTRFS filesystem
-    partition_table.CreatePartitionAndFormat(
-        '(ttssa{sv}sa{sv})', 0, 0, '', name, {
+    partition_table.create_partition_and_format(
+        0, 0, '', name, {
             'partition-uuid':
                 glib.Variant('s', '0fc63daf-8483-4772-8e79-3d69d8477de4')
         }, 'btrfs', {'label': glib.Variant('s', name)})
@@ -749,7 +775,7 @@ def _is_removable(object_path):
     return True
 
 
-def get_raid_devices():
+def get_raid_devices() -> dict[str, MDRaid]:
     """List all the RAID devices and their details."""
     devices = {}
 
