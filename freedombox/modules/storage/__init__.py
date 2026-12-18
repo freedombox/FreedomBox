@@ -54,8 +54,9 @@ class StorageApp(app_module.App):
                               order=30)
         self.add(menu_item)
 
-        packages = Packages('packages-storage',
-                            ['parted', 'udisks2', 'gir1.2-udisks-2.0'])
+        packages = Packages(
+            'packages-storage',
+            ['parted', 'udisks2', 'gir1.2-udisks-2.0', 'mdadm'])
         self.add(packages)
 
         backup_restore = BackupRestore('backup-restore-storage',
