@@ -212,6 +212,18 @@ class RaidCreateForm(forms.Form):
                 _('At least {no_of_devices} devices are required '
                   'for this level.').format(no_of_devices=minimum_devices))
 
+        # Multiple devices from the same drive.
+        if cleaned_data['level'] != 'raid0':
+            devices_to_add = [
+                udisks2.RaidAddableDevice.new_from_string(device)
+                for device in cleaned_data['devices_to_add']
+            ]
+            if udisks2.raid_has_duplicate_drives(devices_to_add):
+                raise ValidationError(
+                    _('At least two of the devices are from the same disk '
+                      'drive. The disk array will not be able to tolerate '
+                      'that disk drive\'s failure.'))
+
         return cleaned_data
 
 

@@ -774,6 +774,23 @@ def raid_create(devices_to_add: list[str], level: str, name: str) -> MDRaid:
     return raid_device
 
 
+def raid_has_duplicate_drives(devices_to_add: list[RaidAddableDevice]) -> bool:
+    """Return whether there are any devices that belong to the same drive."""
+    drives: set[str] = set()
+
+    for device_to_add in devices_to_add:
+        drive = device_to_add.block_device.drive
+        if not drive:
+            continue
+
+        if drive.object_path in drives:
+            return True
+
+        drives.add(drive.object_path)
+
+    return False
+
+
 def _is_removable(object_path):
     """Return True if the device is not part of fstab or crypttab."""
     block = BlockDevice(object_path)
