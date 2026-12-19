@@ -646,6 +646,15 @@ class MDRaid(Proxy):
                              block.preferred_device)
                 continue
 
+            # Partition inside a disk array
+            if _INTERFACES['Partition'] in interface_and_properties:
+                partition = Partition(block.object_path)
+                table_block = BlockDevice(partition.table)
+                if table_block.md_raid != '/':
+                    logger.debug('Device %s is a partition in RAID',
+                                 block.preferred_device)
+                    continue
+
             # Active swapspace
             if _INTERFACES['Swapspace'] in interface_and_properties:
                 swap = Swapspace(block.object_path)
