@@ -145,7 +145,10 @@ class RaidCreateView(FormView):
                 for device in form.cleaned_data['devices_to_add']
             ]
             raid_device = udisks2.raid_create(devices_to_add, level, name)
-            messages.success(self.request, _('Disk array created.'))
+            messages.success(
+                self.request,
+                _('Disk array created. It may take time to syncronize and '
+                  'will be in degraded state until then.'))
             return redirect(
                 reverse('storage:raid-device',
                         kwargs={'uuid': raid_device.uuid}))
