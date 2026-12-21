@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 01:31+0000\n"
+"POT-Creation-Date: 2026-12-21 15:38+0000\n"
 "PO-Revision-Date: 2026-12-03 04:51+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 "
 "<bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>\n"
@@ -244,7 +244,7 @@ msgstr "Aktivera ett schema för säkerhetskopiering"
 #: freedombox/modules/backups/__init__.py:254
 #: freedombox/modules/backups/__init__.py:301
 #: freedombox/modules/privacy/__init__.py:84
-#: freedombox/modules/storage/__init__.py:326
+#: freedombox/modules/storage/__init__.py:303
 #: freedombox/modules/upgrades/__init__.py:152
 #, python-brace-format
 msgid "Go to {app_name}"
@@ -352,6 +352,10 @@ msgstr "Databasen"
 #: freedombox/modules/networks/templates/connection_show.html:76
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
+#: freedombox/modules/storage/templates/storage.html:120
+#: freedombox/modules/storage/templates/storage_raid_details.html:11
+#: freedombox/modules/storage/templates/storage_raid_device.html:60
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:97
 #: freedombox/modules/users/templates/users_passkeys.html:92
 #: freedombox/modules/wireguard/forms.py:70
 #: freedombox/modules/wireguard/templates/wireguard.html:29
@@ -499,7 +503,7 @@ msgstr "Välj verifierad Offentlig SSH-nyckel"
 #: freedombox/modules/backups/manifest.py:14
 #: freedombox/modules/backups/templates/backups_repository.html:92
 #: freedombox/modules/backups/templates/backups_restore.html:27
-#: freedombox/modules/backups/views.py:252
+#: freedombox/modules/backups/views.py:253
 #: freedombox/modules/snapshot/manifest.py:14
 #: freedombox/templates/toolbar.html:52 freedombox/templates/toolbar.html:53
 msgid "Restore"
@@ -588,7 +592,7 @@ msgid "{box_name} storage"
 msgstr "{box_name} lagring"
 
 #: freedombox/modules/backups/templates/backups.html:18
-#: freedombox/modules/backups/views.py:138
+#: freedombox/modules/backups/views.py:139
 msgid "Create a new backup"
 msgstr "Skapa en ny säkerhetskopia"
 
@@ -660,6 +664,13 @@ msgstr ""
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:17
 #: freedombox/modules/power/templates/power_busy_warning.html:12
 #: freedombox/modules/snapshot/templates/snapshot_not_supported.html:14
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:18
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:57
+#: freedombox/modules/storage/templates/storage_raid_create.html:18
+#: freedombox/modules/storage/templates/storage_raid_create.html:41
+#: freedombox/modules/storage/templates/storage_raid_delete.html:19
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:17
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:32
 #: freedombox/modules/upgrades/templates/backports-firstboot.html:36
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade-confirm.html:18
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:46
@@ -814,111 +825,111 @@ msgstr ""
 msgid "Verify Host"
 msgstr "Verifiera Host"
 
-#: freedombox/modules/backups/views.py:44
+#: freedombox/modules/backups/views.py:45
 msgid "SSH host public key could not be verified."
 msgstr "SSH hosts offentliga nyckel kunde inte verifieras."
 
-#: freedombox/modules/backups/views.py:47
+#: freedombox/modules/backups/views.py:48
 msgid "Authentication to remote server failed."
 msgstr "Autentisering till remote servern misslyckades."
 
-#: freedombox/modules/backups/views.py:50
+#: freedombox/modules/backups/views.py:51
 msgid "Error establishing connection to server: {} {} {}"
 msgstr "Fel vid upprättande av anslutning till servern: {} {} {}"
 
-#: freedombox/modules/backups/views.py:82
+#: freedombox/modules/backups/views.py:83
 msgid "Backup schedule updated."
 msgstr "Backup schema uppdaterat."
 
-#: freedombox/modules/backups/views.py:101
+#: freedombox/modules/backups/views.py:102
 msgid "Schedule Backups"
 msgstr "Schemalägg säkerhetskopior"
 
-#: freedombox/modules/backups/views.py:162
+#: freedombox/modules/backups/views.py:163
 msgid "Archive created."
 msgstr "Arkiv skapat."
 
-#: freedombox/modules/backups/views.py:174
+#: freedombox/modules/backups/views.py:175
 msgid "Delete Archive"
 msgstr "Ta bort Archiv"
 
-#: freedombox/modules/backups/views.py:187
+#: freedombox/modules/backups/views.py:188
 msgid "Archive deleted."
 msgstr "Archiv borttagen."
 
-#: freedombox/modules/backups/views.py:201
+#: freedombox/modules/backups/views.py:202
 msgid "Upload and restore a backup"
 msgstr "Ladda upp och återställ en säkerhetskopia"
 
-#: freedombox/modules/backups/views.py:230
+#: freedombox/modules/backups/views.py:231
 msgid "Upload successful."
 msgstr "Uppladdning genomförd."
 
-#: freedombox/modules/backups/views.py:268
+#: freedombox/modules/backups/views.py:269
 msgid "No backup file found."
 msgstr "Ingen backup-fil hittades."
 
-#: freedombox/modules/backups/views.py:276
+#: freedombox/modules/backups/views.py:277
 msgid "Restore from uploaded file"
 msgstr "Återställ från uppladdad fil"
 
-#: freedombox/modules/backups/views.py:290
-#: freedombox/modules/backups/views.py:311
+#: freedombox/modules/backups/views.py:291
+#: freedombox/modules/backups/views.py:312
 msgid "Restored files from backup."
 msgstr "Återställda filer från säkerhetskopian."
 
-#: freedombox/modules/backups/views.py:341
+#: freedombox/modules/backups/views.py:342
 msgid "No additional disks available to add a repository."
 msgstr ""
 "Det finns inga ytterligare diskar tillgängliga för att lägga till ett "
 "repository."
 
-#: freedombox/modules/backups/views.py:349
+#: freedombox/modules/backups/views.py:350
 msgid "Create backup repository"
 msgstr "Skapa backup repository"
 
-#: freedombox/modules/backups/views.py:364
+#: freedombox/modules/backups/views.py:365
 msgid "Added new repository."
 msgstr "Lade till nytt kodförråd."
 
-#: freedombox/modules/backups/views.py:386
+#: freedombox/modules/backups/views.py:387
 msgid "Create remote backup repository"
 msgstr "Skapa remote backup repository"
 
-#: freedombox/modules/backups/views.py:412
+#: freedombox/modules/backups/views.py:413
 msgid "Added new remote SSH repository."
 msgstr "Lade till ett nytt remote SSH-repository."
 
-#: freedombox/modules/backups/views.py:434
+#: freedombox/modules/backups/views.py:435
 msgid "Verify SSH hostkey"
 msgstr "Verifiera SSH hostkey"
 
-#: freedombox/modules/backups/views.py:468
+#: freedombox/modules/backups/views.py:469
 msgid "SSH host already verified."
 msgstr "SSH host redan verifierat."
 
-#: freedombox/modules/backups/views.py:475
+#: freedombox/modules/backups/views.py:476
 msgid "SSH host verified."
 msgstr "SSH host verifierade."
 
-#: freedombox/modules/backups/views.py:490
+#: freedombox/modules/backups/views.py:491
 msgid "Repository removed."
 msgstr "Repository raderad."
 
-#: freedombox/modules/backups/views.py:504
+#: freedombox/modules/backups/views.py:505
 msgid "Remove Repository"
 msgstr "Radera Repository"
 
-#: freedombox/modules/backups/views.py:514
+#: freedombox/modules/backups/views.py:515
 msgid "Repository removed. Backups were not deleted."
 msgstr "Repository tas bort.Säkerhetskopior raderades inte."
 
-#: freedombox/modules/backups/views.py:525
+#: freedombox/modules/backups/views.py:526
 msgid "Unmounting failed!"
 msgstr "Avmontering misslyckas!"
 
-#: freedombox/modules/backups/views.py:542
-#: freedombox/modules/backups/views.py:546
+#: freedombox/modules/backups/views.py:543
+#: freedombox/modules/backups/views.py:547
 msgid "Mounting failed"
 msgstr "Avmontering misslyckades"
 
@@ -1196,6 +1207,10 @@ msgstr "Betjäna domäner"
 #: freedombox/modules/networks/templates/connection_show.html:96
 #: freedombox/modules/samba/templates/samba.html:65
 #: freedombox/modules/storage/templates/storage.html:27
+#: freedombox/modules/storage/templates/storage_raid_delete.html:40
+#: freedombox/modules/storage/templates/storage_raid_delete.html:70
+#: freedombox/modules/storage/templates/storage_raid_device.html:137
+#: freedombox/modules/storage/templates/storage_raid_device.html:167
 msgid "Type"
 msgstr "Typ"
 
@@ -1424,9 +1439,11 @@ msgstr "Webbterminal"
 
 #: freedombox/modules/cockpit/manifest.py:25
 #: freedombox/modules/storage/__init__.py:47
-#: freedombox/modules/storage/__init__.py:319
+#: freedombox/modules/storage/__init__.py:296
+#: freedombox/modules/storage/__init__.py:327
 #: freedombox/modules/storage/__init__.py:350
-#: freedombox/modules/storage/__init__.py:396
+#: freedombox/modules/storage/__init__.py:394
+#: freedombox/modules/storage/__init__.py:444
 msgid "Storage"
 msgstr "Lagring"
 
@@ -1739,6 +1756,7 @@ msgstr ""
 
 #: freedombox/modules/diagnostics/__init__.py:61
 #: freedombox/modules/diagnostics/__init__.py:256
+#: freedombox/modules/diagnostics/__init__.py:334
 msgid "Diagnostics"
 msgstr "Diagnostik"
 
@@ -1809,7 +1827,7 @@ msgstr "Hittade {issue_count} problem under rutintester."
 msgid "Diagnostics results"
 msgstr "Diagnostikresultat"
 
-#: freedombox/modules/diagnostics/__init__.py:336
+#: freedombox/modules/diagnostics/__init__.py:340
 msgid "Go to diagnostics results"
 msgstr "Gå till Diagnostikresultat"
 
@@ -2192,6 +2210,7 @@ msgstr "IP-adresser"
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:30
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:27
 #: freedombox/modules/storage/templates/storage.html:29
+#: freedombox/modules/storage/templates/storage_raid_device.html:64
 #: freedombox/modules/users/templates/users_passkeys.html:96
 msgid "Actions"
 msgstr "Åtgärder"
@@ -2425,6 +2444,8 @@ msgstr "XMPP"
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse.html:17
 #: freedombox/modules/networks/templates/connection_show.html:259
 #: freedombox/modules/samba/templates/samba.html:67
+#: freedombox/modules/storage/templates/storage.html:124
+#: freedombox/modules/storage/templates/storage_raid_details.html:50
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
@@ -3048,6 +3069,7 @@ msgid "Permitted (external only)"
 msgstr "Tillåtna (endast externa)"
 
 #: freedombox/modules/firewall/templates/firewall.html:67
+#: freedombox/modules/storage/udisks2.py:438
 msgid "Blocked"
 msgstr "Blockerade"
 
@@ -3063,7 +3085,7 @@ msgstr ""
 
 #: freedombox/modules/firewall/templates/firewall.html:88
 #: freedombox/modules/networks/templates/networks_configuration.html:22
-#: freedombox/modules/storage/templates/storage.html:94
+#: freedombox/modules/storage/templates/storage.html:158
 msgid "Advanced"
 msgstr "Avancerat"
 
@@ -5950,6 +5972,11 @@ msgstr "Primär anslutning"
 
 #: freedombox/modules/networks/templates/connection_show.html:82
 #: freedombox/modules/storage/templates/storage.html:24
+#: freedombox/modules/storage/templates/storage_raid_delete.html:69
+#: freedombox/modules/storage/templates/storage_raid_details.html:32
+#: freedombox/modules/storage/templates/storage_raid_device.html:63
+#: freedombox/modules/storage/templates/storage_raid_device.html:166
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:105
 msgid "Device"
 msgstr "Enhet"
 
@@ -6035,7 +6062,7 @@ msgstr "DNS-Server"
 
 #: freedombox/modules/networks/templates/connection_show.html:212
 #: freedombox/modules/networks/templates/connection_show.html:253
-#: freedombox/modules/storage/forms.py:132
+#: freedombox/modules/storage/forms.py:133
 msgid "Default"
 msgstr "Standard"
 
@@ -6261,6 +6288,8 @@ msgstr "Uppdatering..."
 #: freedombox/modules/networks/templates/router_configuration_update.html:19
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:34
 #: freedombox/modules/sharing/templates/sharing_add_edit.html:24
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:51
+#: freedombox/modules/storage/templates/storage_raid_create.html:35
 #: freedombox/templates/form.html:22
 msgid "Submit"
 msgstr "Sänd"
@@ -7743,11 +7772,11 @@ msgstr "Åtgärd"
 msgid "FreedomBox OS disk"
 msgstr "FreedomBox OS-disk"
 
-#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:140
+#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:141
 msgid "Open Share"
 msgstr "Öppna Share"
 
-#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:138
+#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:139
 msgid "Group Share"
 msgstr "Grupp Share"
 
@@ -7942,10 +7971,13 @@ msgid "Sandbox Coverage"
 msgstr "Sandbox Täckning"
 
 #: freedombox/modules/security/templates/security_report.html:58
+#: freedombox/modules/storage/templates/storage_raid_device.html:74
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:92
 msgid "N/A"
 msgstr "N/A"
 
 #: freedombox/modules/security/templates/security_report.html:60
+#: freedombox/modules/storage/templates/storage_raid_details.html:41
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:49
 msgid "Yes"
 msgstr "Ja"
@@ -8602,101 +8634,76 @@ msgstr ""
 "{box_name}. Du kan visa lagringsmedia som för närvarande används, montera "
 "och demontera flyttbara media, expandera rotpartitionen etc."
 
-#: freedombox/modules/storage/__init__.py:227
-#, python-brace-format
-msgid "{disk_size:.1f} bytes"
-msgstr "{disk_size:.1f} byte"
-
 #: freedombox/modules/storage/__init__.py:231
-#, python-brace-format
-msgid "{disk_size:.1f} KiB"
-msgstr "{disk_size:.1f} Kib"
-
-#: freedombox/modules/storage/__init__.py:235
-#, python-brace-format
-msgid "{disk_size:.1f} MiB"
-msgstr "{disk_size:.1f} Mib"
-
-#: freedombox/modules/storage/__init__.py:239
-#, python-brace-format
-msgid "{disk_size:.1f} GiB"
-msgstr "{disk_size:.1f} Gib"
-
-#: freedombox/modules/storage/__init__.py:242
-#, python-brace-format
-msgid "{disk_size:.1f} TiB"
-msgstr "{disk_size:.1f} Tib"
-
-#: freedombox/modules/storage/__init__.py:254
 msgid "The operation failed."
 msgstr "Åtgärden misslyckades."
 
-#: freedombox/modules/storage/__init__.py:256
+#: freedombox/modules/storage/__init__.py:233
 msgid "The operation was cancelled."
 msgstr "Operationen avbröts."
 
-#: freedombox/modules/storage/__init__.py:258
+#: freedombox/modules/storage/__init__.py:235
 msgid "The device is already unmounting."
 msgstr "Enheten lossnar redan."
 
-#: freedombox/modules/storage/__init__.py:260
+#: freedombox/modules/storage/__init__.py:237
 msgid "The operation is not supported due to missing driver/tool support."
 msgstr "Åtgärden stöds inte på grund av saknade drivrutiner/verktygsstöd."
 
-#: freedombox/modules/storage/__init__.py:263
+#: freedombox/modules/storage/__init__.py:240
 msgid "The operation timed out."
 msgstr "Åtgärden orsakade timeout."
 
-#: freedombox/modules/storage/__init__.py:265
+#: freedombox/modules/storage/__init__.py:242
 msgid "The operation would wake up a disk that is in a deep-sleep state."
 msgstr "Åtgärden skulle väcka en disk som är i ett djupviloläge."
 
-#: freedombox/modules/storage/__init__.py:268
+#: freedombox/modules/storage/__init__.py:245
 msgid "Attempting to unmount a device that is busy."
 msgstr "Försöker avmontera en enhet som är upptagen."
 
-#: freedombox/modules/storage/__init__.py:270
+#: freedombox/modules/storage/__init__.py:247
 msgid "The operation has already been cancelled."
 msgstr "Operationen har redan avbrutits."
 
-#: freedombox/modules/storage/__init__.py:272
-#: freedombox/modules/storage/__init__.py:274
-#: freedombox/modules/storage/__init__.py:276
+#: freedombox/modules/storage/__init__.py:249
+#: freedombox/modules/storage/__init__.py:251
+#: freedombox/modules/storage/__init__.py:253
 msgid "Not authorized to perform the requested operation."
 msgstr "Inte behörig att utföra den begärda åtgärden."
 
-#: freedombox/modules/storage/__init__.py:278
+#: freedombox/modules/storage/__init__.py:255
 msgid "The device is already mounted."
 msgstr "Enheten är redan monterad."
 
-#: freedombox/modules/storage/__init__.py:280
+#: freedombox/modules/storage/__init__.py:257
 msgid "The device is not mounted."
 msgstr "Enheten är inte monterad."
 
-#: freedombox/modules/storage/__init__.py:282
+#: freedombox/modules/storage/__init__.py:259
 msgid "Not permitted to use the requested option."
 msgstr "Inte tillåtet att använda det begärda alternativet."
 
-#: freedombox/modules/storage/__init__.py:284
+#: freedombox/modules/storage/__init__.py:261
 msgid "The device is mounted by another user."
 msgstr "Enheten monteras av en annan användare."
 
-#: freedombox/modules/storage/__init__.py:314
+#: freedombox/modules/storage/__init__.py:291
 #, no-python-format, python-brace-format
 msgid "Low space on system partition: {percent_used}% used, {free_space} free."
 msgstr ""
 "Lågt utrymme på systempartitionen: {percent_used}% används, {free_space} "
 "fritt."
 
-#: freedombox/modules/storage/__init__.py:316
+#: freedombox/modules/storage/__init__.py:293
 msgid "Low disk space"
 msgstr "Lågt diskutrymme"
 
-#: freedombox/modules/storage/__init__.py:344
+#: freedombox/modules/storage/__init__.py:321
 msgid "Disk failure imminent"
 msgstr "Diskfel förestående"
 
-#: freedombox/modules/storage/__init__.py:346
+#: freedombox/modules/storage/__init__.py:323
 #, python-brace-format
 msgid ""
 "Disk {id} is reporting that it is likely to fail in the near future. Copy "
@@ -8705,7 +8712,29 @@ msgstr ""
 "Disk {id} rapporterar att den sannolikt kommer att misslyckas inom en snar "
 "framtid. Kopiera all data medan du fortfarande kan och byt ut enheten."
 
-#: freedombox/modules/storage/__init__.py:390
+#: freedombox/modules/storage/__init__.py:344
+msgid "Disk array (RAID) degraded"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:346
+msgid ""
+"A disk array is reporting that one or more of its members devices have "
+"degraded. Replace them immediately to avoid data loss."
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:383
+msgid "You can create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:385
+msgid ""
+"Disk arrays can tolerate failure of one or more disk drives without losing "
+"data. If you have two or more disk drives in addition to primary operation "
+"system drive, it is recommended that you create a disk array with them to "
+"store data. The following drives are available:"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:438
 #, no-python-format
 msgid ""
 "You cannot save configuration changes. Try rebooting the system. If the "
@@ -8714,54 +8743,99 @@ msgstr ""
 "Du kan inte spara konfigurationsändringar. Testa att starta om systemet. Om "
 "problemet kvarstår efter en omstart, kontrollera lagringsenheten efter fel."
 
-#: freedombox/modules/storage/__init__.py:393
+#: freedombox/modules/storage/__init__.py:441
 msgid "Read-only root filesystem"
 msgstr "Läs-endast root filsystem"
 
-#: freedombox/modules/storage/__init__.py:403
+#: freedombox/modules/storage/__init__.py:451
 msgid "Go to Power"
 msgstr "Gå till Ström"
 
-#: freedombox/modules/storage/__init__.py:447
+#: freedombox/modules/storage/__init__.py:495
 #: freedombox/modules/storage/tests/test_storage.py:406
 msgid "grub package is configured"
 msgstr "grubpaket är konfigurerat"
 
-#: freedombox/modules/storage/forms.py:63
+#: freedombox/modules/storage/forms.py:64
 msgid "Invalid directory name."
 msgstr "Ogiltigt katalognamn."
 
-#: freedombox/modules/storage/forms.py:73
+#: freedombox/modules/storage/forms.py:74
 msgid "Directory does not exist."
 msgstr "Katalogen finns inte."
 
-#: freedombox/modules/storage/forms.py:75
+#: freedombox/modules/storage/forms.py:76
 msgid "Path is not a directory."
 msgstr "Sökvägen är inte en katalog."
 
-#: freedombox/modules/storage/forms.py:79
+#: freedombox/modules/storage/forms.py:80
 msgid "Directory is not readable by the user."
 msgstr "Katalogen är inte läsbar av användaren."
 
-#: freedombox/modules/storage/forms.py:82
+#: freedombox/modules/storage/forms.py:83
 msgid "Directory is not writable by the user."
 msgstr "Katalogen är inte skrivbar av användaren."
 
-#: freedombox/modules/storage/forms.py:87
+#: freedombox/modules/storage/forms.py:88
 msgid "Directory"
 msgstr "Katalog"
 
-#: freedombox/modules/storage/forms.py:89
+#: freedombox/modules/storage/forms.py:90
 msgid "Subdirectory (optional)"
 msgstr "Underkatalog (valfritt)"
 
-#: freedombox/modules/storage/forms.py:136
+#: freedombox/modules/storage/forms.py:137
 msgid "Share"
 msgstr "Share"
 
-#: freedombox/modules/storage/forms.py:144
+#: freedombox/modules/storage/forms.py:145
 msgid "Other directory (specify below)"
 msgstr "Annan katalog (specificera nedan)"
+
+#: freedombox/modules/storage/forms.py:164
+#, fuzzy
+#| msgid "Name of the share"
+msgid "Name of the disk array"
+msgstr "Namn på Share-mappen"
+
+#: freedombox/modules/storage/forms.py:166
+msgid "Must use English alphabets, numbers, dot, hyphen, or underscore."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:170
+msgid "Level"
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:171
+msgid "This decides how many devices may fail before data loss occurs."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:175
+#, fuzzy
+#| msgid "Name Services"
+msgid "Member devices"
+msgstr "Namntjänster"
+
+#: freedombox/modules/storage/forms.py:176
+msgid "Select the devices to create disk array with."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:212
+#, python-brace-format
+msgid "At least {no_of_devices} devices are required for this level."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:223
+msgid ""
+"At least two of the devices are from the same disk drive. The disk array "
+"will not be able to tolerate that disk drive's failure."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:234
+#, fuzzy
+#| msgid "Invalid domain name"
+msgid "Select the device to add to the disk array"
+msgstr "Ogiltigt domännamn"
 
 #: freedombox/modules/storage/manifest.py:9
 msgid "Disks"
@@ -8784,6 +8858,8 @@ msgid "The following storage devices are in use:"
 msgstr "Följande lagringsenheter används:"
 
 #: freedombox/modules/storage/templates/storage.html:25
+#: freedombox/modules/storage/templates/storage_raid_delete.html:44
+#: freedombox/modules/storage/templates/storage_raid_device.html:141
 msgid "Label"
 msgstr "Etikett"
 
@@ -8812,11 +8888,68 @@ msgstr ""
 
 #: freedombox/modules/storage/templates/storage.html:90
 #: freedombox/modules/storage/templates/storage_expand.html:24
-#: freedombox/modules/storage/views.py:55
+#: freedombox/modules/storage/views.py:58
 msgid "Expand Root Partition"
 msgstr "Utöka root-partitionen"
 
-#: freedombox/modules/storage/templates/storage.html:96
+#: freedombox/modules/storage/templates/storage.html:94
+msgid "Disk Arrays (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:97
+msgid ""
+"Disk arrays allow combining multiple disk drives into a single storage "
+"device that can tolerate failure of one or more disk drives without losing "
+"data."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:106
+#: freedombox/modules/storage/templates/storage.html:109
+#, fuzzy
+#| msgid "Create admin user"
+msgid "Create a disk array"
+msgstr "Skapa administratörsanvändare"
+
+#: freedombox/modules/storage/templates/storage.html:114
+#, fuzzy
+#| msgid "No domains configured."
+msgid "No RAID devices configured."
+msgstr "Inga domäner konfigurerade."
+
+#: freedombox/modules/storage/templates/storage.html:121
+#: freedombox/modules/storage/templates/storage_raid_delete.html:48
+#: freedombox/modules/storage/templates/storage_raid_delete.html:71
+#: freedombox/modules/storage/templates/storage_raid_details.html:19
+#: freedombox/modules/storage/templates/storage_raid_device.html:61
+#: freedombox/modules/storage/templates/storage_raid_device.html:145
+#: freedombox/modules/storage/templates/storage_raid_device.html:169
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:101
+msgid "Size"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:122
+#: freedombox/modules/storage/templates/storage_raid_details.html:27
+msgid "RAID Level"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:123
+#, fuzzy
+#| msgid "Device"
+msgid "No. of Devices"
+msgstr "Enhet"
+
+#: freedombox/modules/storage/templates/storage.html:141
+#: freedombox/modules/storage/templates/storage_raid_details.html:54
+msgid "Healthy"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:145
+#: freedombox/modules/storage/templates/storage_raid_details.html:58
+#, python-format
+msgid "%(no_of_devices)s devices degraded"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:160
 msgid ""
 "Advanced storage operations such as disk partitioning and RAID management "
 "are provided by the <a href=\"/_cockpit/storage\">Cockpit</a> app."
@@ -8835,27 +8968,552 @@ msgstr ""
 "åtgärden kommer %(expandable_root_size)s av ytterligare ledigt utrymme att "
 "vara tillgängligt i rotpartitionen."
 
-#: freedombox/modules/storage/views.py:67
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:12
+msgid "Add a New Member Device to Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:21
+msgid "All data on the added device will be permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:27
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:69
+msgid "Disk Array Details"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:35
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:76
+msgid "Show"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:43
+#, fuzzy
+#| msgid "Device"
+msgid "Device to Add"
+msgstr "Enhet"
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:60
+#: freedombox/modules/storage/templates/storage_raid_create.html:44
+msgid ""
+"There are no disk devices available that can be used in a disk array. Ensure "
+"that intended devices are not mounted, part of other disk arrays, or under "
+"use in other ways."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:12
+msgid "Create a New Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:22
+msgid ""
+"All data stored on the selected devices and filesystems in them will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_creation_notification.html:25
+#, fuzzy
+#| msgid "Create Library"
+msgid "Create disk array"
+msgstr "Skapa bibliotek"
+
+#: freedombox/modules/storage/templates/storage_raid_degraded_notification.html:20
+msgid "View disk array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:11
+#, fuzzy, python-format
+#| msgid "Delete Archive %(name)s"
+msgid "Delete Disk Array (RAID): %(name)s?"
+msgstr "Ta bort arkiv %(name)s"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:23
+msgid ""
+"All data stored on the disk array and filesystems inside it will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:36
+#: freedombox/modules/storage/templates/storage_raid_device.html:133
+#, fuzzy
+#| msgid "File sync"
+msgid "Filesystem"
+msgstr "Filsynkronisering"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:49
+#: freedombox/modules/storage/templates/storage_raid_details.html:20
+#: freedombox/modules/storage/templates/storage_raid_device.html:146
+msgid "bytes"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:52
+#: freedombox/modules/storage/templates/storage_raid_delete.html:72
+#: freedombox/modules/storage/templates/storage_raid_device.html:149
+#, fuzzy
+#| msgid "Mount Point"
+msgid "Mount points"
+msgstr "Monteringspunkt"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:63
+msgid "Partitions to Delete"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:68
+#: freedombox/modules/storage/templates/storage_raid_device.html:165
+msgid "#"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:100
+#: freedombox/modules/storage/templates/storage_raid_device.html:191
+msgid "Unformatted Data"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:108
+msgid "Wipe All Data and Delete Disk Array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:15
+msgid "UUID"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:23
+msgid "No. of devices"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:38
+#, fuzzy
+#| msgid "Running..."
+msgid "Running"
+msgstr "Kör..."
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:43
+msgid "Stopped"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:68
+#, fuzzy
+#| msgid "Federation"
+msgid "Operation"
+msgstr "Federation"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:72
+msgid "Redundancy is being recalculated after unclean shutdown or creation"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:74
+msgid "A spare device is being built to replace a failed/missing device"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:76
+msgid "A full check of redundancy in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:78
+msgid "A full check and repair is in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:82
+msgid "Operation progress"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:91
+#, fuzzy, python-format
+#| msgid "Released: %(date)s."
+msgid "Speed: %(sync_rate)s"
+msgstr "Släpptes %(date)s."
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:96
+#, fuzzy, python-format
+#| msgid "%(time_since)s ago"
+msgid "%(time_remaining)s remaining"
+msgstr "%(time_since)s sedan"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:18
+#, python-format
+msgid "Disk Array (RAID): %(name)s"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:34
+#: freedombox/modules/storage/templates/storage_raid_device.html:35
+#, fuzzy
+#| msgid "Delete passkey"
+msgid "Delete disk array"
+msgstr "Radera lösennyckel"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:45
+#, fuzzy
+#| msgid "Device"
+msgid "Member Devices"
+msgstr "Enhet"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:49
+#: freedombox/modules/storage/templates/storage_raid_device.html:52
+#, fuzzy
+#| msgid "Add Service"
+msgid "Add a member device"
+msgstr "Lägg till tjänst"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:59
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:87
+msgid "Slot #"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:62
+#, fuzzy
+#| msgid "Read You"
+msgid "Read errors"
+msgstr "Read You"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:84
+msgid "Remove this member from array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:95
+msgid "❗ This device has failed and must be replaced. Start by removing it."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:98
+msgid "This device is fully synchronized and operating normally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:100
+msgid "This device has been marked for use as a journal for other devices."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:102
+msgid ""
+"This device is unused. It will be used when one of the other devices fail."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:104
+msgid "An error has occurred and writes are not currently allowed."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:106
+msgid "Reading from this device is avoided, if possible."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:108
+msgid "An error has been seen on this device."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:110
+msgid "This device is a candidate to be replaced."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:112
+#, fuzzy
+#| msgid "The device is mounted by another user."
+msgid "This device is a replacement for another device."
+msgstr "Enheten monteras av en annan användare."
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:114
+msgid "Information about bad blocks on this device is stored externally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:116
+msgid "Retries for failures on this device will be attempted minimally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:160
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition Table"
+msgstr "Partition expansion"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:168
+#, fuzzy
+#| msgid "Start Setup"
+msgid "Starts at"
+msgstr "Starta installationsprogrammet"
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:11
+msgid "Remove Member Device from Disk Array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:21
+msgid ""
+"This disk array does not provide redundancy. Removing a member device may "
+"result in permanent loss of all data on the array and render the disk array "
+"inoperable."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:36
+msgid ""
+"One or more members of this disk array are faulty. Removing additional "
+"member devices may result in permanent loss of all data on the array and "
+"render the disk array inoperable. Instead, consider replacing the faulty "
+"device first."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:46
+msgid "Note:"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:49
+msgid ""
+"After removing the member device, you may disconnect it and replace it with "
+"another disk drive of the same or higher capacity."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:55
+msgid ""
+"Turn off the machine before disconnecting the drive if your machine does not "
+"support \"hot-swapping\"."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:61
+msgid ""
+"Next, the new drive needs to be added as a member of the disk array. The "
+"disk array will reconstruct the data for the new device from the other "
+"devices. This operation usually takes a lot of time."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:83
+#, fuzzy
+#| msgid "More emails"
+msgid "Member Details"
+msgstr "Mer e-post"
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:116
+#, fuzzy
+#| msgid "Remove Repository"
+msgid "Remove Member"
+msgstr "Radera Repository"
+
+#: freedombox/modules/storage/udisks2.py:277
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition"
+msgstr "Partition expansion"
+
+#: freedombox/modules/storage/udisks2.py:283
+msgid "Drive"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:287
+#, python-brace-format
+msgid "(Serial: {drive_serial_number})"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:341
+#: freedombox/modules/storage/udisks2.py:345
+#, fuzzy
+#| msgid "External"
+msgid "Extended"
+msgstr "Externa"
+
+#: freedombox/modules/storage/udisks2.py:342
+msgid "NTFS"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:343
+#: freedombox/modules/storage/udisks2.py:344
+msgid "FAT32"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:346
+#: freedombox/modules/storage/udisks2.py:357
+msgid "Linux swap"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:347
+#: freedombox/modules/storage/udisks2.py:355
+msgid "Linux filesystem"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:348
+#: freedombox/modules/storage/udisks2.py:365
+msgid "Logical Volume Manager (LVM)"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:350
+#: freedombox/modules/storage/udisks2.py:367
+#: freedombox/modules/storage/udisks2.py:369
+msgid "Other"
+msgstr "Andra"
+
+#: freedombox/modules/storage/udisks2.py:359
+#: freedombox/modules/storage/udisks2.py:361
+msgid "Linux home"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:363
+#, fuzzy
+#| msgid "Encrypted"
+msgid "Linux encrypted"
+msgstr "Krypterad"
+
+#: freedombox/modules/storage/udisks2.py:435
+#, fuzzy
+#| msgid "Default"
+msgid "Faulty"
+msgstr "Standard"
+
+#: freedombox/modules/storage/udisks2.py:436
+#, fuzzy
+#| msgid "File sync"
+msgid "In sync"
+msgstr "Filsynkronisering"
+
+#: freedombox/modules/storage/udisks2.py:437
+msgid "Write mostly"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:439
+msgid "Spare"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:441
+#: freedombox/modules/storage/udisks2.py:556
+#: freedombox/modules/storage/udisks2.py:564
+#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
+msgid "Unknown"
+msgstr "Okänt"
+
+#: freedombox/modules/storage/udisks2.py:482
+#, python-brace-format
+msgid "{size} - {drive_id} - {device_path}"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:485
+#, python-brace-format
+msgid "{size} - Free space on {drive_id} - {device_path}"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "RAID 0"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "devices combined without redundancy"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "RAID 1"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "devices are redundant copies of each other"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+msgid "RAID 4"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+#: freedombox/modules/storage/udisks2.py:504
+#, fuzzy
+#| msgid "shared connection service failed"
+msgid "tolerates one device failure"
+msgstr "tjänsten delad anslutning misslyckades"
+
+#: freedombox/modules/storage/udisks2.py:504
+msgid "RAID 5"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "RAID 6"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "tolerates two device failures"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:506
+msgid "RAID 10"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:507
+msgid "combination of devices that are redundant copies"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:70
 #, python-brace-format
 msgid "Error expanding partition: {exception}"
 msgstr "Fel vid utökning av partitionen: {exception}"
 
-#: freedombox/modules/storage/views.py:70
+#: freedombox/modules/storage/views.py:73
 msgid "Partition expanded successfully."
 msgstr "Partitionsutökning genomförd."
 
-#: freedombox/modules/storage/views.py:87
+#: freedombox/modules/storage/views.py:90
 #, python-brace-format
 msgid "{drive_vendor} {drive_model} can be safely unplugged."
 msgstr "{drive_vendor} {drive_model} kan kopplas ur på ett säkert sätt."
 
-#: freedombox/modules/storage/views.py:91
+#: freedombox/modules/storage/views.py:94
 msgid "Device can be safely unplugged."
 msgstr "Enheten kan kopplas ur på ett säkert sätt."
 
-#: freedombox/modules/storage/views.py:93
+#: freedombox/modules/storage/views.py:96
 msgid "Error ejecting device."
 msgstr "Fel vid utmatning av enhet."
+
+#: freedombox/modules/storage/views.py:114
+#, python-brace-format
+msgid "Disk Array (RAID): {name}"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:135
+msgid "Create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:150
+msgid ""
+"Disk array created. It may take time to syncronize and will be in degraded "
+"state until then."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:158
+#, fuzzy, python-brace-format
+#| msgid "Could not create wiki: {error}"
+msgid "Could not create disk array: {error}"
+msgstr "Kunde inte skapa wiki: {error}"
+
+#: freedombox/modules/storage/views.py:171
+msgid "Delete disk array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:182
+#, fuzzy
+#| msgid "Share deleted."
+msgid "Disk array deleted."
+msgstr "Share borttagen."
+
+#: freedombox/modules/storage/views.py:186
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {name}: {error}"
+msgid "Could not delete disk array: {error}"
+msgstr "Kunde inte ta bort {name}: {error}"
+
+#: freedombox/modules/storage/views.py:210
+#, fuzzy
+#| msgid "Add Service"
+msgid "Add member device"
+msgstr "Lägg till tjänst"
+
+#: freedombox/modules/storage/views.py:223
+msgid "Member device added to disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:227
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {title}: {error}"
+msgid "Could not add member device to disk array: {error}"
+msgstr "Kunde inte ta bort {title}: {error}"
+
+#: freedombox/modules/storage/views.py:254
+msgid "Remove member device"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:273
+msgid "Member device removed from disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:277
+#, python-brace-format
+msgid "Could not remove member device from disk array: {error}"
+msgstr ""
 
 #: freedombox/modules/syncthing/__init__.py:23
 msgid ""
@@ -9569,10 +10227,6 @@ msgstr "Släpptes %(date)s."
 msgid "Next Stable Distribution:"
 msgstr "Nästa stabila distribution:"
 
-#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
-msgid "Unknown"
-msgstr "Okänt"
-
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:100
 #, python-format
 msgid "Likely release: %(date)s."
@@ -9841,7 +10495,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "Ogiltigt lösenord."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:475
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "Det gick inte att skapa LDAP-användare: {error}"
@@ -9906,13 +10560,19 @@ msgstr "Det gick inte att ändra användarstatus."
 msgid "Changing LDAP user password failed."
 msgstr "Det gick inte att ändra användarlösenordet för LDAP."
 
-#: freedombox/modules/users/forms.py:482
+#: freedombox/modules/users/forms.py:455
+#, fuzzy
+#| msgid "An administrator account already exists."
+msgid "Administrator account already exists"
+msgstr "Det finns redan ett administratörskonto."
+
+#: freedombox/modules/users/forms.py:483
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr ""
 "Det gick inte att lägga till ny användare i administratörsgruppen: {error}"
 
-#: freedombox/modules/users/forms.py:505
+#: freedombox/modules/users/forms.py:506
 msgid "User account created, you are now logged in"
 msgstr "Användarkonto skapat, du är nu inloggad"
 
@@ -11335,6 +11995,111 @@ msgstr ""
 "All appdata och konfiguration kommer att gå förlorad permanent. Appen kan "
 "installeras på nytt igen."
 
+#: freedombox/utils.py:210 freedombox/utils.py:236
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} bytes"
+msgid "{disk_size} bytes"
+msgstr "{disk_size:.1f} byte"
+
+#: freedombox/utils.py:214
+#, python-brace-format
+msgid "{disk_size:.1f} KiB"
+msgstr "{disk_size:.1f} Kib"
+
+#: freedombox/utils.py:218
+#, python-brace-format
+msgid "{disk_size:.1f} MiB"
+msgstr "{disk_size:.1f} Mib"
+
+#: freedombox/utils.py:222
+#, python-brace-format
+msgid "{disk_size:.1f} GiB"
+msgstr "{disk_size:.1f} Gib"
+
+#: freedombox/utils.py:225
+#, python-brace-format
+msgid "{disk_size:.1f} TiB"
+msgstr "{disk_size:.1f} Tib"
+
+#: freedombox/utils.py:240
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{disk_size:.1f} KB"
+msgstr "{disk_size:.1f} Kib"
+
+#: freedombox/utils.py:244
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{disk_size:.1f} MB"
+msgstr "{disk_size:.1f} Mib"
+
+#: freedombox/utils.py:248
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{disk_size:.1f} GB"
+msgstr "{disk_size:.1f} Gib"
+
+#: freedombox/utils.py:251
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{disk_size:.1f} TB"
+msgstr "{disk_size:.1f} Tib"
+
+#: freedombox/utils.py:259
+#, fuzzy
+#| msgid "Install"
+msgid "stalled"
+msgstr "Installera"
+
+#: freedombox/utils.py:262
+#, python-brace-format
+msgid "{speed} bytes/s"
+msgstr ""
+
+#: freedombox/utils.py:266
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{speed:.1f} KiB/s"
+msgstr "{disk_size:.1f} Kib"
+
+#: freedombox/utils.py:270
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{speed:.1f} MiB/s"
+msgstr "{disk_size:.1f} Mib"
+
+#: freedombox/utils.py:274
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{speed:.1f} GiB/s"
+msgstr "{disk_size:.1f} Gib"
+
+#: freedombox/utils.py:277
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{speed:.1f} TiB/s"
+msgstr "{disk_size:.1f} Tib"
+
+#: freedombox/utils.py:285
+#, python-brace-format
+msgid "{duration} sec"
+msgstr ""
+
+#: freedombox/utils.py:288
+#, python-brace-format
+msgid "{minutes} min {seconds} sec"
+msgstr ""
+
+#: freedombox/utils.py:293
+#, python-brace-format
+msgid "{hours} hr {minutes} min"
+msgstr ""
+
+#: freedombox/utils.py:297
+#, python-brace-format
+msgid "{days} days {hours} hr"
+msgstr ""
+
 #: freedombox/views.py:94
 msgid "Here"
 msgstr "Här"
@@ -11351,9 +12116,6 @@ msgstr "innan du avinstallerar {app_id}"
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "Gujarati"
-
-#~ msgid "More emails"
-#~ msgstr "Mer e-post"
 
 #~ msgid "Same mailbox"
 #~ msgstr "Samma brevlåda"
@@ -12449,9 +13211,6 @@ msgstr "Gujarati"
 #~ msgid "OpenPGP Fingerprint"
 #~ msgstr "OpenGPG Fingeravtryck"
 
-#~ msgid "Other"
-#~ msgstr "Andra"
-
 #, python-format
 #~ msgid "Show details for key %(fingerprint)s"
 #~ msgstr "Visa Detaljer för nyckel %(fingerprint)s"
@@ -13112,9 +13871,6 @@ msgstr "Gujarati"
 #~ msgid "Create a custom service"
 #~ msgstr "Skapa en anpassad tjänst"
 
-#~ msgid "Add Service"
-#~ msgstr "Lägg till tjänst"
-
 #~ msgid "You don't have any Custom Services enabled"
 #~ msgstr "Du har inga anpassade tjänster aktiverade"
 
@@ -13254,11 +14010,6 @@ msgstr "Gujarati"
 #~ msgid "Create Archive"
 #~ msgstr "Administratörskonto"
 
-#, fuzzy
-#~| msgid "Device"
-#~ msgid "Devices"
-#~ msgstr "Enhet"
-
 #~ msgid ""
 #~ "To complete the setup of your %(box_name)s, please provide some basic "
 #~ "information."
@@ -13309,11 +14060,6 @@ msgstr "Gujarati"
 #~| msgid "Configuration updated"
 #~ msgid "DNS server configuration updated"
 #~ msgstr "Konfiguration uppdaterad"
-
-#, fuzzy
-#~| msgid "Invalid domain name"
-#~ msgid "Select the domain name to be used for diaspora*"
-#~ msgstr "Ogiltigt domännamn"
 
 #~ msgid "Wiki and Blog (ikiwiki)"
 #~ msgstr "Wiki och Blogg (ikiwiki)"

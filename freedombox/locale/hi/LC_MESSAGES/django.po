@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 01:31+0000\n"
+"POT-Creation-Date: 2026-12-21 15:38+0000\n"
 "PO-Revision-Date: 2026-03-31 06:09+0000\n"
 "Last-Translator: bsurajpatra <ankitsuraj1111@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/freedombox/"
@@ -246,7 +246,7 @@ msgstr "बैकअप शेड्यूल सक्षम करें"
 #: freedombox/modules/backups/__init__.py:254
 #: freedombox/modules/backups/__init__.py:301
 #: freedombox/modules/privacy/__init__.py:84
-#: freedombox/modules/storage/__init__.py:326
+#: freedombox/modules/storage/__init__.py:303
 #: freedombox/modules/upgrades/__init__.py:152
 #, python-brace-format
 msgid "Go to {app_name}"
@@ -351,6 +351,10 @@ msgstr "यूसर बनाये"
 #: freedombox/modules/networks/templates/connection_show.html:76
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
+#: freedombox/modules/storage/templates/storage.html:120
+#: freedombox/modules/storage/templates/storage_raid_details.html:11
+#: freedombox/modules/storage/templates/storage_raid_device.html:60
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:97
 #: freedombox/modules/users/templates/users_passkeys.html:92
 #: freedombox/modules/wireguard/forms.py:70
 #: freedombox/modules/wireguard/templates/wireguard.html:29
@@ -515,7 +519,7 @@ msgstr "सत्यापित SSH सार्वजनिक कुंजी
 #: freedombox/modules/backups/manifest.py:14
 #: freedombox/modules/backups/templates/backups_repository.html:92
 #: freedombox/modules/backups/templates/backups_restore.html:27
-#: freedombox/modules/backups/views.py:252
+#: freedombox/modules/backups/views.py:253
 #: freedombox/modules/snapshot/manifest.py:14
 #: freedombox/templates/toolbar.html:52 freedombox/templates/toolbar.html:53
 msgid "Restore"
@@ -603,7 +607,7 @@ msgid "{box_name} storage"
 msgstr "{box_name} संग्रहण"
 
 #: freedombox/modules/backups/templates/backups.html:18
-#: freedombox/modules/backups/views.py:138
+#: freedombox/modules/backups/views.py:139
 msgid "Create a new backup"
 msgstr "एक नया बैकअप बनाएं"
 
@@ -668,6 +672,13 @@ msgstr ""
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:17
 #: freedombox/modules/power/templates/power_busy_warning.html:12
 #: freedombox/modules/snapshot/templates/snapshot_not_supported.html:14
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:18
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:57
+#: freedombox/modules/storage/templates/storage_raid_create.html:18
+#: freedombox/modules/storage/templates/storage_raid_create.html:41
+#: freedombox/modules/storage/templates/storage_raid_delete.html:19
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:17
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:32
 #: freedombox/modules/upgrades/templates/backports-firstboot.html:36
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade-confirm.html:18
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:46
@@ -824,116 +835,116 @@ msgstr ""
 msgid "Verify Host"
 msgstr "होस्ट सत्यापित करें"
 
-#: freedombox/modules/backups/views.py:44
+#: freedombox/modules/backups/views.py:45
 #, fuzzy
 msgid "SSH host public key could not be verified."
 msgstr "SSH होस्ट की सार्वजनिक कुंजी की पुष्टि नहीं की जा सकी।"
 
-#: freedombox/modules/backups/views.py:47
+#: freedombox/modules/backups/views.py:48
 msgid "Authentication to remote server failed."
 msgstr "रिमोट सर्वर पर प्रमाणीकरण विफल हुआ।"
 
-#: freedombox/modules/backups/views.py:50
+#: freedombox/modules/backups/views.py:51
 #, fuzzy
 #| msgid "Error installing application: {error}"
 msgid "Error establishing connection to server: {} {} {}"
 msgstr "एप्लिकेशन नहीं इंस्टॉल जा सकता: {error}"
 
-#: freedombox/modules/backups/views.py:82
+#: freedombox/modules/backups/views.py:83
 msgid "Backup schedule updated."
 msgstr "बैकअप शेड्यूल अद्यतन किया गया।"
 
-#: freedombox/modules/backups/views.py:101
+#: freedombox/modules/backups/views.py:102
 msgid "Schedule Backups"
 msgstr "बैकअप शेड्यूल करें"
 
-#: freedombox/modules/backups/views.py:162
+#: freedombox/modules/backups/views.py:163
 msgid "Archive created."
 msgstr "पुरालेख बनाया गया."
 
-#: freedombox/modules/backups/views.py:174
+#: freedombox/modules/backups/views.py:175
 msgid "Delete Archive"
 msgstr "पुरालेख हटाईये"
 
-#: freedombox/modules/backups/views.py:187
+#: freedombox/modules/backups/views.py:188
 msgid "Archive deleted."
 msgstr "पुरालेख हटा गया है."
 
-#: freedombox/modules/backups/views.py:201
+#: freedombox/modules/backups/views.py:202
 msgid "Upload and restore a backup"
 msgstr "नया बैकअप पुरालेख के लिये नाम"
 
-#: freedombox/modules/backups/views.py:230
+#: freedombox/modules/backups/views.py:231
 msgid "Upload successful."
 msgstr "सफलतापूर्वक अपलोड हो गया।"
 
-#: freedombox/modules/backups/views.py:268
+#: freedombox/modules/backups/views.py:269
 msgid "No backup file found."
 msgstr "कोई बैकअप फ़ाइल नहीं मिली ।"
 
-#: freedombox/modules/backups/views.py:276
+#: freedombox/modules/backups/views.py:277
 msgid "Restore from uploaded file"
 msgstr "अपलोड की गई फ़ाइल से पुनर्स्थापित करें"
 
-#: freedombox/modules/backups/views.py:290
-#: freedombox/modules/backups/views.py:311
+#: freedombox/modules/backups/views.py:291
+#: freedombox/modules/backups/views.py:312
 msgid "Restored files from backup."
 msgstr "बैकअप से फ़ाइलें पुनर्स्थापित की गईं।"
 
-#: freedombox/modules/backups/views.py:341
+#: freedombox/modules/backups/views.py:342
 msgid "No additional disks available to add a repository."
 msgstr "रिपोजिटरी जोड़ने के लिए कोई अतिरिक्त डिस्क उपलब्ध नहीं है।"
 
-#: freedombox/modules/backups/views.py:349
+#: freedombox/modules/backups/views.py:350
 msgid "Create backup repository"
 msgstr "बैकअप रिपॉजिटरी बनाएं"
 
-#: freedombox/modules/backups/views.py:364
+#: freedombox/modules/backups/views.py:365
 msgid "Added new repository."
 msgstr "नया रिपोजिटरी जोड़ा गया।"
 
-#: freedombox/modules/backups/views.py:386
+#: freedombox/modules/backups/views.py:387
 msgid "Create remote backup repository"
 msgstr "रिमोट बैकअप रिपॉजिटरी बनाएं"
 
-#: freedombox/modules/backups/views.py:412
+#: freedombox/modules/backups/views.py:413
 msgid "Added new remote SSH repository."
 msgstr "नया इंट्रोड्यूसर जोड़ें।"
 
-#: freedombox/modules/backups/views.py:434
+#: freedombox/modules/backups/views.py:435
 #, fuzzy
 msgid "Verify SSH hostkey"
 msgstr "होस्टकी को सत्यापित करें"
 
-#: freedombox/modules/backups/views.py:468
+#: freedombox/modules/backups/views.py:469
 #, fuzzy
 msgid "SSH host already verified."
 msgstr "होस्ट पहले ही सत्यापित किया जा चुका है।"
 
-#: freedombox/modules/backups/views.py:475
+#: freedombox/modules/backups/views.py:476
 #, fuzzy
 msgid "SSH host verified."
 msgstr "SSH होस्ट सत्यापित किया गया।"
 
-#: freedombox/modules/backups/views.py:490
+#: freedombox/modules/backups/views.py:491
 msgid "Repository removed."
 msgstr "रिपॉज़िटरी हटाई गई।"
 
-#: freedombox/modules/backups/views.py:504
+#: freedombox/modules/backups/views.py:505
 msgid "Remove Repository"
 msgstr "रिपॉज़िटरी हटाई गई"
 
-#: freedombox/modules/backups/views.py:514
+#: freedombox/modules/backups/views.py:515
 msgid "Repository removed. Backups were not deleted."
 msgstr "रिपॉज़िटरी हटाई गई। बैकअप नहीं हटाए गए।"
 
-#: freedombox/modules/backups/views.py:525
+#: freedombox/modules/backups/views.py:526
 #, fuzzy
 msgid "Unmounting failed!"
 msgstr "अनमाउंट करना विफल रहा!"
 
-#: freedombox/modules/backups/views.py:542
-#: freedombox/modules/backups/views.py:546
+#: freedombox/modules/backups/views.py:543
+#: freedombox/modules/backups/views.py:547
 msgid "Mounting failed"
 msgstr "बढ़ते विफल"
 
@@ -1221,6 +1232,10 @@ msgstr "सर्वर डोमेन"
 #: freedombox/modules/networks/templates/connection_show.html:96
 #: freedombox/modules/samba/templates/samba.html:65
 #: freedombox/modules/storage/templates/storage.html:27
+#: freedombox/modules/storage/templates/storage_raid_delete.html:40
+#: freedombox/modules/storage/templates/storage_raid_delete.html:70
+#: freedombox/modules/storage/templates/storage_raid_device.html:137
+#: freedombox/modules/storage/templates/storage_raid_device.html:167
 msgid "Type"
 msgstr "टाइप"
 
@@ -1480,9 +1495,11 @@ msgstr "शेयरिंग"
 
 #: freedombox/modules/cockpit/manifest.py:25
 #: freedombox/modules/storage/__init__.py:47
-#: freedombox/modules/storage/__init__.py:319
+#: freedombox/modules/storage/__init__.py:296
+#: freedombox/modules/storage/__init__.py:327
 #: freedombox/modules/storage/__init__.py:350
-#: freedombox/modules/storage/__init__.py:396
+#: freedombox/modules/storage/__init__.py:394
+#: freedombox/modules/storage/__init__.py:444
 msgid "Storage"
 msgstr "स्टोरेज"
 
@@ -1821,6 +1838,7 @@ msgstr ""
 
 #: freedombox/modules/diagnostics/__init__.py:61
 #: freedombox/modules/diagnostics/__init__.py:256
+#: freedombox/modules/diagnostics/__init__.py:334
 msgid "Diagnostics"
 msgstr "निदानिकी"
 
@@ -1899,7 +1917,7 @@ msgstr ""
 msgid "Diagnostics results"
 msgstr "निदानिकी का परिणाम"
 
-#: freedombox/modules/diagnostics/__init__.py:336
+#: freedombox/modules/diagnostics/__init__.py:340
 #, fuzzy
 #| msgid "Diagnostic Results"
 msgid "Go to diagnostics results"
@@ -2328,6 +2346,7 @@ msgstr "आइपी एेड्रैस"
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:30
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:27
 #: freedombox/modules/storage/templates/storage.html:29
+#: freedombox/modules/storage/templates/storage_raid_device.html:64
 #: freedombox/modules/users/templates/users_passkeys.html:96
 msgid "Actions"
 msgstr "एक्सआयन"
@@ -2583,6 +2602,8 @@ msgstr "XMPP"
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse.html:17
 #: freedombox/modules/networks/templates/connection_show.html:259
 #: freedombox/modules/samba/templates/samba.html:67
+#: freedombox/modules/storage/templates/storage.html:124
+#: freedombox/modules/storage/templates/storage_raid_details.html:50
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
@@ -3251,6 +3272,7 @@ msgid "Permitted (external only)"
 msgstr "अनुमति दिया गया है (सिर्फ बाहरी)"
 
 #: freedombox/modules/firewall/templates/firewall.html:67
+#: freedombox/modules/storage/udisks2.py:438
 msgid "Blocked"
 msgstr "अवरुद्ध"
 
@@ -3265,7 +3287,7 @@ msgstr ""
 
 #: freedombox/modules/firewall/templates/firewall.html:88
 #: freedombox/modules/networks/templates/networks_configuration.html:22
-#: freedombox/modules/storage/templates/storage.html:94
+#: freedombox/modules/storage/templates/storage.html:158
 msgid "Advanced"
 msgstr ""
 
@@ -6043,6 +6065,11 @@ msgstr "मुख्य कनेक्शन"
 
 #: freedombox/modules/networks/templates/connection_show.html:82
 #: freedombox/modules/storage/templates/storage.html:24
+#: freedombox/modules/storage/templates/storage_raid_delete.html:69
+#: freedombox/modules/storage/templates/storage_raid_details.html:32
+#: freedombox/modules/storage/templates/storage_raid_device.html:63
+#: freedombox/modules/storage/templates/storage_raid_device.html:166
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:105
 msgid "Device"
 msgstr "यंत्र"
 
@@ -6128,7 +6155,7 @@ msgstr "डीएनएस सर्वर"
 
 #: freedombox/modules/networks/templates/connection_show.html:212
 #: freedombox/modules/networks/templates/connection_show.html:253
-#: freedombox/modules/storage/forms.py:132
+#: freedombox/modules/storage/forms.py:133
 msgid "Default"
 msgstr "डिफ़ॉल्ट"
 
@@ -6354,6 +6381,8 @@ msgstr "अपडेट"
 #: freedombox/modules/networks/templates/router_configuration_update.html:19
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:34
 #: freedombox/modules/sharing/templates/sharing_add_edit.html:24
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:51
+#: freedombox/modules/storage/templates/storage_raid_create.html:35
 #: freedombox/templates/form.html:22
 msgid "Submit"
 msgstr "जमा करें"
@@ -7895,13 +7924,13 @@ msgstr "एक्सआयन"
 msgid "FreedomBox OS disk"
 msgstr "फ्रीडमबोएक्स"
 
-#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:140
+#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:141
 #, fuzzy
 #| msgid "Add Share"
 msgid "Open Share"
 msgstr "शेयर जोड़ें"
 
-#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:138
+#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:139
 #, fuzzy
 #| msgid "Add Share"
 msgid "Group Share"
@@ -8102,10 +8131,13 @@ msgid "Sandbox Coverage"
 msgstr "ब्लॉक सेंडबोक्स"
 
 #: freedombox/modules/security/templates/security_report.html:58
+#: freedombox/modules/storage/templates/storage_raid_device.html:74
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:92
 msgid "N/A"
 msgstr ""
 
 #: freedombox/modules/security/templates/security_report.html:60
+#: freedombox/modules/storage/templates/storage_raid_details.html:41
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:49
 #, fuzzy
 #| msgid "yes"
@@ -8794,86 +8826,61 @@ msgid ""
 "media, expand the root partition etc."
 msgstr ""
 
-#: freedombox/modules/storage/__init__.py:227
-#, python-brace-format
-msgid "{disk_size:.1f} bytes"
-msgstr "{disk_size:.1f} बाइट्स"
-
 #: freedombox/modules/storage/__init__.py:231
-#, python-brace-format
-msgid "{disk_size:.1f} KiB"
-msgstr "{disk_size:.1f} किब"
-
-#: freedombox/modules/storage/__init__.py:235
-#, python-brace-format
-msgid "{disk_size:.1f} MiB"
-msgstr "{disk_size:.1f} मेब"
-
-#: freedombox/modules/storage/__init__.py:239
-#, python-brace-format
-msgid "{disk_size:.1f} GiB"
-msgstr "{disk_size:.1f} जिब"
-
-#: freedombox/modules/storage/__init__.py:242
-#, python-brace-format
-msgid "{disk_size:.1f} TiB"
-msgstr "{disk_size:.1f} टीब"
-
-#: freedombox/modules/storage/__init__.py:254
 msgid "The operation failed."
 msgstr "ऑपरेशन अनुत्तीर्ण हो गया."
 
-#: freedombox/modules/storage/__init__.py:256
+#: freedombox/modules/storage/__init__.py:233
 msgid "The operation was cancelled."
 msgstr "ऑपरेशन रद्द किया गया."
 
-#: freedombox/modules/storage/__init__.py:258
+#: freedombox/modules/storage/__init__.py:235
 msgid "The device is already unmounting."
 msgstr "यह डिवाइस पहले से अनमाउट किया जा रहा है."
 
-#: freedombox/modules/storage/__init__.py:260
+#: freedombox/modules/storage/__init__.py:237
 msgid "The operation is not supported due to missing driver/tool support."
 msgstr "यह ऑपरेशन अनुपलब्ध है क्यैकि ड्राइवर/उपकरण टूल समर्थित नहीं है."
 
-#: freedombox/modules/storage/__init__.py:263
+#: freedombox/modules/storage/__init__.py:240
 msgid "The operation timed out."
 msgstr "ऑपरेशन टाइम आउट हो गया."
 
-#: freedombox/modules/storage/__init__.py:265
+#: freedombox/modules/storage/__init__.py:242
 msgid "The operation would wake up a disk that is in a deep-sleep state."
 msgstr "यह ऑपरेशन गहरी नींद की स्थिति का डिस्क को जाग जाएगा."
 
-#: freedombox/modules/storage/__init__.py:268
+#: freedombox/modules/storage/__init__.py:245
 msgid "Attempting to unmount a device that is busy."
 msgstr "व्यस्त डिवाइस को अनमाउंट करने का प्रयास कर रहा है."
 
-#: freedombox/modules/storage/__init__.py:270
+#: freedombox/modules/storage/__init__.py:247
 msgid "The operation has already been cancelled."
 msgstr "ऑपरेशन पहले से रद्द किया गया."
 
-#: freedombox/modules/storage/__init__.py:272
-#: freedombox/modules/storage/__init__.py:274
-#: freedombox/modules/storage/__init__.py:276
+#: freedombox/modules/storage/__init__.py:249
+#: freedombox/modules/storage/__init__.py:251
+#: freedombox/modules/storage/__init__.py:253
 msgid "Not authorized to perform the requested operation."
 msgstr "अनुरोधित ऑपरेशन करने के लिए अधिकृत नहीं है."
 
-#: freedombox/modules/storage/__init__.py:278
+#: freedombox/modules/storage/__init__.py:255
 msgid "The device is already mounted."
 msgstr "यह डिवाइस पहले से माउंट किया गया."
 
-#: freedombox/modules/storage/__init__.py:280
+#: freedombox/modules/storage/__init__.py:257
 msgid "The device is not mounted."
 msgstr "यह डिवाइस नहीं माउंट किया गया."
 
-#: freedombox/modules/storage/__init__.py:282
+#: freedombox/modules/storage/__init__.py:259
 msgid "Not permitted to use the requested option."
 msgstr "अनुरोधित विकल्प का उपयोग करने की अनुमति नहीं है."
 
-#: freedombox/modules/storage/__init__.py:284
+#: freedombox/modules/storage/__init__.py:261
 msgid "The device is mounted by another user."
 msgstr "किसी और यूसर ने डिवाइस माउंट किया गया है."
 
-#: freedombox/modules/storage/__init__.py:314
+#: freedombox/modules/storage/__init__.py:291
 #, fuzzy, no-python-format, python-brace-format
 #| msgid ""
 #| "Warning: Low space on system partition ({percent_used}% used, "
@@ -8883,89 +8890,154 @@ msgstr ""
 "वार्निंग: सिस्टम पार्टीशन पर कम जगह ({percent_used}% उपयोग किया गया, "
 "{free_space} free)."
 
-#: freedombox/modules/storage/__init__.py:316
+#: freedombox/modules/storage/__init__.py:293
 msgid "Low disk space"
 msgstr ""
 
-#: freedombox/modules/storage/__init__.py:344
+#: freedombox/modules/storage/__init__.py:321
 msgid "Disk failure imminent"
 msgstr ""
 
-#: freedombox/modules/storage/__init__.py:346
+#: freedombox/modules/storage/__init__.py:323
 #, python-brace-format
 msgid ""
 "Disk {id} is reporting that it is likely to fail in the near future. Copy "
 "any data while you still can and replace the drive."
 msgstr ""
 
-#: freedombox/modules/storage/__init__.py:390
+#: freedombox/modules/storage/__init__.py:344
+msgid "Disk array (RAID) degraded"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:346
+msgid ""
+"A disk array is reporting that one or more of its members devices have "
+"degraded. Replace them immediately to avoid data loss."
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:383
+msgid "You can create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:385
+msgid ""
+"Disk arrays can tolerate failure of one or more disk drives without losing "
+"data. If you have two or more disk drives in addition to primary operation "
+"system drive, it is recommended that you create a disk array with them to "
+"store data. The following drives are available:"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:438
 #, no-python-format
 msgid ""
 "You cannot save configuration changes. Try rebooting the system. If the "
 "problem persists after a reboot, check the storage device for errors."
 msgstr ""
 
-#: freedombox/modules/storage/__init__.py:393
+#: freedombox/modules/storage/__init__.py:441
 #, fuzzy
 #| msgid "Filesystem"
 msgid "Read-only root filesystem"
 msgstr "फ़ाइलसिस्टम"
 
-#: freedombox/modules/storage/__init__.py:403
+#: freedombox/modules/storage/__init__.py:451
 #, fuzzy
 #| msgid "Power"
 msgid "Go to Power"
 msgstr "पावर"
 
-#: freedombox/modules/storage/__init__.py:447
+#: freedombox/modules/storage/__init__.py:495
 #: freedombox/modules/storage/tests/test_storage.py:406
 msgid "grub package is configured"
 msgstr ""
 
-#: freedombox/modules/storage/forms.py:63
+#: freedombox/modules/storage/forms.py:64
 #, fuzzy
 #| msgid "Invalid hostname"
 msgid "Invalid directory name."
 msgstr "अमान्य होस्टनाम"
 
-#: freedombox/modules/storage/forms.py:73
+#: freedombox/modules/storage/forms.py:74
 msgid "Directory does not exist."
 msgstr ""
 
-#: freedombox/modules/storage/forms.py:75
+#: freedombox/modules/storage/forms.py:76
 #, fuzzy
 #| msgid "Download directory"
 msgid "Path is not a directory."
 msgstr "डायरेक्टरी डाउनलोड करें"
 
-#: freedombox/modules/storage/forms.py:79
+#: freedombox/modules/storage/forms.py:80
 #, fuzzy
 #| msgid "The device is mounted by another user."
 msgid "Directory is not readable by the user."
 msgstr "किसी और यूसर ने डिवाइस माउंट किया गया है."
 
-#: freedombox/modules/storage/forms.py:82
+#: freedombox/modules/storage/forms.py:83
 msgid "Directory is not writable by the user."
 msgstr ""
 
-#: freedombox/modules/storage/forms.py:87
+#: freedombox/modules/storage/forms.py:88
 #, fuzzy
 #| msgid "Download directory"
 msgid "Directory"
 msgstr "डायरेक्टरी डाउनलोड करें"
 
-#: freedombox/modules/storage/forms.py:89
+#: freedombox/modules/storage/forms.py:90
 msgid "Subdirectory (optional)"
 msgstr ""
 
-#: freedombox/modules/storage/forms.py:136
+#: freedombox/modules/storage/forms.py:137
 #, fuzzy
 #| msgid "Shared"
 msgid "Share"
 msgstr "साझा किया गया"
 
-#: freedombox/modules/storage/forms.py:144
+#: freedombox/modules/storage/forms.py:145
 msgid "Other directory (specify below)"
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:164
+#, fuzzy
+#| msgid "Name of the share"
+msgid "Name of the disk array"
+msgstr "शेयर का नाम"
+
+#: freedombox/modules/storage/forms.py:166
+msgid "Must use English alphabets, numbers, dot, hyphen, or underscore."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:170
+msgid "Level"
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:171
+msgid "This decides how many devices may fail before data loss occurs."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:175
+#, fuzzy
+#| msgid "Name Services"
+msgid "Member devices"
+msgstr "नाम सरविस"
+
+#: freedombox/modules/storage/forms.py:176
+msgid "Select the devices to create disk array with."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:212
+#, python-brace-format
+msgid "At least {no_of_devices} devices are required for this level."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:223
+msgid ""
+"At least two of the devices are from the same disk drive. The disk array "
+"will not be able to tolerate that disk drive's failure."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:234
+msgid "Select the device to add to the disk array"
 msgstr ""
 
 #: freedombox/modules/storage/manifest.py:9
@@ -8997,6 +9069,8 @@ msgid "The following storage devices are in use:"
 msgstr "निम्नलिखित डिस्कस उपयोग में है:"
 
 #: freedombox/modules/storage/templates/storage.html:25
+#: freedombox/modules/storage/templates/storage_raid_delete.html:44
+#: freedombox/modules/storage/templates/storage_raid_device.html:141
 msgid "Label"
 msgstr "लेबल"
 
@@ -9025,11 +9099,68 @@ msgstr ""
 
 #: freedombox/modules/storage/templates/storage.html:90
 #: freedombox/modules/storage/templates/storage_expand.html:24
-#: freedombox/modules/storage/views.py:55
+#: freedombox/modules/storage/views.py:58
 msgid "Expand Root Partition"
 msgstr "रूट पारटिशन विस्तार करें"
 
-#: freedombox/modules/storage/templates/storage.html:96
+#: freedombox/modules/storage/templates/storage.html:94
+msgid "Disk Arrays (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:97
+msgid ""
+"Disk arrays allow combining multiple disk drives into a single storage "
+"device that can tolerate failure of one or more disk drives without losing "
+"data."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:106
+#: freedombox/modules/storage/templates/storage.html:109
+#, fuzzy
+#| msgid "Create User"
+msgid "Create a disk array"
+msgstr "यूसर बनाये"
+
+#: freedombox/modules/storage/templates/storage.html:114
+#, fuzzy
+#| msgid "No shares currently configured."
+msgid "No RAID devices configured."
+msgstr "वर्तमान में कोई शेयर कॉन्फ़िगर नहीं किया गया है."
+
+#: freedombox/modules/storage/templates/storage.html:121
+#: freedombox/modules/storage/templates/storage_raid_delete.html:48
+#: freedombox/modules/storage/templates/storage_raid_delete.html:71
+#: freedombox/modules/storage/templates/storage_raid_details.html:19
+#: freedombox/modules/storage/templates/storage_raid_device.html:61
+#: freedombox/modules/storage/templates/storage_raid_device.html:145
+#: freedombox/modules/storage/templates/storage_raid_device.html:169
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:101
+msgid "Size"
+msgstr "आकार"
+
+#: freedombox/modules/storage/templates/storage.html:122
+#: freedombox/modules/storage/templates/storage_raid_details.html:27
+msgid "RAID Level"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:123
+#, fuzzy
+#| msgid "Devices"
+msgid "No. of Devices"
+msgstr "डिवाइसेस"
+
+#: freedombox/modules/storage/templates/storage.html:141
+#: freedombox/modules/storage/templates/storage_raid_details.html:54
+msgid "Healthy"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:145
+#: freedombox/modules/storage/templates/storage_raid_details.html:58
+#, python-format
+msgid "%(no_of_devices)s devices degraded"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:160
 msgid ""
 "Advanced storage operations such as disk partitioning and RAID management "
 "are provided by the <a href=\"/_cockpit/storage\">Cockpit</a> app."
@@ -9045,29 +9176,552 @@ msgstr ""
 "आगे बढ़ने से पहले अपने डेटा का बैकअप करें. इस ऑपरेशन के बाद, %(expandable_root_size)s से "
 "अतिरिक्त खाली जगह आपके रूट पार्टीशन में उपलब्ध होगा."
 
-#: freedombox/modules/storage/views.py:67
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:12
+msgid "Add a New Member Device to Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:21
+msgid "All data on the added device will be permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:27
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:69
+msgid "Disk Array Details"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:35
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:76
+msgid "Show"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:43
+#, fuzzy
+#| msgid "Device"
+msgid "Device to Add"
+msgstr "यंत्र"
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:60
+#: freedombox/modules/storage/templates/storage_raid_create.html:44
+msgid ""
+"There are no disk devices available that can be used in a disk array. Ensure "
+"that intended devices are not mounted, part of other disk arrays, or under "
+"use in other ways."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:12
+msgid "Create a New Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:22
+msgid ""
+"All data stored on the selected devices and filesystems in them will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_creation_notification.html:25
+#, fuzzy
+#| msgid "Create User"
+msgid "Create disk array"
+msgstr "यूसर बनाये"
+
+#: freedombox/modules/storage/templates/storage_raid_degraded_notification.html:20
+msgid "View disk array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:11
+#, fuzzy, python-format
+#| msgid "Delete Archive %(name)s"
+msgid "Delete Disk Array (RAID): %(name)s?"
+msgstr "पुरालेख हटाईये %(name)s"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:23
+msgid ""
+"All data stored on the disk array and filesystems inside it will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:36
+#: freedombox/modules/storage/templates/storage_raid_device.html:133
+#, fuzzy
+#| msgid "Filesystem"
+msgid "Filesystem"
+msgstr "फ़ाइलसिस्टम"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:49
+#: freedombox/modules/storage/templates/storage_raid_details.html:20
+#: freedombox/modules/storage/templates/storage_raid_device.html:146
+msgid "bytes"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:52
+#: freedombox/modules/storage/templates/storage_raid_delete.html:72
+#: freedombox/modules/storage/templates/storage_raid_device.html:149
+#, fuzzy
+#| msgid "Mount Point"
+msgid "Mount points"
+msgstr "माउन्ट प्वाइंट"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:63
+msgid "Partitions to Delete"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:68
+#: freedombox/modules/storage/templates/storage_raid_device.html:165
+msgid "#"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:100
+#: freedombox/modules/storage/templates/storage_raid_device.html:191
+msgid "Unformatted Data"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:108
+msgid "Wipe All Data and Delete Disk Array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:15
+msgid "UUID"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:23
+msgid "No. of devices"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:38
+#, fuzzy
+#| msgid "Tor is running"
+msgid "Running"
+msgstr "टोर चल रहा है"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:43
+msgid "Stopped"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:68
+#, fuzzy
+#| msgid "Conversations"
+msgid "Operation"
+msgstr "बातचिट"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:72
+msgid "Redundancy is being recalculated after unclean shutdown or creation"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:74
+msgid "A spare device is being built to replace a failed/missing device"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:76
+msgid "A full check of redundancy in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:78
+msgid "A full check and repair is in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:82
+msgid "Operation progress"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:91
+#, fuzzy, python-format
+#| msgid "Delete site %(site)s"
+msgid "Speed: %(sync_rate)s"
+msgstr "साइट हटाएं %(site)s"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:96
+#, python-format
+msgid "%(time_remaining)s remaining"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:18
+#, python-format
+msgid "Disk Array (RAID): %(name)s"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:34
+#: freedombox/modules/storage/templates/storage_raid_device.html:35
+#, fuzzy
+#| msgid "Delete User"
+msgid "Delete disk array"
+msgstr "यूसर हटाइये"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:45
+#, fuzzy
+#| msgid "Devices"
+msgid "Member Devices"
+msgstr "डिवाइसेस"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:49
+#: freedombox/modules/storage/templates/storage_raid_device.html:52
+#, fuzzy
+#| msgid "Add Service"
+msgid "Add a member device"
+msgstr "सर्विस जोड़ें"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:59
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:87
+msgid "Slot #"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:62
+msgid "Read errors"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:84
+msgid "Remove this member from array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:95
+msgid "❗ This device has failed and must be replaced. Start by removing it."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:98
+msgid "This device is fully synchronized and operating normally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:100
+msgid "This device has been marked for use as a journal for other devices."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:102
+msgid ""
+"This device is unused. It will be used when one of the other devices fail."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:104
+msgid "An error has occurred and writes are not currently allowed."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:106
+msgid "Reading from this device is avoided, if possible."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:108
+msgid "An error has been seen on this device."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:110
+msgid "This device is a candidate to be replaced."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:112
+#, fuzzy
+#| msgid "The device is mounted by another user."
+msgid "This device is a replacement for another device."
+msgstr "किसी और यूसर ने डिवाइस माउंट किया गया है."
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:114
+msgid "Information about bad blocks on this device is stored externally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:116
+msgid "Retries for failures on this device will be attempted minimally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:160
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition Table"
+msgstr "पारटिशन एक्सपांसन"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:168
+#, fuzzy
+#| msgid "Start Setup"
+msgid "Starts at"
+msgstr "सटअप शुरु करें"
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:11
+msgid "Remove Member Device from Disk Array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:21
+msgid ""
+"This disk array does not provide redundancy. Removing a member device may "
+"result in permanent loss of all data on the array and render the disk array "
+"inoperable."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:36
+msgid ""
+"One or more members of this disk array are faulty. Removing additional "
+"member devices may result in permanent loss of all data on the array and "
+"render the disk array inoperable. Instead, consider replacing the faulty "
+"device first."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:46
+msgid "Note:"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:49
+msgid ""
+"After removing the member device, you may disconnect it and replace it with "
+"another disk drive of the same or higher capacity."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:55
+msgid ""
+"Turn off the machine before disconnecting the drive if your machine does not "
+"support \"hot-swapping\"."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:61
+msgid ""
+"Next, the new drive needs to be added as a member of the disk array. The "
+"disk array will reconstruct the data for the new device from the other "
+"devices. This operation usually takes a lot of time."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:83
+#, fuzzy
+#| msgid "More emails"
+msgid "Member Details"
+msgstr "अधिक ईमेल"
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:116
+#, fuzzy
+#| msgid "Remove Repository"
+msgid "Remove Member"
+msgstr "रिपॉज़िटरी हटाई गई"
+
+#: freedombox/modules/storage/udisks2.py:277
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition"
+msgstr "पारटिशन एक्सपांसन"
+
+#: freedombox/modules/storage/udisks2.py:283
+msgid "Drive"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:287
+#, python-brace-format
+msgid "(Serial: {drive_serial_number})"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:341
+#: freedombox/modules/storage/udisks2.py:345
+#, fuzzy
+#| msgid "External"
+msgid "Extended"
+msgstr "बाहरी"
+
+#: freedombox/modules/storage/udisks2.py:342
+msgid "NTFS"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:343
+#: freedombox/modules/storage/udisks2.py:344
+msgid "FAT32"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:346
+#: freedombox/modules/storage/udisks2.py:357
+msgid "Linux swap"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:347
+#: freedombox/modules/storage/udisks2.py:355
+msgid "Linux filesystem"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:348
+#: freedombox/modules/storage/udisks2.py:365
+msgid "Logical Volume Manager (LVM)"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:350
+#: freedombox/modules/storage/udisks2.py:367
+#: freedombox/modules/storage/udisks2.py:369
+msgid "Other"
+msgstr "अदर"
+
+#: freedombox/modules/storage/udisks2.py:359
+#: freedombox/modules/storage/udisks2.py:361
+msgid "Linux home"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:363
+#, fuzzy
+#| msgid "Encrypted"
+msgid "Linux encrypted"
+msgstr "कूट रूप दिया गया"
+
+#: freedombox/modules/storage/udisks2.py:435
+#, fuzzy
+#| msgid "Default"
+msgid "Faulty"
+msgstr "डिफ़ॉल्ट"
+
+#: freedombox/modules/storage/udisks2.py:436
+#, fuzzy
+#| msgid "Filesystem"
+msgid "In sync"
+msgstr "फ़ाइलसिस्टम"
+
+#: freedombox/modules/storage/udisks2.py:437
+msgid "Write mostly"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:439
+msgid "Spare"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:441
+#: freedombox/modules/storage/udisks2.py:556
+#: freedombox/modules/storage/udisks2.py:564
+#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
+msgid "Unknown"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:482
+#, fuzzy, python-brace-format
+#| msgid "No such device - {device_path}"
+msgid "{size} - {drive_id} - {device_path}"
+msgstr "ऐसा कोई डिवाइस नहीं - {device_path}"
+
+#: freedombox/modules/storage/udisks2.py:485
+#, python-brace-format
+msgid "{size} - Free space on {drive_id} - {device_path}"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "RAID 0"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "devices combined without redundancy"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "RAID 1"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "devices are redundant copies of each other"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+msgid "RAID 4"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+#: freedombox/modules/storage/udisks2.py:504
+#, fuzzy
+#| msgid "The operation failed."
+msgid "tolerates one device failure"
+msgstr "ऑपरेशन अनुत्तीर्ण हो गया."
+
+#: freedombox/modules/storage/udisks2.py:504
+msgid "RAID 5"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "RAID 6"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "tolerates two device failures"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:506
+msgid "RAID 10"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:507
+msgid "combination of devices that are redundant copies"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:70
 #, python-brace-format
 msgid "Error expanding partition: {exception}"
 msgstr "पार्टीशन का विस्तार करने में त्रुटि: {exception}"
 
-#: freedombox/modules/storage/views.py:70
+#: freedombox/modules/storage/views.py:73
 msgid "Partition expanded successfully."
 msgstr "पार्टीशन सफलतापूर्वक विस्तारित हुआ."
 
-#: freedombox/modules/storage/views.py:87
+#: freedombox/modules/storage/views.py:90
 #, python-brace-format
 msgid "{drive_vendor} {drive_model} can be safely unplugged."
 msgstr "{drive_vendor}{drive_model} को सुरक्षित रूप से अनप्लग किया जा सकता है."
 
-#: freedombox/modules/storage/views.py:91
+#: freedombox/modules/storage/views.py:94
 msgid "Device can be safely unplugged."
 msgstr "डिवाइस सुरक्षित रूप से अनप्लग किया जा सकता है."
 
-#: freedombox/modules/storage/views.py:93
+#: freedombox/modules/storage/views.py:96
 #, fuzzy
 #| msgid "Error ejecting device: {error_message}"
 msgid "Error ejecting device."
 msgstr "एेरर इजेक्टिग्न डिवाइस: {error_message}"
+
+#: freedombox/modules/storage/views.py:114
+#, python-brace-format
+msgid "Disk Array (RAID): {name}"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:135
+msgid "Create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:150
+msgid ""
+"Disk array created. It may take time to syncronize and will be in degraded "
+"state until then."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:158
+#, fuzzy, python-brace-format
+#| msgid "Could not create wiki: {error}"
+msgid "Could not create disk array: {error}"
+msgstr "विकी नहीं बना सकता है:{error}"
+
+#: freedombox/modules/storage/views.py:171
+msgid "Delete disk array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:182
+#, fuzzy
+#| msgid "Share deleted."
+msgid "Disk array deleted."
+msgstr "शेयर हटाया गया."
+
+#: freedombox/modules/storage/views.py:186
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {name}: {error}"
+msgid "Could not delete disk array: {error}"
+msgstr "{name} नहीं हटा गया है: {error}"
+
+#: freedombox/modules/storage/views.py:210
+#, fuzzy
+#| msgid "Add Service"
+msgid "Add member device"
+msgstr "सर्विस जोड़ें"
+
+#: freedombox/modules/storage/views.py:223
+msgid "Member device added to disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:227
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {title}: {error}"
+msgid "Could not add member device to disk array: {error}"
+msgstr "{title} नहीं हटा गया है: {error}"
+
+#: freedombox/modules/storage/views.py:254
+msgid "Remove member device"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:273
+msgid "Member device removed from disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:277
+#, python-brace-format
+msgid "Could not remove member device from disk array: {error}"
+msgstr ""
 
 #: freedombox/modules/syncthing/__init__.py:23
 msgid ""
@@ -9751,10 +10405,6 @@ msgstr "साइट हटाएं %(site)s"
 msgid "Next Stable Distribution:"
 msgstr "ऑटोमेटिक अपग्रेडस सक्षम किया गया"
 
-#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
-msgid "Unknown"
-msgstr ""
-
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:100
 #, python-format
 msgid "Likely release: %(date)s."
@@ -10019,7 +10669,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "शो पासवर्ड"
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:475
 #, fuzzy, python-brace-format
 #| msgid "Creating LDAP user failed."
 msgid "Creating LDAP user failed: {error}"
@@ -10088,12 +10738,18 @@ msgstr "समूह से यूसर को जोड़ने में व
 msgid "Changing LDAP user password failed."
 msgstr "एलडीएपी यूसर का पासवर्ड बदलना विफल रहा."
 
-#: freedombox/modules/users/forms.py:482
+#: freedombox/modules/users/forms.py:455
+#, fuzzy
+#| msgid "Administrator Account"
+msgid "Administrator account already exists"
+msgstr "व्यवस्थापक अकाउंट"
+
+#: freedombox/modules/users/forms.py:483
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "व्यवस्थापक समूह में नया यूसर जोड़ने में विफल. {error}"
 
-#: freedombox/modules/users/forms.py:505
+#: freedombox/modules/users/forms.py:506
 msgid "User account created, you are now logged in"
 msgstr "युसर अकाउंट बनाया, अब आप लॉगड इन हैं"
 
@@ -11613,6 +12269,111 @@ msgstr ""
 "सभी ऐप डेटा और कॉन्फ़िगरेशन हमेशा के लिए खो जाएंगे। ऐप को फिर से नए सिरे से इंस्टॉल किया "
 "जा सकता है।"
 
+#: freedombox/utils.py:210 freedombox/utils.py:236
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} bytes"
+msgid "{disk_size} bytes"
+msgstr "{disk_size:.1f} बाइट्स"
+
+#: freedombox/utils.py:214
+#, python-brace-format
+msgid "{disk_size:.1f} KiB"
+msgstr "{disk_size:.1f} किब"
+
+#: freedombox/utils.py:218
+#, python-brace-format
+msgid "{disk_size:.1f} MiB"
+msgstr "{disk_size:.1f} मेब"
+
+#: freedombox/utils.py:222
+#, python-brace-format
+msgid "{disk_size:.1f} GiB"
+msgstr "{disk_size:.1f} जिब"
+
+#: freedombox/utils.py:225
+#, python-brace-format
+msgid "{disk_size:.1f} TiB"
+msgstr "{disk_size:.1f} टीब"
+
+#: freedombox/utils.py:240
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{disk_size:.1f} KB"
+msgstr "{disk_size:.1f} किब"
+
+#: freedombox/utils.py:244
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{disk_size:.1f} MB"
+msgstr "{disk_size:.1f} मेब"
+
+#: freedombox/utils.py:248
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{disk_size:.1f} GB"
+msgstr "{disk_size:.1f} जिब"
+
+#: freedombox/utils.py:251
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{disk_size:.1f} TB"
+msgstr "{disk_size:.1f} टीब"
+
+#: freedombox/utils.py:259
+#, fuzzy
+#| msgid "Install"
+msgid "stalled"
+msgstr "इंस्टॉल करें"
+
+#: freedombox/utils.py:262
+#, python-brace-format
+msgid "{speed} bytes/s"
+msgstr ""
+
+#: freedombox/utils.py:266
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{speed:.1f} KiB/s"
+msgstr "{disk_size:.1f} किब"
+
+#: freedombox/utils.py:270
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{speed:.1f} MiB/s"
+msgstr "{disk_size:.1f} मेब"
+
+#: freedombox/utils.py:274
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{speed:.1f} GiB/s"
+msgstr "{disk_size:.1f} जिब"
+
+#: freedombox/utils.py:277
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{speed:.1f} TiB/s"
+msgstr "{disk_size:.1f} टीब"
+
+#: freedombox/utils.py:285
+#, python-brace-format
+msgid "{duration} sec"
+msgstr ""
+
+#: freedombox/utils.py:288
+#, python-brace-format
+msgid "{minutes} min {seconds} sec"
+msgstr ""
+
+#: freedombox/utils.py:293
+#, python-brace-format
+msgid "{hours} hr {minutes} min"
+msgstr ""
+
+#: freedombox/utils.py:297
+#, python-brace-format
+msgid "{days} days {hours} hr"
+msgstr ""
+
 #: freedombox/views.py:94
 msgid "Here"
 msgstr "यहाँ"
@@ -11629,9 +12390,6 @@ msgstr "{app_id} को अनइंस्टॉल करने से पह�
 #: freedombox/web_framework.py:126
 msgid "Gujarati"
 msgstr "गुजराती"
-
-#~ msgid "More emails"
-#~ msgstr "अधिक ईमेल"
 
 #~ msgid "Same mailbox"
 #~ msgstr "एक ही मेलबॉक्स"
@@ -12479,9 +13237,6 @@ msgstr "गुजराती"
 #~ msgid "OpenPGP Fingerprint"
 #~ msgstr "अोपनपिजीपि फिंगरप्रिंट"
 
-#~ msgid "Other"
-#~ msgstr "अदर"
-
 #, python-format
 #~ msgid "Show details for key %(fingerprint)s"
 #~ msgstr "चाबी का विवरण दिखाएं %(fingerprint)s"
@@ -13069,9 +13824,6 @@ msgstr "गुजराती"
 #~ msgid "Create a custom service"
 #~ msgstr "कोई कस्टम सर्विस बनाएं"
 
-#~ msgid "Add Service"
-#~ msgstr "सर्विस जोड़ें"
-
 #~ msgid "You don't have any Custom Services enabled"
 #~ msgstr "अाप कोई कस्टम सर्विसस सक्षम नहीं हैं"
 
@@ -13415,9 +14167,6 @@ msgstr "गुजराती"
 #~ msgid "There are no additional storage devices attached."
 #~ msgstr "कोई अतिरिक्त स्टोरेज डिवाइस अनुलग्न नहीं हैं."
 
-#~ msgid "Size"
-#~ msgstr "आकार"
-
 #~ msgid "SSH Keys"
 #~ msgstr "एसएसएच कीज़"
 
@@ -13473,9 +14222,6 @@ msgstr "गुजराती"
 #~ msgid "Automatic Upgrades"
 #~ msgstr "ऑटोमेटिक अपग्रेडस"
 
-#~ msgid "No such device - {device_path}"
-#~ msgstr "ऐसा कोई डिवाइस नहीं - {device_path}"
-
 #~ msgid "Path"
 #~ msgstr "पाथ"
 
@@ -13500,9 +14246,6 @@ msgstr "गुजराती"
 #~ "drives."
 #~ msgstr ""
 #~ "युडिसकि फ्लैश ड्राइव के जैसे रिमूवेबल मीडिया ऑटोमेटिकलि माउंट करने के लिये अनुमति देता है."
-
-#~ msgid "Devices"
-#~ msgstr "डिवाइसेस"
 
 #~ msgid "Exported filename"
 #~ msgstr "एक्सपोर्टेड फ़ाइल नाम"

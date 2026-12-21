@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 01:31+0000\n"
+"POT-Creation-Date: 2026-12-21 15:38+0000\n"
 "PO-Revision-Date: 2026-12-21 15:21+0000\n"
 "Last-Translator: Tauqeer Ahmad "
 "<tauqeerkhansurani65@users.noreply.hosted.weblate.org>\n"
@@ -248,7 +248,7 @@ msgstr "بیک اپ شیڈول فعال کرو"
 #: freedombox/modules/backups/__init__.py:254
 #: freedombox/modules/backups/__init__.py:301
 #: freedombox/modules/privacy/__init__.py:84
-#: freedombox/modules/storage/__init__.py:326
+#: freedombox/modules/storage/__init__.py:303
 #: freedombox/modules/upgrades/__init__.py:152
 #, python-brace-format
 msgid "Go to {app_name}"
@@ -354,6 +354,10 @@ msgstr "مخزن"
 #: freedombox/modules/networks/templates/connection_show.html:76
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
+#: freedombox/modules/storage/templates/storage.html:120
+#: freedombox/modules/storage/templates/storage_raid_details.html:11
+#: freedombox/modules/storage/templates/storage_raid_device.html:60
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:97
 #: freedombox/modules/users/templates/users_passkeys.html:92
 #: freedombox/modules/wireguard/forms.py:70
 #: freedombox/modules/wireguard/templates/wireguard.html:29
@@ -387,8 +391,8 @@ msgid ""
 "{box_name}. It must have a .tar.gz extension."
 msgstr ""
 "لوکل کمپیوٹر کنوں اپ لوڈ کرݨ کیتے بیک اپ فائل چݨو۔ ایہ او فائل ہووݨی چاہیدی "
-"اے جیہڑی پہلے {box_name} کنوں ڈاؤن لوڈ کیتی ڳئی ہووے۔ اوندی ایکسٹینشن "
-".tar.gz ہووݨی چاہیدی اے۔"
+"اے جیہڑی پہلے {box_name} کنوں ڈاؤن لوڈ کیتی ڳئی ہووے۔ اوندی "
+"ایکسٹینشن .tar.gz ہووݨی چاہیدی اے۔"
 
 #: freedombox/modules/backups/forms.py:154
 msgid "Repository path format incorrect."
@@ -458,7 +462,8 @@ msgstr "SSH ریپوزٹری پاتھ"
 msgid ""
 "Path of a new or existing repository. Example: <i>user@host:~/path/to/repo/</"
 "i>"
-msgstr "نویں یا موجودہ ریپوزٹری دا پاتھ۔ مثال: <i>user@host:~/path/to/repo/</i>"
+msgstr ""
+"نویں یا موجودہ ریپوزٹری دا پاتھ۔ مثال: <i>user@host:~/path/to/repo/</i>"
 
 #: freedombox/modules/backups/forms.py:255
 msgid "SSH Authentication Type"
@@ -499,7 +504,7 @@ msgstr "تصدیق شدہ SSH پبلک چابی چݨو"
 #: freedombox/modules/backups/manifest.py:14
 #: freedombox/modules/backups/templates/backups_repository.html:92
 #: freedombox/modules/backups/templates/backups_restore.html:27
-#: freedombox/modules/backups/views.py:252
+#: freedombox/modules/backups/views.py:253
 #: freedombox/modules/snapshot/manifest.py:14
 #: freedombox/templates/toolbar.html:52 freedombox/templates/toolbar.html:53
 msgid "Restore"
@@ -588,7 +593,7 @@ msgid "{box_name} storage"
 msgstr "{box_name} اسٹوریج"
 
 #: freedombox/modules/backups/templates/backups.html:18
-#: freedombox/modules/backups/views.py:138
+#: freedombox/modules/backups/views.py:139
 msgid "Create a new backup"
 msgstr "نواں بیک اپ بݨاو"
 
@@ -658,6 +663,13 @@ msgstr ""
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:17
 #: freedombox/modules/power/templates/power_busy_warning.html:12
 #: freedombox/modules/snapshot/templates/snapshot_not_supported.html:14
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:18
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:57
+#: freedombox/modules/storage/templates/storage_raid_create.html:18
+#: freedombox/modules/storage/templates/storage_raid_create.html:41
+#: freedombox/modules/storage/templates/storage_raid_delete.html:19
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:17
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:32
 #: freedombox/modules/upgrades/templates/backports-firstboot.html:36
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade-confirm.html:18
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:46
@@ -676,8 +688,8 @@ msgid ""
 "To restore a backup on a new %(box_name)s you need the SSH credentials and, "
 "if chosen, the encryption passphrase."
 msgstr ""
-"ایں ریپوزٹری دیاں سنداں تہاڈے %(box_name)s تے رکھیان ویندیاں ہن۔<br>نویں %"
-"(box_name)s تے بیک اپ بحال کرݨ کیتے تہاکوں SSH سنداں تے، جے چݨیا ہووے تاں، "
+"ایں ریپوزٹری دیاں سنداں تہاڈے %(box_name)s تے رکھیان ویندیاں ہن۔<br>نویں "
+"%(box_name)s تے بیک اپ بحال کرݨ کیتے تہاکوں SSH سنداں تے، جے چݨیا ہووے تاں، "
 "انکرپشن پاس فریز دی لوڑ پوسی۔"
 
 #: freedombox/modules/backups/templates/backups_add_remote_repository.html:145
@@ -810,109 +822,109 @@ msgstr ""
 msgid "Verify Host"
 msgstr "ہوسٹ دی تصدیق کرو"
 
-#: freedombox/modules/backups/views.py:44
+#: freedombox/modules/backups/views.py:45
 msgid "SSH host public key could not be verified."
 msgstr "SSH ہوسٹ پبلک چابی دی تصدیق کائنی تھی سڳی۔"
 
-#: freedombox/modules/backups/views.py:47
+#: freedombox/modules/backups/views.py:48
 msgid "Authentication to remote server failed."
 msgstr "ریموٹ سرور نال تصدیق ناکام تھی ڳئی۔"
 
-#: freedombox/modules/backups/views.py:50
+#: freedombox/modules/backups/views.py:51
 msgid "Error establishing connection to server: {} {} {}"
 msgstr "دی اے۔ ہر ݙینہہ مقررہ گھنٹے تے شروع تھیندا اے۔"
 
-#: freedombox/modules/backups/views.py:82
+#: freedombox/modules/backups/views.py:83
 msgid "Backup schedule updated."
 msgstr "بیک اپ شیڈول اپ ڈیٹ تھی ڳیا۔"
 
-#: freedombox/modules/backups/views.py:101
+#: freedombox/modules/backups/views.py:102
 msgid "Schedule Backups"
 msgstr "بیک اپ شیڈول کرو"
 
-#: freedombox/modules/backups/views.py:162
+#: freedombox/modules/backups/views.py:163
 msgid "Archive created."
 msgstr "آرکائیو بݨ ڳیا۔"
 
-#: freedombox/modules/backups/views.py:174
+#: freedombox/modules/backups/views.py:175
 msgid "Delete Archive"
 msgstr "آرکائیو مٹاو"
 
-#: freedombox/modules/backups/views.py:187
+#: freedombox/modules/backups/views.py:188
 msgid "Archive deleted."
 msgstr "آرکائیو مٹ ڳیا۔"
 
-#: freedombox/modules/backups/views.py:201
+#: freedombox/modules/backups/views.py:202
 msgid "Upload and restore a backup"
 msgstr "بیک اپ اپ لوڈ کر تے بحال کرو"
 
-#: freedombox/modules/backups/views.py:230
+#: freedombox/modules/backups/views.py:231
 msgid "Upload successful."
 msgstr "اپ لوڈ کامیاب تھی ڳیا۔"
 
-#: freedombox/modules/backups/views.py:268
+#: freedombox/modules/backups/views.py:269
 msgid "No backup file found."
 msgstr "کوئی بیک اپ فائل کائنی لبھی۔"
 
-#: freedombox/modules/backups/views.py:276
+#: freedombox/modules/backups/views.py:277
 msgid "Restore from uploaded file"
 msgstr "اپ لوڈ کیتی فائل کنوں بحال کرو"
 
-#: freedombox/modules/backups/views.py:290
-#: freedombox/modules/backups/views.py:311
+#: freedombox/modules/backups/views.py:291
+#: freedombox/modules/backups/views.py:312
 msgid "Restored files from backup."
 msgstr "بیک اپ کنوں فائلاں بحال تھی ڳئیاں۔"
 
-#: freedombox/modules/backups/views.py:341
+#: freedombox/modules/backups/views.py:342
 msgid "No additional disks available to add a repository."
 msgstr "ریپوزٹری شامل کرݨ کیتے کوئی ودھیک ڈسک دستیاب کائنی۔"
 
-#: freedombox/modules/backups/views.py:349
+#: freedombox/modules/backups/views.py:350
 msgid "Create backup repository"
 msgstr "بیک اپ ریپوزٹری بݨاو"
 
-#: freedombox/modules/backups/views.py:364
+#: freedombox/modules/backups/views.py:365
 msgid "Added new repository."
 msgstr "نویں ریپوزٹری شامل تھی ڳئی۔"
 
-#: freedombox/modules/backups/views.py:386
+#: freedombox/modules/backups/views.py:387
 msgid "Create remote backup repository"
 msgstr "ریموٹ بیک اپ ریپوزٹری بݨاو"
 
-#: freedombox/modules/backups/views.py:412
+#: freedombox/modules/backups/views.py:413
 msgid "Added new remote SSH repository."
 msgstr "نویں ریموٹ SSH ریپوزٹری شامل تھی ڳئی۔"
 
-#: freedombox/modules/backups/views.py:434
+#: freedombox/modules/backups/views.py:435
 msgid "Verify SSH hostkey"
 msgstr "SSH ہوسٹ چابی دی تصدیق کرو"
 
-#: freedombox/modules/backups/views.py:468
+#: freedombox/modules/backups/views.py:469
 msgid "SSH host already verified."
 msgstr "SSH ہوسٹ پہلے کنوں تصدیق شدہ اے۔"
 
-#: freedombox/modules/backups/views.py:475
+#: freedombox/modules/backups/views.py:476
 msgid "SSH host verified."
 msgstr "SSH ہوسٹ تصدیق شدہ اے۔"
 
-#: freedombox/modules/backups/views.py:490
+#: freedombox/modules/backups/views.py:491
 msgid "Repository removed."
 msgstr "ریپوزٹری ہٹا ݙتی ڳئی۔"
 
-#: freedombox/modules/backups/views.py:504
+#: freedombox/modules/backups/views.py:505
 msgid "Remove Repository"
 msgstr "دی اے۔ ہر اتوار مقررہ گھنٹے تے شروع تھیندا اے۔"
 
-#: freedombox/modules/backups/views.py:514
+#: freedombox/modules/backups/views.py:515
 msgid "Repository removed. Backups were not deleted."
 msgstr "ریپوزٹری ہٹا ݙتی ڳئی۔ بیک اپ کائنی مٹائے ڳئے۔"
 
-#: freedombox/modules/backups/views.py:525
+#: freedombox/modules/backups/views.py:526
 msgid "Unmounting failed!"
 msgstr "ان ماؤنٹ ناکام تھی ڳیا!"
 
-#: freedombox/modules/backups/views.py:542
-#: freedombox/modules/backups/views.py:546
+#: freedombox/modules/backups/views.py:543
+#: freedombox/modules/backups/views.py:547
 msgid "Mounting failed"
 msgstr "ماؤنٹ ناکام تھی ڳیا"
 
@@ -1181,6 +1193,10 @@ msgstr "سروس ݙیوݨ آلیاں ڈومیناں"
 #: freedombox/modules/networks/templates/connection_show.html:96
 #: freedombox/modules/samba/templates/samba.html:65
 #: freedombox/modules/storage/templates/storage.html:27
+#: freedombox/modules/storage/templates/storage_raid_delete.html:40
+#: freedombox/modules/storage/templates/storage_raid_delete.html:70
+#: freedombox/modules/storage/templates/storage_raid_device.html:137
+#: freedombox/modules/storage/templates/storage_raid_device.html:167
 msgid "Type"
 msgstr "قسم"
 
@@ -1230,8 +1246,8 @@ msgid ""
 "devices."
 msgstr ""
 "calibre سرور تہاڈے ای بک ذخیرے تئیں آن لائن رسائی ݙیندا اے۔ تساں اپݨیاں ای "
-"بکاں اپݨے {box_name} تے رکھ سڳدے او، انہاں کوں آن لائن یا اپݨے کہیں وی ڈیوائس "
-"کنوں پڑھ سڳدے او۔"
+"بکاں اپݨے {box_name} تے رکھ سڳدے او، انہاں کوں آن لائن یا اپݨے کہیں وی "
+"ڈیوائس کنوں پڑھ سڳدے او۔"
 
 #: freedombox/modules/calibre/__init__.py:27
 msgid ""
@@ -1242,10 +1258,10 @@ msgid ""
 "highlighted text. Content distribution using OPDS is currently not supported."
 msgstr ""
 "تساں اپݨیاں ای بکاں منظم کر سڳدے او، انہاں دا میٹا ڈیٹا کڈھ تے بدل سڳدے او، "
-"تے جدید تلاش کر سڳدے او۔ calibre کہیں وی ڈیوائس تے پڑھݨ کیتے ای بکاں تیار کرݨ "
-"واسطے ٻہوں سارے فارمیٹاں وچ درآمد، برآمد یا تبدیل کر سڳدا اے۔ ایہ آن لائن ویب "
-"ریڈر وی ݙیندا اے۔ ایہ تہاڈی آخری پڑھی جاہ، بک مارک تے نمایاں متن یاد رکھیندا "
-"اے۔ OPDS نال مواد دی ونڈ ہنڑ معاون کائنی۔"
+"تے جدید تلاش کر سڳدے او۔ calibre کہیں وی ڈیوائس تے پڑھݨ کیتے ای بکاں تیار "
+"کرݨ واسطے ٻہوں سارے فارمیٹاں وچ درآمد، برآمد یا تبدیل کر سڳدا اے۔ ایہ آن "
+"لائن ویب ریڈر وی ݙیندا اے۔ ایہ تہاڈی آخری پڑھی جاہ، بک مارک تے نمایاں متن "
+"یاد رکھیندا اے۔ OPDS نال مواد دی ونڈ ہنڑ معاون کائنی۔"
 
 #: freedombox/modules/calibre/__init__.py:33
 msgid ""
@@ -1301,8 +1317,8 @@ msgid ""
 "Delete this library permanently? All stored e-books and saved data will be "
 "lost."
 msgstr ""
-"ایہ لائبریری ہمیشہ کیتے مٹا ݙیو؟ ساریاں رکھیان ای بکاں تے محفوظ ڈیٹا ضائع تھی "
-"ویسی۔"
+"ایہ لائبریری ہمیشہ کیتے مٹا ݙیو؟ ساریاں رکھیان ای بکاں تے محفوظ ڈیٹا ضائع "
+"تھی ویسی۔"
 
 #: freedombox/modules/calibre/templates/calibre-delete-library.html:27
 #: freedombox/modules/gitweb/templates/gitweb_delete.html:27
@@ -1407,9 +1423,11 @@ msgstr "ویب ٹرمینل"
 
 #: freedombox/modules/cockpit/manifest.py:25
 #: freedombox/modules/storage/__init__.py:47
-#: freedombox/modules/storage/__init__.py:319
+#: freedombox/modules/storage/__init__.py:296
+#: freedombox/modules/storage/__init__.py:327
 #: freedombox/modules/storage/__init__.py:350
-#: freedombox/modules/storage/__init__.py:396
+#: freedombox/modules/storage/__init__.py:394
+#: freedombox/modules/storage/__init__.py:444
 msgid "Storage"
 msgstr "اسٹوریج"
 
@@ -1715,6 +1733,7 @@ msgstr ""
 
 #: freedombox/modules/diagnostics/__init__.py:61
 #: freedombox/modules/diagnostics/__init__.py:256
+#: freedombox/modules/diagnostics/__init__.py:334
 msgid "Diagnostics"
 msgstr "تشخیص"
 
@@ -1754,8 +1773,8 @@ msgstr "GiB"
 #: freedombox/modules/diagnostics/__init__.py:234
 msgid "You should disable some apps to reduce memory usage."
 msgstr ""
-"میموری دا ورتارا گھٹاوݨ کیتے تہاکوں کجھ ایپاں غیر فعال کر ݙیوݨیاں چاہیدیاں ہن"
-"۔"
+"میموری دا ورتارا گھٹاوݨ کیتے تہاکوں کجھ ایپاں غیر فعال کر ݙیوݨیاں چاہیدیاں "
+"ہن۔"
 
 #: freedombox/modules/diagnostics/__init__.py:239
 msgid "You should not install any new apps on this system."
@@ -1787,7 +1806,7 @@ msgstr "معمول دیاں جانچاں وچ {issue_count} مسئلے لبھے�
 msgid "Diagnostics results"
 msgstr "تشخیص دے نتیجے"
 
-#: freedombox/modules/diagnostics/__init__.py:336
+#: freedombox/modules/diagnostics/__init__.py:340
 msgid "Go to diagnostics results"
 msgstr "تشخیص دے نتیجیاں تے ون٘ڄو"
 
@@ -1919,9 +1938,9 @@ msgid ""
 "24h), it may be hard for others to find you on the Internet. This will "
 "prevent others from finding services which are provided by this {box_name}."
 msgstr ""
-"جے تہاڈا انٹرنیٹ فراہم کرݨ آلا ویلے ویلے تے تہاڈا IP ایڈریس بدل ݙیندا اے (مثلاً "
-"ہر 24 گھنٹے)، تاں ٻیاں کیتے تہاکوں انٹرنیٹ تے لبھݨ اوکھا تھی سڳدا اے۔ ایہ "
-"ٻیاں کوں ایں {box_name} دیاں ݙتیاں سروساں لبھݨ کنوں روک ݙیسی۔"
+"جے تہاڈا انٹرنیٹ فراہم کرݨ آلا ویلے ویلے تے تہاڈا IP ایڈریس بدل ݙیندا اے "
+"(مثلاً ہر 24 گھنٹے)، تاں ٻیاں کیتے تہاکوں انٹرنیٹ تے لبھݨ اوکھا تھی سڳدا اے۔ "
+"ایہ ٻیاں کوں ایں {box_name} دیاں ݙتیاں سروساں لبھݨ کنوں روک ݙیسی۔"
 
 #: freedombox/modules/dynamicdns/__init__.py:33
 msgid ""
@@ -1950,17 +1969,18 @@ msgid ""
 msgstr ""
 "جے تساں مفت متحرک DNS اکاؤنٹ لبھدے پئے او تاں تہاکوں <a href=\"https://"
 "ddns.freedombox.org\" target=\"_blank\">ddns.freedombox.org</a> تے مفت "
-"GnuDIP سروس مل سڳدی اے۔ ایں سروس نال تہاکوں لامحدود ذیلی ڈومیناں وی ملدیاں ہن "
-"(اکاؤنٹ سیٹنگ وچ وائلڈ کارڈ آپشن فعال کرݨ نال)۔ ذیلی ڈومین ورتݨ کیتے اونکوں "
-"Names ایپ وچ جامد ڈومین دے طور تے شامل کرو۔"
+"GnuDIP سروس مل سڳدی اے۔ ایں سروس نال تہاکوں لامحدود ذیلی ڈومیناں وی ملدیاں "
+"ہن (اکاؤنٹ سیٹنگ وچ وائلڈ کارڈ آپشن فعال کرݨ نال)۔ ذیلی ڈومین ورتݨ کیتے "
+"اونکوں Names ایپ وچ جامد ڈومین دے طور تے شامل کرو۔"
 
 #: freedombox/modules/dynamicdns/__init__.py:47
 msgid ""
 "Alternatively, you may find a free update URL based service at <a "
 "href='http://freedns.afraid.org/' target='_blank'>freedns.afraid.org</a>."
 msgstr ""
-"ٻئی صورت وچ، تہاکوں <a href=\"http://freedns.afraid.org/\" target=\"_blank\">"
-"freedns.afraid.org</a> تے مفت اپ ڈیٹ URL تے مبنی سروس مل سڳدی اے۔"
+"ٻئی صورت وچ، تہاکوں <a href=\"http://freedns.afraid.org/\" "
+"target=\"_blank\">freedns.afraid.org</a> تے مفت اپ ڈیٹ URL تے مبنی سروس مل "
+"سڳدی اے۔"
 
 #: freedombox/modules/dynamicdns/__init__.py:50
 msgid ""
@@ -1985,8 +2005,8 @@ msgid ""
 "providers."
 msgstr ""
 "متغیر &lt;User&gt;، &lt;Pass&gt;، &lt;Ip&gt;، &lt;Domain&gt; URL وچ ورتے ون٘ڄ "
-"سڳدن۔ مثال دے طور تے https://example.com/"
-"update?user=&lt;User&gt;&amp;pass=&lt;Pass&gt;&amp;domain=&lt;Domain&gt;&amp;ip=&lt;Ip&gt;"
+"سڳدن۔ مثال دے طور تے https://example.com/update?"
+"user=&lt;User&gt;&amp;pass=&lt;Pass&gt;&amp;domain=&lt;Domain&gt;&amp;ip=&lt;Ip&gt;"
 
 #: freedombox/modules/dynamicdns/forms.py:24
 msgid ""
@@ -1995,7 +2015,8 @@ msgid ""
 "you may use the update URL of your provider."
 msgstr ""
 "مہربانی کر تے اپݨے فراہم کرݨ آلے دے مطابق اپ ڈیٹ پروٹوکول چݨو۔ جے تہاڈا "
-"فراہم کرݨ آلا GnuDIP پروٹوکول دی سہولت کائنی ݙیندا تاں \"ٻیا اپ ڈیٹ URL\" چݨو۔"
+"فراہم کرݨ آلا GnuDIP پروٹوکول دی سہولت کائنی ݙیندا تاں \"ٻیا اپ ڈیٹ URL\" "
+"چݨو۔"
 
 #: freedombox/modules/dynamicdns/forms.py:29
 msgid ""
@@ -2013,7 +2034,8 @@ msgstr ""
 
 #: freedombox/modules/dynamicdns/forms.py:36
 msgid "Use this option if your provider uses self signed certificates."
-msgstr "ایہ آپشن ورتو جے تہاڈا فراہم کرݨ آلا خود دستخط شدہ سرٹیفکیٹ ورتیندا اے۔"
+msgstr ""
+"ایہ آپشن ورتو جے تہاڈا فراہم کرݨ آلا خود دستخط شدہ سرٹیفکیٹ ورتیندا اے۔"
 
 #: freedombox/modules/dynamicdns/forms.py:39
 msgid ""
@@ -2025,7 +2047,8 @@ msgstr ""
 
 #: freedombox/modules/dynamicdns/forms.py:42
 msgid "Leave this field empty if you want to keep your current password."
-msgstr "جے تساں اپݨا ہنڑ آلا پاس ورڈ رکھݨ چاہندے او تاں ایہ خانہ خالی چھوڑ ݙیو۔"
+msgstr ""
+"جے تساں اپݨا ہنڑ آلا پاس ورڈ رکھݨ چاہندے او تاں ایہ خانہ خالی چھوڑ ݙیو۔"
 
 #: freedombox/modules/dynamicdns/forms.py:45
 msgid "The username that was used when the account was created."
@@ -2166,6 +2189,7 @@ msgstr "IP ایڈریس"
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:30
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:27
 #: freedombox/modules/storage/templates/storage.html:29
+#: freedombox/modules/storage/templates/storage_raid_device.html:64
 #: freedombox/modules/users/templates/users_passkeys.html:96
 msgid "Actions"
 msgstr "کارروائیاں"
@@ -2260,8 +2284,8 @@ msgid ""
 "ejabberd needs a STUN/TURN server for audio/video calls. Install the <a "
 "href={coturn_url}>Coturn</a> app or configure an external server."
 msgstr ""
-"ejabberd کوں آڈیو/ویڈیو کالاں کیتے STUN/TURN سرور دی لوڑ اے۔ <a href=\""
-"{coturn_url}\">Coturn</a> ایپ انسٹال کرو یا ٻاہرلا سرور ترتیب ݙیو۔"
+"ejabberd کوں آڈیو/ویڈیو کالاں کیتے STUN/TURN سرور دی لوڑ اے۔ <a "
+"href=\"{coturn_url}\">Coturn</a> ایپ انسٹال کرو یا ٻاہرلا سرور ترتیب ݙیو۔"
 
 #: freedombox/modules/ejabberd/__init__.py:61
 msgid "ejabberd"
@@ -2277,8 +2301,8 @@ msgid ""
 "domain, and migrating users to a new domain name is not yet implemented."
 msgstr ""
 "ejabberd دے ورتݨ آلیاں ڈومیناں۔ نوٹ کرو جو ورتݨ آلیاں دے اکاؤنٹ ہر ڈومین "
-"کیتے وکھ ہن، تے ورتݨ آلیاں کوں نویں ڈومین ناں تے گھن ون٘ڄݨ ہالی لاگو کائنی تھیا"
-"۔"
+"کیتے وکھ ہن، تے ورتݨ آلیاں کوں نویں ڈومین ناں تے گھن ون٘ڄݨ ہالی لاگو کائنی "
+"تھیا۔"
 
 #: freedombox/modules/ejabberd/forms.py:27
 msgid "Enable Message Archive Management"
@@ -2293,8 +2317,8 @@ msgid ""
 "the histories are stored as plain text or encrypted."
 msgstr ""
 "جے فعال ہووے تاں تہاڈا {box_name} چیٹ پیغاماں دی تاریخ رکھسی۔ ایندے نال کئی "
-"کلائنٹاں وچ ڳالھ مہاڑ ہم آہنگ تھی سڳدی اے، جیویں موبائل کلائنٹ تے ویب کلائنٹ۔ "
-"رازداری وچ کمی کوں دھیان وچ رکھو۔"
+"کلائنٹاں وچ ڳالھ مہاڑ ہم آہنگ تھی سڳدی اے، جیویں موبائل کلائنٹ تے ویب "
+"کلائنٹ۔ رازداری وچ کمی کوں دھیان وچ رکھو۔"
 
 #: freedombox/modules/ejabberd/forms.py:36
 #: freedombox/modules/matrixsynapse/forms.py:38
@@ -2397,6 +2421,8 @@ msgstr "XMPP"
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse.html:17
 #: freedombox/modules/networks/templates/connection_show.html:259
 #: freedombox/modules/samba/templates/samba.html:67
+#: freedombox/modules/storage/templates/storage.html:124
+#: freedombox/modules/storage/templates/storage_raid_details.html:50
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
@@ -2421,8 +2447,8 @@ msgid ""
 "Your XMPP server domain is not set. You can setup your domain on the system "
 "<a href=\"%(names_url)s\">Name Services</a> page."
 msgstr ""
-"تہاڈا XMPP سرور ڈومین سیٹ کائنی اے۔ تساں اپݨا ڈومین سسٹم دے <a href=\"%"
-"(names_url)s\">نام سروساں</a> صفحے تے سیٹ کر سڳدے او۔"
+"تہاڈا XMPP سرور ڈومین سیٹ کائنی اے۔ تساں اپݨا ڈومین سسٹم دے <a "
+"href=\"%(names_url)s\">نام سروساں</a> صفحے تے سیٹ کر سڳدے او۔"
 
 #: freedombox/modules/email/__init__.py:26
 msgid ""
@@ -2455,11 +2481,11 @@ msgid ""
 "address. Necessary aliases such as \"postmaster\" are automatically created "
 "pointing to the first admin user."
 msgstr ""
-"{box_name} تے ہر ورتݨ آلے کوں user@mydomain.example جہا ای میل ایڈریس ملدا اے"
-"۔ اوہ user+foo@mydomain.example جہے سارے ایڈریساں کنوں وی میل وصول کریسن۔ "
+"{box_name} تے ہر ورتݨ آلے کوں user@mydomain.example جہا ای میل ایڈریس ملدا "
+"اے۔ اوہ user+foo@mydomain.example جہے سارے ایڈریساں کنوں وی میل وصول کریسن۔ "
 "اوہ اپݨے ای میل ایڈریس وچ متبادل ناں وی شامل کر سڳدن۔ \"postmaster\" جہے "
-"ضروری متبادل ناں خودکار طور تے پہلے ایڈمن ورتݨ آلے ول اشارہ کر تے بݨائے ویندن"
-"۔"
+"ضروری متبادل ناں خودکار طور تے پہلے ایڈمن ورتݨ آلے ول اشارہ کر تے بݨائے "
+"ویندن۔"
 
 #: freedombox/modules/email/__init__.py:41
 msgid ""
@@ -2473,7 +2499,8 @@ msgstr ""
 msgid ""
 "During installation, any other email servers in the system will be "
 "uninstalled."
-msgstr "انسٹالیشن دے دوران، سسٹم وچ ٻئے سارے ای میل سرور ان انسٹال کر ݙتے ویسن۔"
+msgstr ""
+"انسٹالیشن دے دوران، سسٹم وچ ٻئے سارے ای میل سرور ان انسٹال کر ݙتے ویسن۔"
 
 #: freedombox/modules/email/__init__.py:63
 msgid "Postfix/Dovecot"
@@ -2645,20 +2672,20 @@ msgid ""
 msgstr ""
 "جے تہاݙا %(box_name)s کلاؤڈ سروس انفراسٹرکچر تے چلدا اے تاں تہاکوں <a "
 "href=\"https://en.wikipedia.org/wiki/Reverse_DNS_lookup\">الٹ DNS لوک اپ</a> "
-"ترتیب ݙیوݨا چاہیدا اے۔ ایہ ضروری کائنی، پر ایہ ای میل پڄݨ دی صلاحیت ٻہوں بہتر "
-"کر ݙیندا اے۔ الٹ DNS اوں جاہ ترتیب کائنی ݙتا ویندا جتھاں تہاݙا باقاعدہ DNS اے"
-"۔ تہاکوں اونکوں اپݨے VPS/ISP دیاں سیٹنگاں وچ ڳولݨا چاہیدا اے۔ کجھ فراہم کرݨ "
-"والے IP پتہ والا حصہ تہاݙے کیتے پہلے توں ترتیب ݙے ݙیندے ہن تے تہاکوں صرف "
-"ڈومین والا حصہ مقرر کرݨا ہوندے۔ تہاݙے ڈومیناں وچوں صرف ہک دا الٹ DNS لوک اپ "
-"ترتیب ݙتا ون٘ڄ سڳدے، الا ایہ جو تہاݙے کول کئی عوامی IP پتے ہوون۔"
+"ترتیب ݙیوݨا چاہیدا اے۔ ایہ ضروری کائنی، پر ایہ ای میل پڄݨ دی صلاحیت ٻہوں "
+"بہتر کر ݙیندا اے۔ الٹ DNS اوں جاہ ترتیب کائنی ݙتا ویندا جتھاں تہاݙا باقاعدہ "
+"DNS اے۔ تہاکوں اونکوں اپݨے VPS/ISP دیاں سیٹنگاں وچ ڳولݨا چاہیدا اے۔ کجھ "
+"فراہم کرݨ والے IP پتہ والا حصہ تہاݙے کیتے پہلے توں ترتیب ݙے ݙیندے ہن تے "
+"تہاکوں صرف ڈومین والا حصہ مقرر کرݨا ہوندے۔ تہاݙے ڈومیناں وچوں صرف ہک دا الٹ "
+"DNS لوک اپ ترتیب ݙتا ون٘ڄ سڳدے، الا ایہ جو تہاݙے کول کئی عوامی IP پتے ہوون۔"
 
 #: freedombox/modules/email/templates/email-dns.html:66
 msgid ""
 "An external service is used to lookup public IP address to show in the "
 "following section. This can be configured in the privacy app."
 msgstr ""
-"اڳلے حصے وچ ݙکھاوݨ کیتے عوامی IP ایڈریس لبھݨ واسطے ٻاہرلی سروس ورتی ویندی اے"
-"۔ ایہ رازداری ایپ وچ ترتیب ݙتی ون٘ڄ سڳدی اے۔"
+"اڳلے حصے وچ ݙکھاوݨ کیتے عوامی IP ایڈریس لبھݨ واسطے ٻاہرلی سروس ورتی ویندی "
+"اے۔ ایہ رازداری ایپ وچ ترتیب ݙتی ون٘ڄ سڳدی اے۔"
 
 #: freedombox/modules/email/templates/email-dns.html:76
 msgid "Host"
@@ -3016,6 +3043,7 @@ msgid "Permitted (external only)"
 msgstr "اجازت اے (صرف ٻاہرلی)"
 
 #: freedombox/modules/firewall/templates/firewall.html:67
+#: freedombox/modules/storage/udisks2.py:438
 msgid "Blocked"
 msgstr "روکیا ڳیا"
 
@@ -3031,7 +3059,7 @@ msgstr ""
 
 #: freedombox/modules/firewall/templates/firewall.html:88
 #: freedombox/modules/networks/templates/networks_configuration.html:22
-#: freedombox/modules/storage/templates/storage.html:94
+#: freedombox/modules/storage/templates/storage.html:158
 msgid "Advanced"
 msgstr "جدید"
 
@@ -3136,8 +3164,8 @@ msgid ""
 "Put %(box_name)s to use by installing <a href=\"%(apps_url)s\" "
 "target=\"_blank\">apps</a>."
 msgstr ""
-"<a href=\"%(apps_url)s\" target=\"_blank\">ایپاں</a> انسٹال کر تے %(box_name)"
-"s کوں کم وچ لاو۔"
+"<a href=\"%(apps_url)s\" target=\"_blank\">ایپاں</a> انسٹال کر تے "
+"%(box_name)s کوں کم وچ لاو۔"
 
 #: freedombox/modules/first_boot/templates/firstboot_welcome.html:29
 msgid "Start Setup"
@@ -3159,10 +3187,10 @@ msgid ""
 msgstr ""
 "Git سافٹ ویئر تیاری دے دوران سورس کوڈ وچ تبدیلیاں دا پتا رکھݨ کیتے ونڈیا "
 "ہویا ورژن کنٹرول سسٹم اے۔ Gitweb Git ریپوزٹریاں کیتے ویب انٹرفیس ݙیندا اے۔ "
-"تساں سورس کوڈ دی تاریخ تے مواد ݙیکھ سڳدے او، متعلقہ کمٹ تے کوڈ لبھݨ کیتے تلاش "
-"ورت سڳدے او۔ تساں کمانڈ لائن Git کلائنٹ یا دستیاب کئی گرافیکل کلائنٹاں نال "
-"ریپوزٹریاں کلون کر تے کوڈ تبدیلیاں اپ لوڈ وی کر سڳدے او۔ تے تساں اپݨا کوڈ "
-"دنیا بھر دے لوکاں نال سانجھا کر سڳدے او۔"
+"تساں سورس کوڈ دی تاریخ تے مواد ݙیکھ سڳدے او، متعلقہ کمٹ تے کوڈ لبھݨ کیتے "
+"تلاش ورت سڳدے او۔ تساں کمانڈ لائن Git کلائنٹ یا دستیاب کئی گرافیکل کلائنٹاں "
+"نال ریپوزٹریاں کلون کر تے کوڈ تبدیلیاں اپ لوڈ وی کر سڳدے او۔ تے تساں اپݨا "
+"کوڈ دنیا بھر دے لوکاں نال سانجھا کر سڳدے او۔"
 
 #: freedombox/modules/gitweb/__init__.py:27
 msgid ""
@@ -3326,8 +3354,8 @@ msgid ""
 "This app is not suitable for low-end hardware. It requires at least 4GiB of "
 "RAM, 4GiB of disk space and a GPU capable of basic 3D acceleration."
 msgstr ""
-"ایہ ایپ گھٹ درجے دے ہارڈ ویئر کیتے مناسب کائنی۔ اونکوں گھٹ کنوں گھٹ 4GiB RAM"
-"، 4GiB ڈسک جاہ تے تیز پروسیسر چاہیدا اے۔"
+"ایہ ایپ گھٹ درجے دے ہارڈ ویئر کیتے مناسب کائنی۔ اونکوں گھٹ کنوں گھٹ 4GiB "
+"RAM، 4GiB ڈسک جاہ تے تیز پروسیسر چاہیدا اے۔"
 
 #: freedombox/modules/gnome/__init__.py:30
 #, python-brace-format
@@ -3481,8 +3509,8 @@ msgid ""
 "services; %(box_name)s aims to bring them all together in a convenient "
 "package."
 msgstr ""
-"ونڈیاں سروساں دے مستقبل کوں حقیقت بݨاوݨ کیتے کئی منصوبے کم کریندے پئے ہن؛ %"
-"(box_name)s انہاں ساریاں کوں ہک سوکھے پیکج وچ اکٹھا کرݨ دا مقصد رکھیندا اے۔"
+"ونڈیاں سروساں دے مستقبل کوں حقیقت بݨاوݨ کیتے کئی منصوبے کم کریندے پئے ہن؛ "
+"%(box_name)s انہاں ساریاں کوں ہک سوکھے پیکج وچ اکٹھا کرݨ دا مقصد رکھیندا اے۔"
 
 #: freedombox/modules/help/templates/help_about.html:84
 #, python-format
@@ -3496,11 +3524,11 @@ msgid ""
 "SSH)."
 msgstr ""
 "%(box_name)s مفت سافٹ ویئر اے، جیہڑا GNU Affero General Public License ہیٹھ "
-"لائسنس شدہ اے۔ سورس کوڈ آن لائن <a href=\"https://salsa.debian.org/freedombox-"
-"team/freedombox\">%(box_name)s ریپوزٹری</a> تے دستیاب اے۔ ایندے علاوہ، کہیں "
-"وی Debian پیکج دا سورس کوڈ <a href=\"https://sources.debian.org/\">Debian "
-"Sources</a> سائٹ کنوں، یا ٹرمینل وچ (Cockpit یا SSH ورت تے) \"apt source <i>"
-"package_name</i>\" چلا تے گھدا ون٘ڄ سڳدا اے۔"
+"لائسنس شدہ اے۔ سورس کوڈ آن لائن <a href=\"https://salsa.debian.org/"
+"freedombox-team/freedombox\">%(box_name)s ریپوزٹری</a> تے دستیاب اے۔ ایندے "
+"علاوہ، کہیں وی Debian پیکج دا سورس کوڈ <a href=\"https://sources.debian.org/"
+"\">Debian Sources</a> سائٹ کنوں، یا ٹرمینل وچ (Cockpit یا SSH ورت تے) \"apt "
+"source <i>package_name</i>\" چلا تے گھدا ون٘ڄ سڳدا اے۔"
 
 #: freedombox/modules/help/templates/help_about.html:98
 msgid "Learn"
@@ -3693,8 +3721,8 @@ msgid ""
 "a> channel using the IRC web interface."
 msgstr ""
 "ٻہوں سارے %(box_name)s حصہ پاوݨ آلے تے ورتݨ آلے irc.oftc.net IRC نیٹ ورک تے "
-"وی موجود ہن۔ IRC ویب انٹرفیس ورت تے <a href=\"https://webchat.oftc.net/"
-"?randomnick=1&amp;channels=freedombox&amp;prompt=1\">#freedombox</a> چینل وچ "
+"وی موجود ہن۔ IRC ویب انٹرفیس ورت تے <a href=\"https://webchat.oftc.net/?"
+"randomnick=1&amp;channels=freedombox&amp;prompt=1\">#freedombox</a> چینل وچ "
 "شامل تھی تے مدد منگو۔"
 
 #: freedombox/modules/help/templates/help_manual.html:19
@@ -3727,10 +3755,10 @@ msgid ""
 "Or send an email to our <a href=\"mailto:freedombox-discuss@alioth-"
 "lists.debian.net\">mailing list</a>."
 msgstr ""
-"تساں ساڈے IRC تے Matrix چینلاں (ڳنڈھے ہوئے) تے وی ساڈے نال چیٹ کر سڳدے او:<ul>"
-"<li>#freedombox on irc.oftc.net</li><li>#freedombox:matrix.org</li></ul>یا "
-"ساڈی <a href=\"mailto:freedombox-discuss@alioth-lists.debian.net\">میلنگ "
-"لسٹ</a> تے ای میل بھیجو۔"
+"تساں ساڈے IRC تے Matrix چینلاں (ڳنڈھے ہوئے) تے وی ساڈے نال چیٹ کر سڳدے او:"
+"<ul><li>#freedombox on irc.oftc.net</li><li>#freedombox:matrix.org</li></"
+"ul>یا ساڈی <a href=\"mailto:freedombox-discuss@alioth-"
+"lists.debian.net\">میلنگ لسٹ</a> تے ای میل بھیجو۔"
 
 #: freedombox/modules/help/views.py:29
 msgid "Documentation and FAQ"
@@ -3880,9 +3908,9 @@ msgid ""
 "<i>edit</i> existing ones. In the <a href=\"{users_url}\">User "
 "Configuration</a> you can change these permissions or add new users."
 msgstr ""
-"صرف <b> admin </b> گروپ دے {box_name} ورتݨ آلے بلاگ تے وکی <i>بݨا</i> تے <i>"
-"سنبھال</i> سڳدن، پر <b>wiki</b> گروپ دا کوئی وی ورتݨ آلا موجودہ وکیاں وچ <i>"
-"تبدیلی</i> کر سڳدا اے۔ <a href=\"{users_url}\">ورتݨ آلیاں دی ترتیب</a> وچ "
+"صرف <b> admin </b> گروپ دے {box_name} ورتݨ آلے بلاگ تے وکی <i>بݨا</i> تے "
+"<i>سنبھال</i> سڳدن، پر <b>wiki</b> گروپ دا کوئی وی ورتݨ آلا موجودہ وکیاں وچ "
+"<i>تبدیلی</i> کر سڳدا اے۔ <a href=\"{users_url}\">ورتݨ آلیاں دی ترتیب</a> وچ "
 "تساں ایہ اجازتاں بدل سڳدے او یا نویں ورتݨ آلے شامل کر سڳدے او۔"
 
 #: freedombox/modules/ikiwiki/__init__.py:45
@@ -3983,8 +4011,8 @@ msgid ""
 "client and install it. Then start Gobby and select \"Connect to Server\" and "
 "enter your {box_name}'s domain name."
 msgstr ""
-"اونکوں ورتݨ کیتے، <a href=\"https://gobby.github.io/\">Gobby ڈاؤن لوڈ کرو</a>"
-"، ڈیسک ٹاپ کلائنٹ انسٹال کرو۔ ول Gobby شروع کرو، \"سرور نال ڳنڈھو\" چݨو تے "
+"اونکوں ورتݨ کیتے، <a href=\"https://gobby.github.io/\">Gobby ڈاؤن لوڈ کرو</"
+"a>، ڈیسک ٹاپ کلائنٹ انسٹال کرو۔ ول Gobby شروع کرو، \"سرور نال ڳنڈھو\" چݨو تے "
 "اپݨے {box_name} دی ڈومین ناں لکھو۔"
 
 #: freedombox/modules/infinoted/__init__.py:41
@@ -4110,10 +4138,10 @@ msgstr ""
 "Kiwix وکھ وکھ قسم دا مواد رکھ سڳدا اے:\n"
 "\n"
 "\n"
-"<ul><li>ویب سائٹاں دے آف لائن ورژن: Wikimedia منصوبے، Stack Exchange</li><li>"
-"ویڈیو مواد: Khan Academy، TED Talks، Crash Course</li><li>تعلیمی مواد: PHET، "
-"TED Ed، Vikidia</li><li>ای بکاں: Project Gutenberg</li><li>رسالے: Low-tech "
-"Magazine</li></ul>"
+"<ul><li>ویب سائٹاں دے آف لائن ورژن: Wikimedia منصوبے، Stack Exchange</"
+"li><li>ویڈیو مواد: Khan Academy، TED Talks، Crash Course</li><li>تعلیمی "
+"مواد: PHET، TED Ed، Vikidia</li><li>ای بکاں: Project Gutenberg</"
+"li><li>رسالے: Low-tech Magazine</li></ul>"
 
 #: freedombox/modules/kiwix/__init__.py:33
 #: freedombox/modules/kiwix/templates/kiwix-add-package.html:15
@@ -4148,9 +4176,9 @@ msgid ""
 "{box_name}. If Kiwix fails to add the file, it will be deleted immediately "
 "to save disk space."
 msgstr ""
-"اپ لوڈ کیتیاں ZIM فائلاں تہاڈے {box_name} تے {kiwix_home}/content ہیٹھ رکھیان "
-"ویسن۔ جے Kiwix فائل شامل کرݨ وچ ناکام تھیوے تاں ڈسک جاہ بچاوݨ کیتے اوہ فوری "
-"مٹا ݙتی ویسی۔"
+"اپ لوڈ کیتیاں ZIM فائلاں تہاڈے {box_name} تے {kiwix_home}/content ہیٹھ "
+"رکھیان ویسن۔ جے Kiwix فائل شامل کرݨ وچ ناکام تھیوے تاں ڈسک جاہ بچاوݨ کیتے "
+"اوہ فوری مٹا ݙتی ویسی۔"
 
 #: freedombox/modules/kiwix/manifest.py:24
 msgid "Offline reader"
@@ -4385,8 +4413,8 @@ msgid ""
 "Matrix Synapse needs a STUN/TURN server for audio/video calls. Install the "
 "<a href={coturn_url}>Coturn</a> app or configure an external server."
 msgstr ""
-"Matrix Synapse کوں آڈیو/ویڈیو کالاں کیتے STUN/TURN سرور دی لوڑ اے۔ <a href=\""
-"{coturn_url}\">Coturn</a> ایپ انسٹال کرو یا ٻاہرلا سرور ترتیب ݙیو۔"
+"Matrix Synapse کوں آڈیو/ویڈیو کالاں کیتے STUN/TURN سرور دی لوڑ اے۔ <a "
+"href=\"{coturn_url}\">Coturn</a> ایپ انسٹال کرو یا ٻاہرلا سرور ترتیب ݙیو۔"
 
 #: freedombox/modules/matrixsynapse/__init__.py:60
 msgid "Matrix Synapse"
@@ -4496,8 +4524,8 @@ msgid ""
 "New users can be registered from any client if public registration is "
 "enabled."
 msgstr ""
-"جے عوامی رجسٹریشن فعال ہووے تاں نویں ورتݨ آلے کہیں وی کلائنٹ کنوں درج تھی سڳدن"
-"۔"
+"جے عوامی رجسٹریشن فعال ہووے تاں نویں ورتݨ آلے کہیں وی کلائنٹ کنوں درج تھی "
+"سڳدن۔"
 
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse.html:35
 msgid ""
@@ -4544,11 +4572,11 @@ msgid ""
 "hosted here. If you face problems with federation, try the <a "
 "href=\"%(tester_url)s#%(domain_name)s\"> federation tester tool</a>."
 msgstr ""
-"Matrix Synapse انٹرنیٹ تے ٻئے Matrix سروراں نال کم کرݨ کیتے ترتیب ݙتا ڳیا اے"
-"۔ ایندے نال %(box_name)s ورتݨ آلے ٻئی جاہ میزبان کمرے وچ حصہ گھن سڳدن تے ٻئے "
-"سروراں دے Matrix ورتݨ آلے ایں سرور تے میزبان کمرے وچ حصہ گھن سڳدن۔ فیڈریشن "
-"<a href=\"%(tester_url)s#%(domain_name)s\">فیڈریشن جانچ آلے اوزار</a> نال "
-"جانچی ون٘ڄ سڳدی اے۔"
+"Matrix Synapse انٹرنیٹ تے ٻئے Matrix سروراں نال کم کرݨ کیتے ترتیب ݙتا ڳیا "
+"اے۔ ایندے نال %(box_name)s ورتݨ آلے ٻئی جاہ میزبان کمرے وچ حصہ گھن سڳدن تے "
+"ٻئے سروراں دے Matrix ورتݨ آلے ایں سرور تے میزبان کمرے وچ حصہ گھن سڳدن۔ "
+"فیڈریشن <a href=\"%(tester_url)s#%(domain_name)s\">فیڈریشن جانچ آلے اوزار</"
+"a> نال جانچی ون٘ڄ سڳدی اے۔"
 
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse.html:99
 #, python-format
@@ -4585,8 +4613,9 @@ msgid ""
 msgstr ""
 "ایں MediaWiki مثال نال بے ترتیب بݨایا منتظم پاس ورڈ آندا اے۔ تساں منتظم "
 "اکاؤنٹ کیتے ہیٹھاں نواں پاس ورڈ سیٹ کر سڳدے او۔ ول تساں منتظم اکاؤنٹ وچ لاگ "
-"ان تھی تے <a href=\"/mediawiki/index.php/Special:CreateAccount\">"
-"Special:CreateAccount</a> صفحہ ورت تے ٻئے ورتݨ آلے بݨا سڳدے او۔"
+"ان تھی تے <a href=\"/mediawiki/index.php/"
+"Special:CreateAccount\">Special:CreateAccount</a> صفحہ ورت تے ٻئے ورتݨ آلے "
+"بݨا سڳدے او۔"
 
 #: freedombox/modules/mediawiki/__init__.py:31
 msgid ""
@@ -4622,8 +4651,8 @@ msgid ""
 "feeds and emails. Examples: \"myfreedombox.example.org\" or "
 "\"example.onion\"."
 msgstr ""
-"MediaWiki او URL بݨاوݨ کیتے ورتیندا اے جیہڑے وکی ول اشارہ کریندن، جیویں فوٹر"
-"، فیڈ تے ای میل وچ۔ مثال: example.com"
+"MediaWiki او URL بݨاوݨ کیتے ورتیندا اے جیہڑے وکی ول اشارہ کریندن، جیویں "
+"فوٹر، فیڈ تے ای میل وچ۔ مثال: example.com"
 
 #: freedombox/modules/mediawiki/forms.py:71
 msgid "Site Name"
@@ -4726,9 +4755,9 @@ msgid ""
 "game. It allows users to build and explore 3D worlds, interact with others, "
 "and engage in various activities such as crafting, mining, and combat."
 msgstr ""
-"Luanti، پہلے Minetest، کئی کھلاڑیاں آلی لامحدود دنیا دی بلاک سینڈ باکس گیم اے۔ "
-"ایہ ورتݨ آلیاں کوں ڈھانچے بݨاوݨ، زمین کھوجݨ تے ٻئے کھلاڑیاں نال کم کرݨ دی "
-"اجازت ݙیندی اے۔"
+"Luanti، پہلے Minetest، کئی کھلاڑیاں آلی لامحدود دنیا دی بلاک سینڈ باکس گیم "
+"اے۔ ایہ ورتݨ آلیاں کوں ڈھانچے بݨاوݨ، زمین کھوجݨ تے ٻئے کھلاڑیاں نال کم کرݨ "
+"دی اجازت ݙیندی اے۔"
 
 #: freedombox/modules/minetest/__init__.py:36
 msgid "Luanti offers several educational benefits, including:"
@@ -4757,8 +4786,8 @@ msgstr ""
 "شروع کرݨ کیتے، ورتݨ آلیاں دے ڈیوائس تے <a href=\"https://www.luanti.org/"
 "downloads/\">Luanti کلائنٹ</a> انسٹال کرو تے {box_name} IP تے طے شدہ پورٹ "
 "(30000) ورت تے Luanti سرور نال ڳنڈھو۔ ودھیک معلومات کیتے مہربانی کر تے "
-"سرکاری <a href=\"https://docs.luanti.org/\">Minetest دستاویزات</a> یا آن لائن "
-"ذرائع ݙیکھو۔"
+"سرکاری <a href=\"https://docs.luanti.org/\">Minetest دستاویزات</a> یا آن "
+"لائن ذرائع ݙیکھو۔"
 
 #: freedombox/modules/minetest/__init__.py:68
 #: freedombox/modules/minetest/manifest.py:9
@@ -4774,7 +4803,8 @@ msgid ""
 "You can change the maximum number of players playing minetest at a single "
 "instance of time."
 msgstr ""
-"تساں ہکو ویلے minetest کھیڈݨ آلیاں کھلاڑیاں دی ودھ کنوں ودھ تعداد بدل سڳدے او۔"
+"تساں ہکو ویلے minetest کھیڈݨ آلیاں کھلاڑیاں دی ودھ کنوں ودھ تعداد بدل سڳدے "
+"او۔"
 
 #: freedombox/modules/minetest/forms.py:19
 msgid "Enable creative mode"
@@ -5040,7 +5070,8 @@ msgid ""
 "Mumble is an open source, low-latency, encrypted, high quality voice chat "
 "software."
 msgstr ""
-"Mumble کھلا سورس، گھٹ تاخیر آلا، انکرپٹڈ، اعلیٰ معیار دی آواز چیٹ سافٹ ویئر اے۔"
+"Mumble کھلا سورس، گھٹ تاخیر آلا، انکرپٹڈ، اعلیٰ معیار دی آواز چیٹ سافٹ ویئر "
+"اے۔"
 
 #: freedombox/modules/mumble/__init__.py:28
 msgid ""
@@ -5094,8 +5125,8 @@ msgid ""
 "Set the name of the main channel of your mumble server. If the name was "
 "never changed, the channel is named Root."
 msgstr ""
-"اپݨے mumble سرور دے مرکزی چینل دا ناں سیٹ کرو۔ جے ناں کݙاہیں کائنی بدلایا ڳیا "
-"تاں چینل طے شدہ ہوندا اے۔"
+"اپݨے mumble سرور دے مرکزی چینل دا ناں سیٹ کرو۔ جے ناں کݙاہیں کائنی بدلایا "
+"ڳیا تاں چینل طے شدہ ہوندا اے۔"
 
 #: freedombox/modules/mumble/manifest.py:34
 msgid "Mumblefly"
@@ -5749,8 +5780,8 @@ msgid ""
 "configuration.</p>"
 msgstr ""
 "سارا ٹریفک اڳوں بھیجݨ کیتے DMZ فیچر ورتو (تجویز کردہ) <p class=\"help-"
-"block\"> ٻہوں سارے راؤٹر DMZ ناں دی ترتیب ݙیندن۔ ایندے نال راؤٹر سارا آنݨ آلا "
-"ٹریفک تہاڈے {box_name} دے IP ایڈریس ول بھیج ݙیسی۔ پہلے یاد رکھو جو اپݨے "
+"block\"> ٻہوں سارے راؤٹر DMZ ناں دی ترتیب ݙیندن۔ ایندے نال راؤٹر سارا آنݨ "
+"آلا ٹریفک تہاڈے {box_name} دے IP ایڈریس ول بھیج ݙیسی۔ پہلے یاد رکھو جو اپݨے "
 "راؤٹر دی ترتیب وچ اپݨے {box_name} کیتے جامد لوکل IP ایڈریس ترتیب ݙیو۔ </p>"
 
 #: freedombox/modules/networks/forms.py:493
@@ -5841,6 +5872,11 @@ msgstr "بنیادی ڳانڈھا"
 
 #: freedombox/modules/networks/templates/connection_show.html:82
 #: freedombox/modules/storage/templates/storage.html:24
+#: freedombox/modules/storage/templates/storage_raid_delete.html:69
+#: freedombox/modules/storage/templates/storage_raid_details.html:32
+#: freedombox/modules/storage/templates/storage_raid_device.html:63
+#: freedombox/modules/storage/templates/storage_raid_device.html:166
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:105
 msgid "Device"
 msgstr "ڈیوائس"
 
@@ -5926,7 +5962,7 @@ msgstr "DNS سرور"
 
 #: freedombox/modules/networks/templates/connection_show.html:212
 #: freedombox/modules/networks/templates/connection_show.html:253
-#: freedombox/modules/storage/forms.py:132
+#: freedombox/modules/storage/forms.py:133
 msgid "Default"
 msgstr "طے شدہ"
 
@@ -6105,8 +6141,8 @@ msgid ""
 "Select an option that best describes the type of Internet connection. This "
 "information is used only to guide you with further setup."
 msgstr ""
-"او آپشن چݨو جیہڑا انٹرنیٹ ڳانڈھے دی قسم کوں سب کنوں چنگی طرحاں بیان کریندا اے"
-"۔ ایہ معلومات صرف تجویزاں ݙیوݨ کیتے ورتی ویندی اے۔"
+"او آپشن چݨو جیہڑا انٹرنیٹ ڳانڈھے دی قسم کوں سب کنوں چنگی طرحاں بیان کریندا "
+"اے۔ ایہ معلومات صرف تجویزاں ݙیوݨ کیتے ورتی ویندی اے۔"
 
 #: freedombox/modules/networks/templates/internet_connectivity_main.html:9
 msgid "Your Internet Connection Type"
@@ -6148,6 +6184,8 @@ msgstr "تازہ کرو..."
 #: freedombox/modules/networks/templates/router_configuration_update.html:19
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:34
 #: freedombox/modules/sharing/templates/sharing_add_edit.html:24
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:51
+#: freedombox/modules/storage/templates/storage_raid_create.html:35
 #: freedombox/templates/form.html:22
 msgid "Submit"
 msgstr "جمع کرو"
@@ -6180,8 +6218,8 @@ msgid ""
 "network. This information is used only to suggest necessary configuration "
 "actions."
 msgstr ""
-"اڳلا سب کنوں چنگی طرحاں بیان کریندا اے جو تہاڈا %(box_name)s تہاڈے نیٹ ورک وچ "
-"کیویں جڑیا ہویا اے۔ ایہ معلومات صرف ضروری ترتیب کارروائیاں تجویز کرݨ کیتے "
+"اڳلا سب کنوں چنگی طرحاں بیان کریندا اے جو تہاڈا %(box_name)s تہاڈے نیٹ ورک "
+"وچ کیویں جڑیا ہویا اے۔ ایہ معلومات صرف ضروری ترتیب کارروائیاں تجویز کرݨ کیتے "
 "ورتی ویندی اے۔"
 
 #: freedombox/modules/networks/templates/network_topology_main.html:24
@@ -6243,8 +6281,8 @@ msgid ""
 msgstr ""
 "ایں سیٹ اپ نال، انٹرنیٹ تے کوئی وی آلہ جیہڑا تہاݙے %(box_name)s تئیں پڄݨ دی "
 "کوشش کریسی، اونکوں تہاݙے روٹر کنوں گزرݨا پوسی۔ روٹر کوں ایں طرحاں ترتیب "
-"ݙیوݨا پوسی جو او جیہڑا سارا ٹریفک گھندے اونکوں اڳوں بھیڄے تاں جو %(box_name)"
-"s سروساں ݙے سڳے۔"
+"ݙیوݨا پوسی جو او جیہڑا سارا ٹریفک گھندے اونکوں اڳوں بھیڄے تاں جو "
+"%(box_name)s سروساں ݙے سڳے۔"
 
 #: freedombox/modules/networks/templates/router_configuration_content.html:32
 msgid ""
@@ -6266,8 +6304,8 @@ msgid ""
 "You will need to login to your router's administration console provided by "
 "the router. This may look like one of the following:"
 msgstr ""
-"تہاکوں راؤٹر دے ݙتے انتظامی کنسول وچ لاگ ان کرݨا پوسی۔ ایہ مختلف نظر آ سڳدا اے"
-"۔"
+"تہاکوں راؤٹر دے ݙتے انتظامی کنسول وچ لاگ ان کرݨا پوسی۔ ایہ مختلف نظر آ سڳدا "
+"اے۔"
 
 #: freedombox/modules/networks/templates/router_configuration_content.html:54
 msgid ""
@@ -6577,9 +6615,9 @@ msgid ""
 "done by the upstream project and not by Debian/{box_name}. Updates are "
 "performed following an independent cycle."
 msgstr ""
-"مہربانی کر تے نوٹ کرو جو Nextcloud ہک کنٹینر دے اندر انسٹال تے چلایا ویندا اے "
-"جیہڑا Nextcloud کمیونٹی {box_name} کیتے ݙیندی اے۔ اپ ڈیٹ آزاد چکر دے مطابق "
-"کیتیاں ویندیاں ہن۔"
+"مہربانی کر تے نوٹ کرو جو Nextcloud ہک کنٹینر دے اندر انسٹال تے چلایا ویندا "
+"اے جیہڑا Nextcloud کمیونٹی {box_name} کیتے ݙیندی اے۔ اپ ڈیٹ آزاد چکر دے "
+"مطابق کیتیاں ویندیاں ہن۔"
 
 #: freedombox/modules/nextcloud/__init__.py:56
 #: freedombox/modules/nextcloud/manifest.py:11
@@ -6810,8 +6848,8 @@ msgid ""
 "the future it might be possible to use your buddy's {box_name} for this."
 msgstr ""
 "PageKite NAT، فائر وال تے IP ایڈریس حداں دے باوجود سرنگاں تے ریورس پراکسیاں "
-"دے مجموعے نال کم کریندا اے جیہڑا <a href=\"https://pagekite.net\">"
-"pagekite.net</a> ݙیندا اے۔\n"
+"دے مجموعے نال کم کریندا اے جیہڑا <a href=\"https://"
+"pagekite.net\">pagekite.net</a> ݙیندا اے۔\n"
 "\n"
 "\n"
 "آوݨ آلے ویلے وچ ایں کم کیتے اپݨے ساتھی دا {box_name} ورتݨ ممکن تھی سڳدا اے۔"
@@ -7190,9 +7228,9 @@ msgid ""
 "connect and disconnect from it."
 msgstr ""
 "Quassel IRC ایپلیکیشن اے جیہڑی ݙو حصیاں، \"core\" تے \"client\"، وچ ونڈی "
-"ہوئی اے۔ ایندے نال {box_name} Quassel کور سروس چلا تے تہاکوں ہمیشہ آن لائن رکھ "
-"سڳدا اے تے ڈیسک ٹاپ یا موبائل ڈیوائس کنوں ہک یا ودھیک Quassel کلائنٹ ڳنڈھے "
-"ون٘ڄ سڳدن۔"
+"ہوئی اے۔ ایندے نال {box_name} Quassel کور سروس چلا تے تہاکوں ہمیشہ آن لائن "
+"رکھ سڳدا اے تے ڈیسک ٹاپ یا موبائل ڈیوائس کنوں ہک یا ودھیک Quassel کلائنٹ "
+"ڳنڈھے ون٘ڄ سڳدن۔"
 
 #: freedombox/modules/quassel/__init__.py:31
 msgid ""
@@ -7232,7 +7270,8 @@ msgstr ""
 "Radicale CalDAV تے CardDAV سرور اے۔ ایہ شیڈولنگ تے رابطے دے ڈیٹا دی ہم آہنگی "
 "تے سانجھا کرݨ دی اجازت ݙیندا اے۔ اونکوں ورتݨ کیتے <a href=\"https://"
 "radicale.org/master.html#supported-clients\">معاون کلائنٹ ایپلیکیشن</a> دی "
-"لوڑ اے۔ Radicale تئیں {box_name} لاگ ان آلا کوئی وی ورتݨ آلا رسائی گھن سڳدا اے۔"
+"لوڑ اے۔ Radicale تئیں {box_name} لاگ ان آلا کوئی وی ورتݨ آلا رسائی گھن سڳدا "
+"اے۔"
 
 #: freedombox/modules/radicale/__init__.py:32
 msgid ""
@@ -7259,8 +7298,8 @@ msgid ""
 "Any user with a {box_name} login can view any calendar/addressbook, but only "
 "the owner can make changes."
 msgstr ""
-"{box_name} لاگ ان آلا کوئی وی ورتݨ آلا کہیں وی کیلنڈر/ایڈریس بک کوں ݙیکھ سڳدا اے"
-"، پر صرف مالک تبدیلی کر سڳدا اے۔"
+"{box_name} لاگ ان آلا کوئی وی ورتݨ آلا کہیں وی کیلنڈر/ایڈریس بک کوں ݙیکھ "
+"سڳدا اے، پر صرف مالک تبدیلی کر سڳدا اے۔"
 
 #: freedombox/modules/radicale/forms.py:23
 #, python-brace-format
@@ -7348,8 +7387,9 @@ msgid ""
 "from an email client, including MIME support, address book, folder "
 "manipulation, message searching and spell checking."
 msgstr ""
-"Roundcube ویب میل براؤزر تے مبنی کئی ٻولیاں آلا IMAP کلائنٹ اے جیہڑا ایپلیکیشن "
-"جہا صارف انٹرفیس ݙیندا اے۔ ایہ ای میل لکھݨ تے پڑھݨ کیتے ورتیا ون٘ڄ سڳدا اے۔"
+"Roundcube ویب میل براؤزر تے مبنی کئی ٻولیاں آلا IMAP کلائنٹ اے جیہڑا "
+"ایپلیکیشن جہا صارف انٹرفیس ݙیندا اے۔ ایہ ای میل لکھݨ تے پڑھݨ کیتے ورتیا ون٘ڄ "
+"سڳدا اے۔"
 
 #: freedombox/modules/roundcube/__init__.py:24
 msgid ""
@@ -7413,8 +7453,8 @@ msgid ""
 "When enabled, RSS-Bridge can be accessed by <a href=\"{users_url}\">any "
 "user</a> belonging to the feed-reader group."
 msgstr ""
-"فعال تھیوݨ تے، RSS-Bridge تئیں feed-reader گروپ نال تعلق رکھݨ آلا <a href=\""
-"{users_url}\">کوئی وی ورتݨ آلا</a> پڄ سڳدا اے۔"
+"فعال تھیوݨ تے، RSS-Bridge تئیں feed-reader گروپ نال تعلق رکھݨ آلا <a "
+"href=\"{users_url}\">کوئی وی ورتݨ آلا</a> پڄ سڳدا اے۔"
 
 #: freedombox/modules/rssbridge/__init__.py:28
 #, python-brace-format
@@ -7423,10 +7463,10 @@ msgid ""
 "href=\"{nextcloud_url}\">Nextcloud News</a> to follow various websites. When "
 "adding a feed, enable authentication and use your {box_name} credentials."
 msgstr ""
-"تساں وکھ وکھ ویب سائٹاں دی پیروی کرݨ کیتے RSS-Bridge کوں <a href=\""
-"{miniflux_url}\">Miniflux</a> یا <a href=\"{nextcloud_url}\">Nextcloud News</"
-"a> نال ورت سڳدے او۔ فیڈ شامل کرݨ ویلے، تصدیق فعال کرو تے اپݨیاں {box_name} "
-"سنداں ورتو۔"
+"تساں وکھ وکھ ویب سائٹاں دی پیروی کرݨ کیتے RSS-Bridge کوں <a "
+"href=\"{miniflux_url}\">Miniflux</a> یا <a href=\"{nextcloud_url}"
+"\">Nextcloud News</a> نال ورت سڳدے او۔ فیڈ شامل کرݨ ویلے، تصدیق فعال کرو تے "
+"اپݨیاں {box_name} سنداں ورتو۔"
 
 #: freedombox/modules/rssbridge/__init__.py:49
 msgid "Read and subscribe to news feeds"
@@ -7598,11 +7638,11 @@ msgstr "کارروائی"
 msgid "FreedomBox OS disk"
 msgstr "FreedomBox OS ڈسک"
 
-#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:140
+#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:141
 msgid "Open Share"
 msgstr "کھلا حصہ"
 
-#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:138
+#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:139
 msgid "Group Share"
 msgstr "گروپ حصہ"
 
@@ -7752,8 +7792,8 @@ msgid ""
 "tracker.debian.org/tracker/\">Debian Security Bug Tracker</a>."
 msgstr ""
 "اڳلی جدول ہر انسٹال ایپ کیتے حفاظتی کمزوریاں دی ہنڑ رپورٹ کیتی تعداد لسٹ "
-"کریندی اے۔ ڈیٹا <a href=\"https://security-tracker.debian.org/tracker/\">"
-"Debian Security Bug Tracker</a> کنوں گھدا ویندا اے۔"
+"کریندی اے۔ ڈیٹا <a href=\"https://security-tracker.debian.org/tracker/"
+"\">Debian Security Bug Tracker</a> کنوں گھدا ویندا اے۔"
 
 #: freedombox/modules/security/templates/security_report.html:28
 msgid ""
@@ -7791,10 +7831,13 @@ msgid "Sandbox Coverage"
 msgstr "سینڈ باکس کوریج"
 
 #: freedombox/modules/security/templates/security_report.html:58
+#: freedombox/modules/storage/templates/storage_raid_device.html:74
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:92
 msgid "N/A"
 msgstr "لاغو کائنی"
 
 #: freedombox/modules/security/templates/security_report.html:60
+#: freedombox/modules/storage/templates/storage_raid_details.html:41
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:49
 msgid "Yes"
 msgstr "ہاں"
@@ -7923,9 +7966,9 @@ msgid ""
 "clients to connect to it. Clients' data will be encrypted and proxied "
 "through this server."
 msgstr ""
-"تہاڈا {box_name} Shadowsocks سرور چلا سڳدا اے، جیہڑا Shadowsocks کلائنٹاں کوں "
-"اوندے نال ڳنڈھݨ دی اجازت ݙیندا اے۔ کلائنٹاں دا ڈیٹا ایں سرور راہیں بھیجیا ویسی"
-"۔"
+"تہاڈا {box_name} Shadowsocks سرور چلا سڳدا اے، جیہڑا Shadowsocks کلائنٹاں "
+"کوں اوندے نال ڳنڈھݨ دی اجازت ݙیندا اے۔ کلائنٹاں دا ڈیٹا ایں سرور راہیں "
+"بھیجیا ویسی۔"
 
 #: freedombox/modules/shadowsocksserver/__init__.py:47
 msgid "Shadowsocks Server"
@@ -7956,8 +7999,8 @@ msgid ""
 "Sharing allows you to share files and folders on your {box_name} over the "
 "web with chosen groups of users."
 msgstr ""
-"سانجھا کرݨ تہاکوں اپݨے {box_name} تے فائلاں تے فولڈر ویب راہیں چݨے ورتݨ آلیاں "
-"گروپاں نال سانجھا کرݨ دی اجازت ݙیندا اے۔"
+"سانجھا کرݨ تہاکوں اپݨے {box_name} تے فائلاں تے فولڈر ویب راہیں چݨے ورتݨ "
+"آلیاں گروپاں نال سانجھا کرݨ دی اجازت ݙیندا اے۔"
 
 #: freedombox/modules/sharing/forms.py:17
 msgid "Name of the share"
@@ -7968,8 +8011,8 @@ msgid ""
 "A lowercase alpha-numeric string that uniquely identifies a share. Example: "
 "<em>media</em>."
 msgstr ""
-"چھوٹے حروف آلی حروف عددی سٹرنگ جیہڑی حصے دی منفرد سڃاݨ کریندی اے۔ مثال: <em>"
-"media</em>۔"
+"چھوٹے حروف آلی حروف عددی سٹرنگ جیہڑی حصے دی منفرد سڃاݨ کریندی اے۔ مثال: "
+"<em>media</em>۔"
 
 #: freedombox/modules/sharing/forms.py:23
 msgid "Path to share"
@@ -8167,8 +8210,8 @@ msgid ""
 "Keep a maximum of this many yearly snapshots. The default value is 0 (keep "
 "no yearly snapshot)."
 msgstr ""
-"اتنے ودھ کنوں ودھ سالانہ سنیپ شاٹ رکھو۔ طے شدہ قدر 0 اے (کوئی سالانہ سنیپ شاٹ "
-"کائنی رکھو)۔"
+"اتنے ودھ کنوں ودھ سالانہ سنیپ شاٹ رکھو۔ طے شدہ قدر 0 اے (کوئی سالانہ سنیپ "
+"شاٹ کائنی رکھو)۔"
 
 #: freedombox/modules/snapshot/manifest.py:14
 msgid "Periodic"
@@ -8388,8 +8431,8 @@ msgid ""
 "disabled, only users of groups root, admin and freedombox-ssh can login via "
 "SSH."
 msgstr ""
-"درست اکاؤنٹ رکھݨ آلیاں سارے ورتݨ آلیاں کوں SSH راہیں ریموٹ لاگ ان دی اجازت ݙیو"
-"۔ غیر فعال تھیوݨ تے، صرف گروپاں دے ورتݨ آلے لاگ ان تھی سڳدن۔"
+"درست اکاؤنٹ رکھݨ آلیاں سارے ورتݨ آلیاں کوں SSH راہیں ریموٹ لاگ ان دی اجازت "
+"ݙیو۔ غیر فعال تھیوݨ تے، صرف گروپاں دے ورتݨ آلے لاگ ان تھی سڳدن۔"
 
 #: freedombox/modules/ssh/manifest.py:22
 msgid "SSH"
@@ -8431,103 +8474,78 @@ msgid ""
 "media, expand the root partition etc."
 msgstr ""
 "ایہ ماڈیول تہاکوں اپݨے {box_name} نال لڳے اسٹوریج میڈیا سنبھالݨ دی اجازت "
-"ݙیندا اے۔ تساں ورتارے وچ اسٹوریج میڈیا ݙیکھ سڳدے او، ہٹاوݨ آلا میڈیا ماؤنٹ تے "
-"ان ماؤنٹ کر سڳدے او، تے روٹ فائل سسٹم ودھا سڳدے او۔"
-
-#: freedombox/modules/storage/__init__.py:227
-#, python-brace-format
-msgid "{disk_size:.1f} bytes"
-msgstr "{disk_size:.1f} بائٹس"
+"ݙیندا اے۔ تساں ورتارے وچ اسٹوریج میڈیا ݙیکھ سڳدے او، ہٹاوݨ آلا میڈیا ماؤنٹ "
+"تے ان ماؤنٹ کر سڳدے او، تے روٹ فائل سسٹم ودھا سڳدے او۔"
 
 #: freedombox/modules/storage/__init__.py:231
-#, python-brace-format
-msgid "{disk_size:.1f} KiB"
-msgstr "{disk_size:.1f} KiB"
-
-#: freedombox/modules/storage/__init__.py:235
-#, python-brace-format
-msgid "{disk_size:.1f} MiB"
-msgstr "{disk_size:.1f} MiB"
-
-#: freedombox/modules/storage/__init__.py:239
-#, python-brace-format
-msgid "{disk_size:.1f} GiB"
-msgstr "{disk_size:.1f} GiB"
-
-#: freedombox/modules/storage/__init__.py:242
-#, python-brace-format
-msgid "{disk_size:.1f} TiB"
-msgstr "{disk_size:.1f} TiB"
-
-#: freedombox/modules/storage/__init__.py:254
 msgid "The operation failed."
 msgstr "آپریشن ناکام تھی ڳیا۔"
 
-#: freedombox/modules/storage/__init__.py:256
+#: freedombox/modules/storage/__init__.py:233
 msgid "The operation was cancelled."
 msgstr "آپریشن منسوخ کر ݙتا ڳیا۔"
 
-#: freedombox/modules/storage/__init__.py:258
+#: freedombox/modules/storage/__init__.py:235
 msgid "The device is already unmounting."
 msgstr "ڈیوائس پہلے کنوں ان ماؤنٹ تھیندا پیا اے۔"
 
-#: freedombox/modules/storage/__init__.py:260
+#: freedombox/modules/storage/__init__.py:237
 msgid "The operation is not supported due to missing driver/tool support."
 msgstr "ڈرائیور/اوزار دی سہولت نہ ہووݨ پاروں آپریشن معاون کائنی۔"
 
-#: freedombox/modules/storage/__init__.py:263
+#: freedombox/modules/storage/__init__.py:240
 msgid "The operation timed out."
 msgstr "آپریشن دا ویلا مک ڳیا۔"
 
-#: freedombox/modules/storage/__init__.py:265
+#: freedombox/modules/storage/__init__.py:242
 msgid "The operation would wake up a disk that is in a deep-sleep state."
 msgstr "آپریشن ہک ڈسک کوں جڳا ݙیسی جیہڑی گہری نندر دی حالت وچ اے۔"
 
-#: freedombox/modules/storage/__init__.py:268
+#: freedombox/modules/storage/__init__.py:245
 msgid "Attempting to unmount a device that is busy."
 msgstr "ہک ڈیوائس ان ماؤنٹ کرݨ دی کوشش کیتی ویندی پئی اے جیہڑا رُدھا ہویا اے۔"
 
-#: freedombox/modules/storage/__init__.py:270
+#: freedombox/modules/storage/__init__.py:247
 msgid "The operation has already been cancelled."
 msgstr "آپریشن پہلے کنوں منسوخ کر ݙتا ڳیا اے۔"
 
-#: freedombox/modules/storage/__init__.py:272
-#: freedombox/modules/storage/__init__.py:274
-#: freedombox/modules/storage/__init__.py:276
+#: freedombox/modules/storage/__init__.py:249
+#: freedombox/modules/storage/__init__.py:251
+#: freedombox/modules/storage/__init__.py:253
 msgid "Not authorized to perform the requested operation."
 msgstr "منگیا آپریشن کرݨ دی اجازت کائنی۔"
 
-#: freedombox/modules/storage/__init__.py:278
+#: freedombox/modules/storage/__init__.py:255
 msgid "The device is already mounted."
 msgstr "ڈیوائس پہلے کنوں ماؤنٹ تھی چکا اے۔"
 
-#: freedombox/modules/storage/__init__.py:280
+#: freedombox/modules/storage/__init__.py:257
 msgid "The device is not mounted."
 msgstr "ڈیوائس ماؤنٹ کائنی اے۔"
 
-#: freedombox/modules/storage/__init__.py:282
+#: freedombox/modules/storage/__init__.py:259
 msgid "Not permitted to use the requested option."
 msgstr "منگے آپشن ورتݨ دی اجازت کائنی۔"
 
-#: freedombox/modules/storage/__init__.py:284
+#: freedombox/modules/storage/__init__.py:261
 msgid "The device is mounted by another user."
 msgstr "ڈیوائس ہک ٻئے ورتݨ آلے ماؤنٹ کیتی اے۔"
 
-#: freedombox/modules/storage/__init__.py:314
+#: freedombox/modules/storage/__init__.py:291
 #, no-python-format, python-brace-format
 msgid "Low space on system partition: {percent_used}% used, {free_space} free."
 msgstr ""
 "سسٹم پارٹیشن تے جاہ گھٹ اے: {percent_used}% ورتی ڳئی، {free_space} خالی اے۔"
 
-#: freedombox/modules/storage/__init__.py:316
+#: freedombox/modules/storage/__init__.py:293
 msgid "Low disk space"
 msgstr "ڈسک جاہ گھٹ اے"
 
-#: freedombox/modules/storage/__init__.py:344
+#: freedombox/modules/storage/__init__.py:321
 msgid "Disk failure imminent"
 msgstr "ڈسک ناکامی نیڑے اے"
 
-#: freedombox/modules/storage/__init__.py:346
+#: freedombox/modules/storage/__init__.py:323
 #, python-brace-format
 msgid ""
 "Disk {id} is reporting that it is likely to fail in the near future. Copy "
@@ -8536,7 +8554,29 @@ msgstr ""
 "ڈسک {id} رپورٹ کریندی پئی اے جو اوہ نیڑے مستقبل وچ ناکام تھی سڳدی اے۔ جݙاں "
 "تئیں تھی سڳے ڈیٹا کاپی کر گھنو تے ڈسک بدل گھنو۔"
 
-#: freedombox/modules/storage/__init__.py:390
+#: freedombox/modules/storage/__init__.py:344
+msgid "Disk array (RAID) degraded"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:346
+msgid ""
+"A disk array is reporting that one or more of its members devices have "
+"degraded. Replace them immediately to avoid data loss."
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:383
+msgid "You can create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:385
+msgid ""
+"Disk arrays can tolerate failure of one or more disk drives without losing "
+"data. If you have two or more disk drives in addition to primary operation "
+"system drive, it is recommended that you create a disk array with them to "
+"store data. The following drives are available:"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:438
 #, no-python-format
 msgid ""
 "You cannot save configuration changes. Try rebooting the system. If the "
@@ -8545,54 +8585,97 @@ msgstr ""
 "تساں ترتیب تبدیلیاں محفوظ کائنی کر سڳدے۔ سسٹم ول شروع کرݨ دی کوشش کرو۔ جے ول "
 "شروع کرݨ دے بعد وی مسئلہ رہے تاں ڈسک خراب تھی سڳدی اے۔"
 
-#: freedombox/modules/storage/__init__.py:393
+#: freedombox/modules/storage/__init__.py:441
 msgid "Read-only root filesystem"
 msgstr "صرف پڑھݨ آلا روٹ فائل سسٹم"
 
-#: freedombox/modules/storage/__init__.py:403
+#: freedombox/modules/storage/__init__.py:451
 msgid "Go to Power"
 msgstr "پاور تے ون٘ڄو"
 
-#: freedombox/modules/storage/__init__.py:447
+#: freedombox/modules/storage/__init__.py:495
 #: freedombox/modules/storage/tests/test_storage.py:406
 msgid "grub package is configured"
 msgstr "grub پیکج ترتیب ݙتا ڳیا اے"
 
-#: freedombox/modules/storage/forms.py:63
+#: freedombox/modules/storage/forms.py:64
 msgid "Invalid directory name."
 msgstr "ڈائریکٹری ناں غلط اے۔"
 
-#: freedombox/modules/storage/forms.py:73
+#: freedombox/modules/storage/forms.py:74
 msgid "Directory does not exist."
 msgstr "ڈائریکٹری موجود کائنی۔"
 
-#: freedombox/modules/storage/forms.py:75
+#: freedombox/modules/storage/forms.py:76
 msgid "Path is not a directory."
 msgstr "پاتھ ڈائریکٹری کائنی اے۔"
 
-#: freedombox/modules/storage/forms.py:79
+#: freedombox/modules/storage/forms.py:80
 msgid "Directory is not readable by the user."
 msgstr "ڈائریکٹری ورتݨ آلے کولوں پڑھی کائنی ون٘ڄ سڳدی۔"
 
-#: freedombox/modules/storage/forms.py:82
+#: freedombox/modules/storage/forms.py:83
 msgid "Directory is not writable by the user."
 msgstr "ڈائریکٹری ورتݨ آلے کولوں لکھی کائنی ون٘ڄ سڳدی۔"
 
-#: freedombox/modules/storage/forms.py:87
+#: freedombox/modules/storage/forms.py:88
 msgid "Directory"
 msgstr "ڈائریکٹری"
 
-#: freedombox/modules/storage/forms.py:89
+#: freedombox/modules/storage/forms.py:90
 msgid "Subdirectory (optional)"
 msgstr "ذیلی ڈائریکٹری (اختیاری)"
 
-#: freedombox/modules/storage/forms.py:136
+#: freedombox/modules/storage/forms.py:137
 msgid "Share"
 msgstr "سانجھا کرو"
 
-#: freedombox/modules/storage/forms.py:144
+#: freedombox/modules/storage/forms.py:145
 msgid "Other directory (specify below)"
 msgstr "ٻئی ڈائریکٹری (ہیٹھاں خاص کرو)"
+
+#: freedombox/modules/storage/forms.py:164
+#, fuzzy
+#| msgid "Name of the share"
+msgid "Name of the disk array"
+msgstr "حصے دا ناں"
+
+#: freedombox/modules/storage/forms.py:166
+msgid "Must use English alphabets, numbers, dot, hyphen, or underscore."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:170
+msgid "Level"
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:171
+msgid "This decides how many devices may fail before data loss occurs."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:175
+#, fuzzy
+#| msgid "Name Services"
+msgid "Member devices"
+msgstr "نام سروساں"
+
+#: freedombox/modules/storage/forms.py:176
+msgid "Select the devices to create disk array with."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:212
+#, python-brace-format
+msgid "At least {no_of_devices} devices are required for this level."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:223
+msgid ""
+"At least two of the devices are from the same disk drive. The disk array "
+"will not be able to tolerate that disk drive's failure."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:234
+msgid "Select the device to add to the disk array"
+msgstr ""
 
 #: freedombox/modules/storage/manifest.py:9
 msgid "Disks"
@@ -8615,6 +8698,8 @@ msgid "The following storage devices are in use:"
 msgstr "اڳلے اسٹوریج ڈیوائس ورتارے وچ ہن:"
 
 #: freedombox/modules/storage/templates/storage.html:25
+#: freedombox/modules/storage/templates/storage_raid_delete.html:44
+#: freedombox/modules/storage/templates/storage_raid_device.html:141
 msgid "Label"
 msgstr "لیبل"
 
@@ -8645,11 +8730,68 @@ msgstr ""
 
 #: freedombox/modules/storage/templates/storage.html:90
 #: freedombox/modules/storage/templates/storage_expand.html:24
-#: freedombox/modules/storage/views.py:55
+#: freedombox/modules/storage/views.py:58
 msgid "Expand Root Partition"
 msgstr "روٹ پارٹیشن ودھاو"
 
-#: freedombox/modules/storage/templates/storage.html:96
+#: freedombox/modules/storage/templates/storage.html:94
+msgid "Disk Arrays (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:97
+msgid ""
+"Disk arrays allow combining multiple disk drives into a single storage "
+"device that can tolerate failure of one or more disk drives without losing "
+"data."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:106
+#: freedombox/modules/storage/templates/storage.html:109
+#, fuzzy
+#| msgid "Create admin user"
+msgid "Create a disk array"
+msgstr "منتظم ورتݨ آلا بݨاو"
+
+#: freedombox/modules/storage/templates/storage.html:114
+#, fuzzy
+#| msgid "No domains configured."
+msgid "No RAID devices configured."
+msgstr "کوئی ڈومین ترتیب کائنی ݙتی ڳئی۔"
+
+#: freedombox/modules/storage/templates/storage.html:121
+#: freedombox/modules/storage/templates/storage_raid_delete.html:48
+#: freedombox/modules/storage/templates/storage_raid_delete.html:71
+#: freedombox/modules/storage/templates/storage_raid_details.html:19
+#: freedombox/modules/storage/templates/storage_raid_device.html:61
+#: freedombox/modules/storage/templates/storage_raid_device.html:145
+#: freedombox/modules/storage/templates/storage_raid_device.html:169
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:101
+msgid "Size"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:122
+#: freedombox/modules/storage/templates/storage_raid_details.html:27
+msgid "RAID Level"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:123
+#, fuzzy
+#| msgid "Device"
+msgid "No. of Devices"
+msgstr "ڈیوائس"
+
+#: freedombox/modules/storage/templates/storage.html:141
+#: freedombox/modules/storage/templates/storage_raid_details.html:54
+msgid "Healthy"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:145
+#: freedombox/modules/storage/templates/storage_raid_details.html:58
+#, python-format
+msgid "%(no_of_devices)s devices degraded"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:160
 msgid ""
 "Advanced storage operations such as disk partitioning and RAID management "
 "are provided by the <a href=\"/_cockpit/storage\">Cockpit</a> app."
@@ -8669,27 +8811,552 @@ msgstr ""
 "ایں آپریشن دے بعد، تہاڈی روٹ پارٹیشن وچ %(expandable_root_size)s ودھیک خالی "
 "جاہ دستیاب ہوسی۔"
 
-#: freedombox/modules/storage/views.py:67
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:12
+msgid "Add a New Member Device to Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:21
+msgid "All data on the added device will be permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:27
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:69
+msgid "Disk Array Details"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:35
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:76
+msgid "Show"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:43
+#, fuzzy
+#| msgid "Device"
+msgid "Device to Add"
+msgstr "ڈیوائس"
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:60
+#: freedombox/modules/storage/templates/storage_raid_create.html:44
+msgid ""
+"There are no disk devices available that can be used in a disk array. Ensure "
+"that intended devices are not mounted, part of other disk arrays, or under "
+"use in other ways."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:12
+msgid "Create a New Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:22
+msgid ""
+"All data stored on the selected devices and filesystems in them will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_creation_notification.html:25
+#, fuzzy
+#| msgid "Create Library"
+msgid "Create disk array"
+msgstr "لائبریری بݨاو"
+
+#: freedombox/modules/storage/templates/storage_raid_degraded_notification.html:20
+msgid "View disk array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:11
+#, fuzzy, python-format
+#| msgid "Delete Archive %(name)s"
+msgid "Delete Disk Array (RAID): %(name)s?"
+msgstr "آرکائیو %(name)s مٹاؤ"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:23
+msgid ""
+"All data stored on the disk array and filesystems inside it will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:36
+#: freedombox/modules/storage/templates/storage_raid_device.html:133
+#, fuzzy
+#| msgid "File sync"
+msgid "Filesystem"
+msgstr "فائل ہم آہنگی"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:49
+#: freedombox/modules/storage/templates/storage_raid_details.html:20
+#: freedombox/modules/storage/templates/storage_raid_device.html:146
+msgid "bytes"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:52
+#: freedombox/modules/storage/templates/storage_raid_delete.html:72
+#: freedombox/modules/storage/templates/storage_raid_device.html:149
+#, fuzzy
+#| msgid "Mount Point"
+msgid "Mount points"
+msgstr "ماؤنٹ نقطہ"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:63
+msgid "Partitions to Delete"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:68
+#: freedombox/modules/storage/templates/storage_raid_device.html:165
+msgid "#"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:100
+#: freedombox/modules/storage/templates/storage_raid_device.html:191
+msgid "Unformatted Data"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:108
+msgid "Wipe All Data and Delete Disk Array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:15
+msgid "UUID"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:23
+msgid "No. of devices"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:38
+#, fuzzy
+#| msgid "Running..."
+msgid "Running"
+msgstr "چلدا پیا اے..."
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:43
+msgid "Stopped"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:68
+#, fuzzy
+#| msgid "Federation"
+msgid "Operation"
+msgstr "فیڈریشن"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:72
+msgid "Redundancy is being recalculated after unclean shutdown or creation"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:74
+msgid "A spare device is being built to replace a failed/missing device"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:76
+msgid "A full check of redundancy in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:78
+msgid "A full check and repair is in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:82
+msgid "Operation progress"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:91
+#, fuzzy, python-format
+#| msgid "Released: %(date)s."
+msgid "Speed: %(sync_rate)s"
+msgstr "جاری تھی: %(date)s۔"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:96
+#, fuzzy, python-format
+#| msgid "%(time_since)s ago"
+msgid "%(time_remaining)s remaining"
+msgstr "%(time_since)s پہلے"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:18
+#, python-format
+msgid "Disk Array (RAID): %(name)s"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:34
+#: freedombox/modules/storage/templates/storage_raid_device.html:35
+#, fuzzy
+#| msgid "Delete passkey"
+msgid "Delete disk array"
+msgstr "پاس کی مٹاو"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:45
+#, fuzzy
+#| msgid "Name Services"
+msgid "Member Devices"
+msgstr "نام سروساں"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:49
+#: freedombox/modules/storage/templates/storage_raid_device.html:52
+#, fuzzy
+#| msgid "Add a new server"
+msgid "Add a member device"
+msgstr "نواں سرور شامل کرو"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:59
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:87
+msgid "Slot #"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:62
+#, fuzzy
+#| msgid "Read You"
+msgid "Read errors"
+msgstr "Read You"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:84
+msgid "Remove this member from array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:95
+msgid "❗ This device has failed and must be replaced. Start by removing it."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:98
+msgid "This device is fully synchronized and operating normally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:100
+msgid "This device has been marked for use as a journal for other devices."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:102
+msgid ""
+"This device is unused. It will be used when one of the other devices fail."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:104
+msgid "An error has occurred and writes are not currently allowed."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:106
+msgid "Reading from this device is avoided, if possible."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:108
+msgid "An error has been seen on this device."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:110
+msgid "This device is a candidate to be replaced."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:112
+#, fuzzy
+#| msgid "The device is mounted by another user."
+msgid "This device is a replacement for another device."
+msgstr "ڈیوائس ہک ٻئے ورتݨ آلے ماؤنٹ کیتی اے۔"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:114
+msgid "Information about bad blocks on this device is stored externally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:116
+msgid "Retries for failures on this device will be attempted minimally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:160
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition Table"
+msgstr "پارٹیشن ودھاوݨ"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:168
+#, fuzzy
+#| msgid "Start Setup"
+msgid "Starts at"
+msgstr "سیٹ اپ شروع کرو"
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:11
+msgid "Remove Member Device from Disk Array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:21
+msgid ""
+"This disk array does not provide redundancy. Removing a member device may "
+"result in permanent loss of all data on the array and render the disk array "
+"inoperable."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:36
+msgid ""
+"One or more members of this disk array are faulty. Removing additional "
+"member devices may result in permanent loss of all data on the array and "
+"render the disk array inoperable. Instead, consider replacing the faulty "
+"device first."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:46
+msgid "Note:"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:49
+msgid ""
+"After removing the member device, you may disconnect it and replace it with "
+"another disk drive of the same or higher capacity."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:55
+msgid ""
+"Turn off the machine before disconnecting the drive if your machine does not "
+"support \"hot-swapping\"."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:61
+msgid ""
+"Next, the new drive needs to be added as a member of the disk array. The "
+"disk array will reconstruct the data for the new device from the other "
+"devices. This operation usually takes a lot of time."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:83
+msgid "Member Details"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:116
+#, fuzzy
+#| msgid "Remove Repository"
+msgid "Remove Member"
+msgstr "دی اے۔ ہر اتوار مقررہ گھنٹے تے شروع تھیندا اے۔"
+
+#: freedombox/modules/storage/udisks2.py:277
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition"
+msgstr "پارٹیشن ودھاوݨ"
+
+#: freedombox/modules/storage/udisks2.py:283
+msgid "Drive"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:287
+#, python-brace-format
+msgid "(Serial: {drive_serial_number})"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:341
+#: freedombox/modules/storage/udisks2.py:345
+#, fuzzy
+#| msgid "External"
+msgid "Extended"
+msgstr "ٻاہرلا"
+
+#: freedombox/modules/storage/udisks2.py:342
+msgid "NTFS"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:343
+#: freedombox/modules/storage/udisks2.py:344
+msgid "FAT32"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:346
+#: freedombox/modules/storage/udisks2.py:357
+msgid "Linux swap"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:347
+#: freedombox/modules/storage/udisks2.py:355
+msgid "Linux filesystem"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:348
+#: freedombox/modules/storage/udisks2.py:365
+msgid "Logical Volume Manager (LVM)"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:350
+#: freedombox/modules/storage/udisks2.py:367
+#: freedombox/modules/storage/udisks2.py:369
+#, fuzzy
+#| msgid "Ethernet"
+msgid "Other"
+msgstr "Ethernet"
+
+#: freedombox/modules/storage/udisks2.py:359
+#: freedombox/modules/storage/udisks2.py:361
+msgid "Linux home"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:363
+#, fuzzy
+#| msgid "Encrypted"
+msgid "Linux encrypted"
+msgstr "غلاف بند"
+
+#: freedombox/modules/storage/udisks2.py:435
+#, fuzzy
+#| msgid "Default"
+msgid "Faulty"
+msgstr "طے شدہ"
+
+#: freedombox/modules/storage/udisks2.py:436
+#, fuzzy
+#| msgid "File sync"
+msgid "In sync"
+msgstr "فائل ہم آہنگی"
+
+#: freedombox/modules/storage/udisks2.py:437
+msgid "Write mostly"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:439
+msgid "Spare"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:441
+#: freedombox/modules/storage/udisks2.py:556
+#: freedombox/modules/storage/udisks2.py:564
+#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
+msgid "Unknown"
+msgstr "نامعلوم"
+
+#: freedombox/modules/storage/udisks2.py:482
+#, python-brace-format
+msgid "{size} - {drive_id} - {device_path}"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:485
+#, python-brace-format
+msgid "{size} - Free space on {drive_id} - {device_path}"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "RAID 0"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "devices combined without redundancy"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "RAID 1"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "devices are redundant copies of each other"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+msgid "RAID 4"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+#: freedombox/modules/storage/udisks2.py:504
+#, fuzzy
+#| msgid "shared connection service failed"
+msgid "tolerates one device failure"
+msgstr "سانجھا ڳانڈھا سروس ناکام تھی ڳئی"
+
+#: freedombox/modules/storage/udisks2.py:504
+msgid "RAID 5"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "RAID 6"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "tolerates two device failures"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:506
+msgid "RAID 10"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:507
+msgid "combination of devices that are redundant copies"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:70
 #, python-brace-format
 msgid "Error expanding partition: {exception}"
 msgstr "پارٹیشن ودھاوݨ وچ خرابی: {exception}"
 
-#: freedombox/modules/storage/views.py:70
+#: freedombox/modules/storage/views.py:73
 msgid "Partition expanded successfully."
 msgstr "پارٹیشن کامیابی نال ودھ ڳئی۔"
 
-#: freedombox/modules/storage/views.py:87
+#: freedombox/modules/storage/views.py:90
 #, python-brace-format
 msgid "{drive_vendor} {drive_model} can be safely unplugged."
 msgstr "{drive_vendor} {drive_model} بحفاظت ان پلگ کیتا ون٘ڄ سڳدا اے۔"
 
-#: freedombox/modules/storage/views.py:91
+#: freedombox/modules/storage/views.py:94
 msgid "Device can be safely unplugged."
 msgstr "ڈیوائس بحفاظت ان پلگ کیتا ون٘ڄ سڳدا اے۔"
 
-#: freedombox/modules/storage/views.py:93
+#: freedombox/modules/storage/views.py:96
 msgid "Error ejecting device."
 msgstr "ڈیوائس باہر کڈھݨ وچ خرابی۔"
+
+#: freedombox/modules/storage/views.py:114
+#, python-brace-format
+msgid "Disk Array (RAID): {name}"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:135
+msgid "Create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:150
+msgid ""
+"Disk array created. It may take time to syncronize and will be in degraded "
+"state until then."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:158
+#, fuzzy, python-brace-format
+#| msgid "Could not create wiki: {error}"
+msgid "Could not create disk array: {error}"
+msgstr "وکی کائنی بݨ سڳی: {error}"
+
+#: freedombox/modules/storage/views.py:171
+msgid "Delete disk array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:182
+#, fuzzy
+#| msgid "Share deleted."
+msgid "Disk array deleted."
+msgstr "حصہ مٹ ڳیا۔"
+
+#: freedombox/modules/storage/views.py:186
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {name}: {error}"
+msgid "Could not delete disk array: {error}"
+msgstr "{name} کائنی مٹ سڳیا: {error}"
+
+#: freedombox/modules/storage/views.py:210
+#, fuzzy
+#| msgid "Add Custom Service"
+msgid "Add member device"
+msgstr "حسب منشا سروس شامل کرو"
+
+#: freedombox/modules/storage/views.py:223
+msgid "Member device added to disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:227
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {title}: {error}"
+msgid "Could not add member device to disk array: {error}"
+msgstr "{title} کائنی مٹ سڳیا: {error}"
+
+#: freedombox/modules/storage/views.py:254
+msgid "Remove member device"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:273
+msgid "Member device removed from disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:277
+#, python-brace-format
+msgid "Could not remove member device from disk array: {error}"
+msgstr ""
 
 #: freedombox/modules/syncthing/__init__.py:23
 msgid ""
@@ -8701,8 +9368,8 @@ msgstr ""
 "Syncthing کئی ڈیوائس تے فائلاں ہم آہنگ کرݨ دی ایپلیکیشن اے، مثلاً تہاڈا ڈیسک "
 "ٹاپ کمپیوٹر، {box_name} تے تہاڈا موبائل فون۔\n"
 "\n"
-"ہک ڈیوائس تے فائلاں بݨاوݨ، بدلݨ یا مٹاوݨ خودکار طور تے ساریاں ٻئیاں ڈیوائس تے "
-"نقل تھی ویسی۔"
+"ہک ڈیوائس تے فائلاں بݨاوݨ، بدلݨ یا مٹاوݨ خودکار طور تے ساریاں ٻئیاں ڈیوائس "
+"تے نقل تھی ویسی۔"
 
 #: freedombox/modules/syncthing/__init__.py:28
 #, python-brace-format
@@ -8753,8 +9420,8 @@ msgid ""
 "TiddlyWiki. Encrypting individual tiddlers or password-protecting a wiki "
 "file is possible from within the application."
 msgstr ""
-"ایہ ورسٹائل ایپلیکیشن اے جیندے استعمال دے ٻہوں سارے طریقے ہن - غیر خطی نوٹ بک"
-"، ویب سائٹ، ذاتی ڈائری وغیرہ۔ وکیاں طے شدہ طور تے عوامی کائنی ہوندیاں، پر "
+"ایہ ورسٹائل ایپلیکیشن اے جیندے استعمال دے ٻہوں سارے طریقے ہن - غیر خطی نوٹ "
+"بک، ویب سائٹ، ذاتی ڈائری وغیرہ۔ وکیاں طے شدہ طور تے عوامی کائنی ہوندیاں، پر "
 "اوہ سانجھا کرݨ یا شائع کرݨ کیتے ڈاؤن لوڈ کیتیاں ون٘ڄ سڳدیاں ہن۔ انہاں کوں "
 "{box_name} تے وکی گروپ نال تعلق رکھݨ آلا کوئی وی ورتݨ آلا بدل سڳدا اے۔"
 
@@ -8764,8 +9431,8 @@ msgid ""
 "TiddlyWiki is downloaded from {box_name} website and not from Debian. Wikis "
 "need to be upgraded to newer version manually."
 msgstr ""
-"TiddlyWiki {box_name} ویب سائٹ کنوں ڈاؤن لوڈ کیتی ویندی اے، Debian کنوں کائنی"
-"۔ وکیاں کوں نویں ورژن تے دستي طور تے اپ گریڈ کرݨا پوندا اے۔"
+"TiddlyWiki {box_name} ویب سائٹ کنوں ڈاؤن لوڈ کیتی ویندی اے، Debian کنوں "
+"کائنی۔ وکیاں کوں نویں ورژن تے دستي طور تے اپ گریڈ کرݨا پوندا اے۔"
 
 #: freedombox/modules/tiddlywiki/__init__.py:46
 msgid "Create a new wiki or upload your existing wiki file to get started."
@@ -8903,8 +9570,8 @@ msgid ""
 msgstr ""
 "تساں <a href=\"https://bridges.torproject.org/\">https://"
 "bridges.torproject.org/</a> کنوں کجھ برج گھن سڳدے او تے برج معلومات اتھاں "
-"کاپی/چسپاں کر سڳدے او۔ ہنڑ معاون ٹرانسپورٹ none، obfs3، obfs4 تے snowflake ہن"
-"۔"
+"کاپی/چسپاں کر سڳدے او۔ ہنڑ معاون ٹرانسپورٹ none، obfs3، obfs4 تے snowflake "
+"ہن۔"
 
 #: freedombox/modules/tor/forms.py:95
 msgid "Enable Tor relay"
@@ -9250,8 +9917,8 @@ msgid ""
 "The process will take several hours. Most apps will be unavailable during "
 "this time."
 msgstr ""
-"ایں عمل وچ کئی گھنٹے لڳسن۔ ایں ویلے دوران ٻہوں ساریاں ایپاں دستیاب کائنی ہوسن"
-"۔"
+"ایں عمل وچ کئی گھنٹے لڳسن۔ ایں ویلے دوران ٻہوں ساریاں ایپاں دستیاب کائنی "
+"ہوسن۔"
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade-confirm.html:45
 msgid ""
@@ -9288,8 +9955,8 @@ msgid ""
 "changes and transitions during the distribution upgrade."
 msgstr ""
 "ونڈ اپ ڈیٹ جلد شروع تھیسی۔ اوں کنوں پہلے ایپاں تے ڈیٹا دا بیک اپ گھن گھنو۔ "
-"ونڈ اپ گریڈ دوران متوقع تبدیلیاں تے منتقلیاں کیتے <a href=\"%"
-"(dist_upgrade_url)s\">دستی</a> صفحہ ݙیکھو۔"
+"ونڈ اپ گریڈ دوران متوقع تبدیلیاں تے منتقلیاں کیتے <a "
+"href=\"%(dist_upgrade_url)s\">دستی</a> صفحہ ݙیکھو۔"
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade-notification.html:31
 #, python-format
@@ -9324,10 +9991,10 @@ msgstr ""
 "لائف سائیکل ݙیوݨ کیتے، سارا آپریٹنگ سسٹم ہر ݙو سال یا ایندے نیڑے ہک وݙا "
 "ڈسٹریبیوشن اپ ڈیٹ گھنسی۔ ایندے نال وݙیاں خصوصیات تے تبدیلیاں آسن۔ کݙاہیں، "
 "پراݨیاں خصوصیات کم کرݨ بند کر ݙیسن۔ ڈسٹریبیوشن اپ گریڈ دے دوران متوقع "
-"تبدیلیاں تے منتقلیاں کیتے مہربانی کر تے <a href=\"%(dist_upgrade_url)s\">"
-"دستی کتاب</a> ݙیکھو۔ جے تہاکوں ایہ تبدیلیاں پسند کائنی تاں تساں ہر "
-"ڈسٹریبیوشن کوں اپ ڈیٹ کرݨ توں پہلے گھٹ توں گھٹ <a href=\"https://"
-"wiki.debian.org/LTS\">5 سال</a> رکھ سڳدے او۔"
+"تبدیلیاں تے منتقلیاں کیتے مہربانی کر تے <a "
+"href=\"%(dist_upgrade_url)s\">دستی کتاب</a> ݙیکھو۔ جے تہاکوں ایہ تبدیلیاں "
+"پسند کائنی تاں تساں ہر ڈسٹریبیوشن کوں اپ ڈیٹ کرݨ توں پہلے گھٹ توں گھٹ <a "
+"href=\"https://wiki.debian.org/LTS\">5 سال</a> رکھ سڳدے او۔"
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:35
 msgid ""
@@ -9350,8 +10017,8 @@ msgid ""
 "You need to have at least 5 GB of free space available on primary disk to "
 "perform a distribution update."
 msgstr ""
-"ونڈ اپ ڈیٹ کرݨ کیتے تہاکوں بنیادی ڈسک تے گھٹ کنوں گھٹ 5 GB خالی جاہ چاہیدی اے"
-"۔"
+"ونڈ اپ ڈیٹ کرݨ کیتے تہاکوں بنیادی ڈسک تے گھٹ کنوں گھٹ 5 GB خالی جاہ چاہیدی "
+"اے۔"
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:66
 msgid "Your current distribution is mixed or not understood."
@@ -9377,10 +10044,6 @@ msgstr "جاری تھی: %(date)s۔"
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:92
 msgid "Next Stable Distribution:"
 msgstr "اڳلی مستحکم ونڈ:"
-
-#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
-msgid "Unknown"
-msgstr "نامعلوم"
 
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:100
 #, python-format
@@ -9435,8 +10098,8 @@ msgid ""
 "next distribution manually. This setup may experience occational app "
 "failures until the next stable release."
 msgstr ""
-"تساں تازہ ترین مستحکم ونڈ تے او۔ ایہ تجویز کیتا ویندا اے۔ البتہ، جے تساں %"
-"(box_name)s دی فعالیت دا بیٹا ٹیسٹ کرݨ وچ مدد ݙیوݨ چاہندے او تاں تساں دستي "
+"تساں تازہ ترین مستحکم ونڈ تے او۔ ایہ تجویز کیتا ویندا اے۔ البتہ، جے تساں "
+"%(box_name)s دی فعالیت دا بیٹا ٹیسٹ کرݨ وچ مدد ݙیوݨ چاہندے او تاں تساں دستي "
 "طور تے اڳلی ونڈ تئیں اپ ڈیٹ کر سڳدے او۔ ایں سیٹ اپ وچ کݙاہیں کݙاہیں ایپاں ٹٹ "
 "سڳدیاں ہن۔"
 
@@ -9464,8 +10127,8 @@ msgid ""
 "%(box_name)s has been updated to version %(version)s. See the <a "
 "href=\"%(url)s\">release announcement</a>."
 msgstr ""
-"%(box_name)s ورژن %(version)s تئیں اپ ڈیٹ تھی ڳیا اے۔ <a href=\"%(url)s\">"
-"ریلیز اعلان</a> ݙیکھو۔"
+"%(box_name)s ورژن %(version)s تئیں اپ ڈیٹ تھی ڳیا اے۔ <a "
+"href=\"%(url)s\">ریلیز اعلان</a> ݙیکھو۔"
 
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:36
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:112
@@ -9504,8 +10167,8 @@ msgid ""
 "href=\"%(snapshot_url)s\">Storage Snapshots</a> before continuing."
 msgstr ""
 "<strong> تنبیہ! </strong> ہک واری اکثر فیچر اپ ڈیٹ فعال تھی ون٘ڄن تاں اوہ غیر "
-"فعال کائنی تھی سڳدیاں۔ تساں اڳوں ودھݨ کنوں پہلے <a href=\"%(snapshot_url)s\">"
-"اسٹوریج سنیپ شاٹ</a> گھنݨ چاہ سڳدے او۔"
+"فعال کائنی تھی سڳدیاں۔ تساں اڳوں ودھݨ کنوں پہلے <a "
+"href=\"%(snapshot_url)s\">اسٹوریج سنیپ شاٹ</a> گھنݨ چاہ سڳدے او۔"
 
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:106
 msgid "Manual Update"
@@ -9609,10 +10272,10 @@ msgid ""
 "able to log in to all services. They can also log in to the system through "
 "SSH and have administrative privileges (sudo)."
 msgstr ""
-"چݨو جو نویں ورتݨ آلے کیتے کیہڑیاں سروساں دستیاب ہووݨیاں چاہیدیاں ہن۔ ورتݨ آلا "
-"انہاں سروساں وچ لاگ ان تھی سڳسی جنہاں دی اونکوں اجازت اے۔<br><br>admin گروپ "
-"دے ورتݨ آلے ساریاں سروساں وچ لاگ ان تھی سڳسن۔ اوہ سسٹم سیٹنگ بدلݨ کیتے وی لاگ "
-"ان تھی سڳدن۔"
+"چݨو جو نویں ورتݨ آلے کیتے کیہڑیاں سروساں دستیاب ہووݨیاں چاہیدیاں ہن۔ ورتݨ "
+"آلا انہاں سروساں وچ لاگ ان تھی سڳسی جنہاں دی اونکوں اجازت اے۔<br><br>admin "
+"گروپ دے ورتݨ آلے ساریاں سروساں وچ لاگ ان تھی سڳسن۔ اوہ سسٹم سیٹنگ بدلݨ کیتے "
+"وی لاگ ان تھی سڳدن۔"
 
 #: freedombox/modules/users/forms.py:146
 msgid "Enter a valid username."
@@ -9637,7 +10300,7 @@ msgstr "اکاؤنٹ تبدیلیاں دی اجازت کیتے ورتݨ آلے \
 msgid "Invalid password."
 msgstr "غلط پاس ورڈ۔"
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:475
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "LDAP ورتݨ آلا بݨاوݨ ناکام تھی ڳیا: {error}"
@@ -9700,12 +10363,18 @@ msgstr "ورتݨ آلے دی حالت بدلݨ ناکام تھی ڳئی۔"
 msgid "Changing LDAP user password failed."
 msgstr "LDAP ورتݨ آلے دا پاس ورڈ بدلݨ ناکام تھی ڳیا۔"
 
-#: freedombox/modules/users/forms.py:482
+#: freedombox/modules/users/forms.py:455
+#, fuzzy
+#| msgid "An administrator account already exists."
+msgid "Administrator account already exists"
+msgstr "منتظم اکاؤنٹ پہلے کنوں موجود اے۔"
+
+#: freedombox/modules/users/forms.py:483
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr "نویں ورتݨ آلے کوں admin گروپ وچ شامل کرݨ ناکام تھی ڳیا: {error}"
 
-#: freedombox/modules/users/forms.py:505
+#: freedombox/modules/users/forms.py:506
 msgid "User account created, you are now logged in"
 msgstr "ورتݨ آلے دا اکاؤنٹ بݨ ڳیا، تساں ہنڑ لاگ ان تھی ڳئے او"
 
@@ -9772,10 +10441,11 @@ msgid ""
 "\"kwargs\": {}}' | sudo freedombox-cmd users remove_user\". If an account is "
 "already usable with %(box_name)s, skip this step."
 msgstr ""
-"ایہ اکاؤنٹ کمانڈ لائن کنوں مٹا تے %(box_name)s نال ورتݨ آلا اکاؤنٹ بݨاوݨ کیتے "
-"صفحہ تازہ کرو۔ کمانڈ لائن تے کمانڈ چلاو \"echo '{\\\"args\\\": [\\\"USERNAME\\"
-"\", \\\"AUTH_USER\\\", \\\"AUTH_PASSWORD\\\"], \\\"kwargs\\\": {}}' | sudo -"
-"u plinth %(box_name)s-cmd users delete_user\" یا، ایں قدم کوں چھوڑ ݙیو۔"
+"ایہ اکاؤنٹ کمانڈ لائن کنوں مٹا تے %(box_name)s نال ورتݨ آلا اکاؤنٹ بݨاوݨ "
+"کیتے صفحہ تازہ کرو۔ کمانڈ لائن تے کمانڈ چلاو \"echo '{\\\"args\\\": [\\"
+"\"USERNAME\\\", \\\"AUTH_USER\\\", \\\"AUTH_PASSWORD\\\"], \\\"kwargs\\\": "
+"{}}' | sudo -u plinth %(box_name)s-cmd users delete_user\" یا، ایں قدم کوں "
+"چھوڑ ݙیو۔"
 
 #: freedombox/modules/users/templates/users_firstboot.html:70
 msgid "Skip this step"
@@ -9973,8 +10643,8 @@ msgid ""
 "route all outgoing traffic from {box_name} through the VPN."
 msgstr ""
 "ایہ VPN فراہم کرݨ آلے نال ڳنڈھݨ کیتے ورتیا ون٘ڄ سڳدا اے جیہڑا WireGuard دی "
-"سہولت ݙیندا اے، تے {box_name} کنوں سارا ٻاہر ویندا ٹریفک VPN راہیں بھیجݨ کیتے"
-"۔"
+"سہولت ݙیندا اے، تے {box_name} کنوں سارا ٻاہر ویندا ٹریفک VPN راہیں بھیجݨ "
+"کیتے۔"
 
 #: freedombox/modules/wireguard/__init__.py:26
 #, python-brace-format
@@ -10090,8 +10760,8 @@ msgstr "سارا ٻاہر ویندا ٹریفک بھیجݨ کیتے ایہ ڳا�
 #: freedombox/modules/wireguard/forms.py:123
 msgid "Typically checked for a VPN service through which all traffic is sent."
 msgstr ""
-"عام طور تے VPN سروس کیتے چݨیا ویندا اے جیندے راہیں سارا ٹریفک بھیجیا ویندا اے"
-"۔"
+"عام طور تے VPN سروس کیتے چݨیا ویندا اے جیندے راہیں سارا ٹریفک بھیجیا ویندا "
+"اے۔"
 
 #: freedombox/modules/wireguard/manifest.py:54
 msgid "VPN client"
@@ -10109,9 +10779,9 @@ msgid ""
 "href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
 msgstr ""
 "%(box_name)s VPN سرور دا کم کریندا اے۔ ڈیوائس اوندے نال ڳنڈھ تے %(box_name)s "
-"دے انٹرنیٹ ڳانڈھے راہیں محفوظ طور تے ٹریفک بھیج سڳدن، چاہے اوہ کتھاں وی ہوون"
-"۔ ایندے کیتے <a href=\"%(bind_url)s\">Bind</a> ایپ انسٹال تے فعال کرݨی پوندی "
-"اے۔"
+"دے انٹرنیٹ ڳانڈھے راہیں محفوظ طور تے ٹریفک بھیج سڳدن، چاہے اوہ کتھاں وی "
+"ہوون۔ ایندے کیتے <a href=\"%(bind_url)s\">Bind</a> ایپ انسٹال تے فعال کرݨی "
+"پوندی اے۔"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:24
 msgid "Clients allowed to connect to this server:"
@@ -10454,8 +11124,8 @@ msgid ""
 "better URLs to your pages and posts."
 msgstr ""
 "تہاکوں سائٹ کوں ہیٹھاں عوامی طور تے دستیاب کرݨ کنوں پہلے ایپ تے ون٘ڄ تے "
-"WordPress سیٹ اپ چلاوݨا پوندا اے۔ صحیح ڈومین ناں نال {box_name} تے ون٘ڄو۔ اپݨے "
-"صفحیاں کیتے بہتر URL کیتے منتظم انٹرفیس وچ permalinks فعال کرو۔"
+"WordPress سیٹ اپ چلاوݨا پوندا اے۔ صحیح ڈومین ناں نال {box_name} تے ون٘ڄو۔ "
+"اپݨے صفحیاں کیتے بہتر URL کیتے منتظم انٹرفیس وچ permalinks فعال کرو۔"
 
 #: freedombox/modules/wordpress/__init__.py:31
 msgid ""
@@ -10520,9 +11190,9 @@ msgid ""
 "Zoph. For additional users, accounts must be created both in {box_name} and "
 "in Zoph with the same user name."
 msgstr ""
-"او {box_name} ورتݨ آلا جیہڑا Zoph سیٹ اپ کریسی، اوہ Zoph وچ منتظم وی بݨ ویسی۔ "
-"ودھیک ورتݨ آلیاں کیتے، {box_name} تے Zoph ݙوہیں وچ اوہو صارف ناں نال اکاؤنٹ "
-"بݨاوݨے پوندن۔"
+"او {box_name} ورتݨ آلا جیہڑا Zoph سیٹ اپ کریسی، اوہ Zoph وچ منتظم وی بݨ "
+"ویسی۔ ودھیک ورتݨ آلیاں کیتے، {box_name} تے Zoph ݙوہیں وچ اوہو صارف ناں نال "
+"اکاؤنٹ بݨاوݨے پوندن۔"
 
 #: freedombox/modules/zoph/__init__.py:57 freedombox/modules/zoph/manifest.py:6
 msgid "Zoph"
@@ -10559,8 +11229,8 @@ msgid ""
 "User account <strong>%(username)s</strong> will become the administrator "
 "account for Zoph."
 msgstr ""
-"ورتݨ آلا اکاؤنٹ <strong> %(username)s </strong> Zoph کیتے منتظم اکاؤنٹ بݨ ویسی"
-"۔"
+"ورتݨ آلا اکاؤنٹ <strong> %(username)s </strong> Zoph کیتے منتظم اکاؤنٹ بݨ "
+"ویسی۔"
 
 #: freedombox/network.py:31
 msgid "Generic"
@@ -10751,11 +11421,11 @@ msgid ""
 "freedombox/issues\">bug tracker</a> so we can fix it. Also, please attach "
 "the <a href=\"%(logs_url)s\">logs</a> to the bug report."
 msgstr ""
-"ایہ اندرونی خرابی اے تے ایہجھی ڳالھ کائنی جیہڑی تساں کیتی ہووے یا ٹھیک کر سڳو"
-"۔ مہربانی کر تے خرابی <a href=\"https://salsa.debian.org/freedombox-team/"
-"freedombox/issues\">بگ ٹریکر</a> تے رپورٹ کرو تاں جو اساں اونکوں ٹھیک کر سڳوں"
-"۔ ایندے علاوہ، مہربانی کر تے بگ رپورٹ نال <a href=\"%(logs_url)s\">لاگز</a> وی "
-"لا ݙیو۔"
+"ایہ اندرونی خرابی اے تے ایہجھی ڳالھ کائنی جیہڑی تساں کیتی ہووے یا ٹھیک کر "
+"سڳو۔ مہربانی کر تے خرابی <a href=\"https://salsa.debian.org/freedombox-team/"
+"freedombox/issues\">بگ ٹریکر</a> تے رپورٹ کرو تاں جو اساں اونکوں ٹھیک کر "
+"سڳوں۔ ایندے علاوہ، مہربانی کر تے بگ رپورٹ نال <a href=\"%(logs_url)s\">لاگز</"
+"a> وی لا ݙیو۔"
 
 #: freedombox/templates/app-header.html:27
 msgid "Installation"
@@ -10768,9 +11438,9 @@ msgid ""
 "freedombox-team/freedombox/issues\">bug tracker</a> and attach this log to "
 "the bug report."
 msgstr ""
-"ایہ ایں ایپ نال جڑیاں سروساں دے لاگز دیاں آخری سطراں ہن۔ جے تساں بگ رپورٹ کرݨ "
-"چاہندے او تاں <a href=\"https://salsa.debian.org/freedombox-team/freedombox/"
-"issues\">بگ ٹریکر</a> ورتو تے ایہ لاگ بگ رپورٹ نال لا ݙیو۔"
+"ایہ ایں ایپ نال جڑیاں سروساں دے لاگز دیاں آخری سطراں ہن۔ جے تساں بگ رپورٹ "
+"کرݨ چاہندے او تاں <a href=\"https://salsa.debian.org/freedombox-team/"
+"freedombox/issues\">بگ ٹریکر</a> ورتو تے ایہ لاگ بگ رپورٹ نال لا ݙیو۔"
 
 #: freedombox/templates/app-logs.html:27
 msgid ""
@@ -10916,8 +11586,8 @@ msgid ""
 "<em>%(service_name)s</em> is available only on internal networks or when the "
 "client is connected to %(box_name)s through VPN."
 msgstr ""
-"<em> %(service_name)s </em> صرف اندرونی نیٹ ورکاں تے یا جݙاں کلائنٹ VPN راہیں "
-"%(box_name)s نال جڑیا ہووے تاں دستیاب اے۔"
+"<em> %(service_name)s </em> صرف اندرونی نیٹ ورکاں تے یا جݙاں کلائنٹ VPN "
+"راہیں %(box_name)s نال جڑیا ہووے تاں دستیاب اے۔"
 
 #: freedombox/templates/internal-zone.html:26
 msgid "Currently there are no network interfaces configured as internal."
@@ -11090,6 +11760,111 @@ msgid ""
 msgstr ""
 "سارا ایپ ڈیٹا تے ترتیب ہمیشہ کیتے ختم تھی ویسی۔ ایپ نویں سرے توں ول انسٹال "
 "کیتی ون٘ڄ سڳدی اے۔"
+
+#: freedombox/utils.py:210 freedombox/utils.py:236
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} bytes"
+msgid "{disk_size} bytes"
+msgstr "{disk_size:.1f} بائٹس"
+
+#: freedombox/utils.py:214
+#, python-brace-format
+msgid "{disk_size:.1f} KiB"
+msgstr "{disk_size:.1f} KiB"
+
+#: freedombox/utils.py:218
+#, python-brace-format
+msgid "{disk_size:.1f} MiB"
+msgstr "{disk_size:.1f} MiB"
+
+#: freedombox/utils.py:222
+#, python-brace-format
+msgid "{disk_size:.1f} GiB"
+msgstr "{disk_size:.1f} GiB"
+
+#: freedombox/utils.py:225
+#, python-brace-format
+msgid "{disk_size:.1f} TiB"
+msgstr "{disk_size:.1f} TiB"
+
+#: freedombox/utils.py:240
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{disk_size:.1f} KB"
+msgstr "{disk_size:.1f} KiB"
+
+#: freedombox/utils.py:244
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{disk_size:.1f} MB"
+msgstr "{disk_size:.1f} MiB"
+
+#: freedombox/utils.py:248
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{disk_size:.1f} GB"
+msgstr "{disk_size:.1f} GiB"
+
+#: freedombox/utils.py:251
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{disk_size:.1f} TB"
+msgstr "{disk_size:.1f} TiB"
+
+#: freedombox/utils.py:259
+#, fuzzy
+#| msgid "Install"
+msgid "stalled"
+msgstr "انسٹال کرو"
+
+#: freedombox/utils.py:262
+#, python-brace-format
+msgid "{speed} bytes/s"
+msgstr ""
+
+#: freedombox/utils.py:266
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{speed:.1f} KiB/s"
+msgstr "{disk_size:.1f} KiB"
+
+#: freedombox/utils.py:270
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{speed:.1f} MiB/s"
+msgstr "{disk_size:.1f} MiB"
+
+#: freedombox/utils.py:274
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{speed:.1f} GiB/s"
+msgstr "{disk_size:.1f} GiB"
+
+#: freedombox/utils.py:277
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{speed:.1f} TiB/s"
+msgstr "{disk_size:.1f} TiB"
+
+#: freedombox/utils.py:285
+#, python-brace-format
+msgid "{duration} sec"
+msgstr ""
+
+#: freedombox/utils.py:288
+#, python-brace-format
+msgid "{minutes} min {seconds} sec"
+msgstr ""
+
+#: freedombox/utils.py:293
+#, python-brace-format
+msgid "{hours} hr {minutes} min"
+msgstr ""
+
+#: freedombox/utils.py:297
+#, python-brace-format
+msgid "{days} days {hours} hr"
+msgstr ""
 
 #: freedombox/views.py:94
 msgid "Here"
