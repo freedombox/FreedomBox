@@ -133,15 +133,16 @@ class CheckboxSelectMultipleWithReadOnly(forms.widgets.CheckboxSelectMultiple):
 
     """
 
+    def __init__(self, attrs=None, choices=(), readonly_choices=()):
+        super().__init__(attrs, choices)
+        self.readonly_choices = readonly_choices
+
     def create_option(self, name, value, label, selected, index, subindex=None,
                       attrs=None):
         option = super().create_option(name, value, label, selected, index,
                                        subindex, attrs)
-        if isinstance(option['label'], dict):
-            if option['label'].get('disabled'):
-                option['attrs']['disabled'] = 'disabled'
-
-            option['label'] = option['label']['label']
+        if value in self.readonly_choices:
+            option['attrs']['disabled'] = True
 
         return option
 

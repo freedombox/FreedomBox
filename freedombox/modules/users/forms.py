@@ -116,11 +116,7 @@ class GroupsFieldMixin:
 
             # Show choices only from groups declared by apps.
             if group_name in groups_dict:
-                label = groups_dict[group_name]
-                if group_name == 'admin' and self.is_last_admin_user:
-                    label = {'label': label, 'disabled': True}
-
-                choices.append((group_id, label))
+                choices.append((group_id, groups_dict[group_name]))
 
         self.fields['groups'].label = _('Permissions')
         self.fields['groups'].choices = choices
@@ -298,6 +294,10 @@ class UserUpdateForm(ValidNewUsernameCheckMixin, PasswordConfirmForm,
             'autocapitalize': 'none',
             'autocomplete': 'username'
         })
+
+        if self.is_last_admin_user:
+            admin_group_id = Group.objects.get(name='admin').id
+            self.fields['groups'].widget.readonly_choices = (admin_group_id, )
 
         if not is_user_admin(request):
             self.fields['is_active'].widget = forms.HiddenInput()
