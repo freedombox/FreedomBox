@@ -145,18 +145,3 @@ class CheckboxSelectMultipleWithReadOnly(forms.widgets.CheckboxSelectMultiple):
             option['attrs']['disabled'] = True
 
         return option
-
-
-class CheckboxSelectMultiple(forms.widgets.CheckboxSelectMultiple):
-    """CheckboxSelectMultiple with ids named after choices."""
-
-    def id_for_label(self, id_, index=None):
-        """
-        Make ids looks like id_groups_groupname where
-        a choice is like ('groupname', 'Group description').
-        """
-        if index is None:
-            return ''
-        if id_ and self.add_id_index:
-            id_ = '%s_%s' % (id_, list(self.choices)[int(index)][0])
-        return id_

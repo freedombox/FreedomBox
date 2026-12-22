@@ -195,7 +195,7 @@ class CreateUserForm(ValidNewUsernameCheckMixin, EmailFieldMixin,
         fields = ('username', 'email', 'password1', 'password2', 'groups',
                   'language', 'confirm_password')
         widgets = {
-            'groups': freedombox.forms.CheckboxSelectMultiple(),
+            'groups': forms.CheckboxSelectMultiple(),
         }
 
     def __init__(self, request, *args, **kwargs):
