@@ -1,0 +1,105 @@
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load extras %}
+
+<table class="table">
+  <tbody>
+    <tr>
+      <th>{% trans "Name" %}</th>
+      <td>{{ device.simple_name }}</td>
+    </tr>
+    <tr>
+      <th>{% trans "UUID" %}</th>
+      <td>{{ device.uuid }}</td>
+    </tr>
+    <tr>
+      <th>{% trans "Size" %}</th>
+      <td>{{ device.size|format_bytes }}, {{ device.size|format_bytes_si }}, {{ device.size }} {% trans "bytes" %}</td>
+    </tr>
+    <tr>
+      <th>{% trans "No. of devices" %}</th>
+      <td>{{ device.num_devices }}</td>
+    </tr>
+    <tr>
+      <th>{% trans "RAID Level" %}</th>
+      <td>{{ device.level_verbose }} ({{ device.level_description }})</td>
+    </tr>
+    {% if device.block_device.preferred_device %}
+      <tr>
+        <th>{% trans "Device" %}</th>
+        <td>{{ device.block_device.preferred_device }}</td>
+      </tr>
+    {% endif %}
+    {% if not hide_running %}
+      <tr>
+        <th>{% trans "Running" %}</th>
+        <td>
+          {% if device.running %}
+            {% trans "Yes" %}
+          {% else %}
+            {% trans "Stopped" %}
+          {% endif %}
+        </td>
+      </tr>
+    {% endif %}
+    {% if not hide_status %}
+      <tr>
+        <th>{% trans "Status" %}</th>
+        <td>
+          {% if not device.degraded %}
+            <span class="badge text-bg-success">
+              {% trans 'Healthy' %}
+            </span>
+          {% else %}
+            <span class="badge text-bg-danger">
+              {% blocktrans trimmed with no_of_devices=device.degraded %}
+                {{ no_of_devices }} devices degraded
+              {% endblocktrans %}
+            </span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endif %}
+    {% if not hide_operation and device.sync_action != 'idle' and device.sync_action  %}
+      <tr>
+        <th>{% trans "Operation" %}</th>
+        <td>
+          <strong>
+            {% if device.sync_action == 'resync' %}
+              {% trans "Redundancy is being recalculated after unclean shutdown or creation" %}
+            {% elif device.sync_action == 'recover' %}
+              {% trans "A spare device is being built to replace a failed/missing device" %}
+            {% elif device.sync_action == 'check' %}
+              {% trans "A full check of redundancy in progress, as requested" %}
+            {% elif device.sync_action == 'repair' %}
+              {% trans "A full check and repair is in progress, as requested" %}
+            {% endif %}
+          </strong>
+          <div class="progress" role="progressbar"
+               aria-label="{% trans 'Operation progress' %}"
+               aria-valuenow="{{ device.sync_percentage }}"
+               aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar w-{{ device.sync_percentage }}">
+              {{ device.sync_percentage }}%
+            </div>
+          </div>
+          <div class="d-flex flex-row">
+            <div class="me-auto">
+              {% blocktrans trimmed with sync_rate=device.sync_rate|format_speed %}
+                Speed: {{ sync_rate }}
+              {% endblocktrans %}
+            </div>
+            <div class="ms-auto">
+              {% blocktrans trimmed with time_remaining=device.sync_remaining_time_verbose %}
+              {{ time_remaining }} remaining
+              {% endblocktrans %}
+            </div>
+          </div>
+        </td>
+      </tr>
+    {% endif %}
+  </tbody>
+</table>

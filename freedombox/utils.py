@@ -197,3 +197,102 @@ class SafeFormatter(string.Formatter):
 def gettext_noop(message: str) -> str:
     """Do nothing. Using this method marks the string for translation."""
     return message
+
+
+def format_bytes(size: float) -> str:
+    """Return human readable disk size (in IEC units: KiB/MiB) from bytes."""
+    from django.utils.translation import gettext_lazy as _
+
+    if not size:
+        return '0'
+
+    if size < 1024:
+        return _('{disk_size} bytes').format(disk_size=size)
+
+    if size < 1024**2:
+        size /= 1024
+        return _('{disk_size:.1f} KiB').format(disk_size=size)
+
+    if size < 1024**3:
+        size /= 1024**2
+        return _('{disk_size:.1f} MiB').format(disk_size=size)
+
+    if size < 1024**4:
+        size /= 1024**3
+        return _('{disk_size:.1f} GiB').format(disk_size=size)
+
+    size /= 1024**4
+    return _('{disk_size:.1f} TiB').format(disk_size=size)
+
+
+def format_bytes_si(size: float) -> str:
+    """Return human readable disk size (in SI units: KB/MB) from bytes."""
+    from django.utils.translation import gettext_lazy as _
+
+    if not size:
+        return '0'
+
+    if size < 1000:
+        return _('{disk_size} bytes').format(disk_size=size)
+
+    if size < 1000**2:
+        size /= 1000
+        return _('{disk_size:.1f} KB').format(disk_size=size)
+
+    if size < 1000**3:
+        size /= 1000**2
+        return _('{disk_size:.1f} MB').format(disk_size=size)
+
+    if size < 1000**4:
+        size /= 1000**3
+        return _('{disk_size:.1f} GB').format(disk_size=size)
+
+    size /= 1000**4
+    return _('{disk_size:.1f} TB').format(disk_size=size)
+
+
+def format_speed(speed: float) -> str:
+    """Return human readable disk op. speed (KiB/s) from bytes/s."""
+    from django.utils.translation import gettext_lazy as _
+
+    if not speed:
+        return _('stalled')
+
+    if speed < 1024:
+        return _('{speed} bytes/s').format(speed=speed)
+
+    if speed < 1024**2:
+        speed /= 1024
+        return _('{speed:.1f} KiB/s').format(speed=speed)
+
+    if speed < 1024**3:
+        speed /= 1024**2
+        return _('{speed:.1f} MiB/s').format(speed=speed)
+
+    if speed < 1024**4:
+        speed /= 1024**3
+        return _('{speed:.1f} GiB/s').format(speed=speed)
+
+    speed /= 1024**4
+    return _('{speed:.1f} TiB/s').format(speed=speed)
+
+
+def format_duration(seconds: int) -> str:
+    """Return human readable duration from seconds."""
+    from django.utils.translation import gettext_lazy as _
+
+    if seconds < 60:
+        return _('{duration} sec').format(duration=seconds)
+
+    if seconds < 60 * 60:
+        return _('{minutes} min {seconds} sec').format(
+            minutes=int(seconds / 60), seconds=seconds % 60)
+
+    if seconds < 24 * 60 * 60:
+        minutes: int = int(seconds / 60)
+        return _('{hours} hr {minutes} min').format(hours=int(minutes / 60),
+                                                    minutes=minutes % 60)
+
+    hrs: int = int(seconds / (60 * 60))
+    return _('{days} days {hours} hr').format(days=int(hrs / 24),
+                                              hours=hrs % 24)

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load bootstrap %}
+{% load extras %}
+
+{% block content %}
+
+  <h3>{% trans "Add a New Member Device to Disk Array (RAID)" %}</h3>
+
+  {% if form.fields.device_to_add.choices %}
+    <div class="alert alert-danger d-flex align-items-center">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+      <div>
+        {% blocktrans trimmed %}
+        All data on the added device will be permanently wiped.
+        {% endblocktrans %}
+      </div>
+    </div>
+
+    <h4>{% trans "Disk Array Details" %}</h4>
+
+    <div class="btn-toolbar">
+      <button class="btn btn-default btn-sm collapsible-button collapsed"
+              data-bs-toggle="collapse"
+              data-bs-target="#raid-device-details-table" aria-expanded="false"
+              aria-controls="raid-device-details-table">
+        {% icon "chevron-right" %}
+        {% trans "Show" %}
+      </button>
+    </div>
+
+    <div id="raid-device-details-table" class="collapse">
+      {% include 'storage_raid_details.html' with device=device hide_running=True hide_operation=True %}
+    </div>
+
+    <h4>{% trans "Device to Add" %}</h4>
+
+    <form class="form form-add-edit" method="post">
+      {% csrf_token %}
+
+      {{ form|bootstrap }}
+
+      <input type="submit" class="btn btn-primary"
+             value="{% trans "Submit" %}"/>
+    </form>
+  {% else %}
+    <div class="alert alert-warning d-flex align-items-center">
+      <div class="me-2">
+        {% icon 'exclamation-triangle' %}
+        <span class="visually-hidden">{% trans "Caution:" %}</span>
+      </div>
+      <div>
+        {% blocktrans trimmed %}
+          There are no disk devices available that can be used in a disk array.
+          Ensure that intended devices are not mounted, part of other disk
+          arrays, or under use in other ways.
+        {% endblocktrans %}
+      </div>
+    </div>
+  {% endif %}
+
+{% endblock %}

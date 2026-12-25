@@ -329,7 +329,11 @@ def _run_diagnostics():
         # xgettext:no-python-format
         'Found {issue_count} issues during routine tests.')
     title = gettext_noop('Diagnostics results')
-    data = {'app_icon': 'fa-heartbeat', 'issue_count': issue_count}
+    data = {
+        'app_icon': 'fa-heartbeat',
+        'app_name': 'translate:' + gettext_noop('Diagnostics'),
+        'issue_count': issue_count
+    }
     actions = [{
         'type': 'link',
         'class': 'primary',

@@ -1,0 +1,24 @@
+{% comment %}
+# SPDX-License-Identifier: AGPL-3.0-or-later
+{% endcomment %}
+
+{% load i18n %}
+{% load static %}
+{% load extras %}
+
+<div class="notification-title">{{ title }}</div>
+
+<p>
+  {{ message }}
+</p>
+
+{% include 'storage_raid_details.html' with device=data hide_operation=True hide_running=True %}
+
+<div class="btn-toolbar">
+  <a href="{% url 'storage:raid-device' uuid=data.uuid %}" role="button"
+     class="btn btn-primary">
+    {% trans "View disk array" %}
+  </a>
+
+  {% include 'notifications-dismiss-button.html' with id=id %}
+</div>

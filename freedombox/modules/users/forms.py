@@ -451,7 +451,8 @@ class FirstBootForm(ValidNewUsernameCheckMixin, EmailFieldMixin,
         try:
             admin_group = auth.models.Group.objects.get(name='admin')
             if admin_group.user_set.exists():
-                raise ValidationError('Administrator account already exists')
+                raise ValidationError(
+                    _('Administrator account already exists'))
         except auth.models.Group.DoesNotExist:
             pass
 

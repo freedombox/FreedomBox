@@ -19,6 +19,7 @@ from django.utils.translation import gettext_lazy
 from django.views.decorators.http import require_POST
 from django.views.generic import FormView, TemplateView, View
 
+from freedombox import utils
 from freedombox.errors import FbxError
 from freedombox.modules import backups, storage
 from freedombox.views import AppView
@@ -213,7 +214,7 @@ class UploadArchiveView(FormView):
             #   the upload is finished.
             # - For restoring it's highly advisable to have at least as much
             #   free disk space as the file size.
-            context['max_filesize'] = storage.format_bytes(
+            context['max_filesize'] = utils.format_bytes(
                 mount_info['free_bytes'] / 2)
 
         return context

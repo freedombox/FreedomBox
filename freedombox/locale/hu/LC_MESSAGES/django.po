@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 01:31+0000\n"
+"POT-Creation-Date: 2026-12-21 15:38+0000\n"
 "PO-Revision-Date: 2025-06-04 15:01+0000\n"
 "Last-Translator: András Szűcs "
 "<andrascc86288f63c44cb5@users.noreply.hosted.weblate.org>\n"
@@ -252,7 +252,7 @@ msgstr "Ütemezett biztonsági mentés engedélyezése"
 #: freedombox/modules/backups/__init__.py:254
 #: freedombox/modules/backups/__init__.py:301
 #: freedombox/modules/privacy/__init__.py:84
-#: freedombox/modules/storage/__init__.py:326
+#: freedombox/modules/storage/__init__.py:303
 #: freedombox/modules/upgrades/__init__.py:152
 #, python-brace-format
 msgid "Go to {app_name}"
@@ -361,6 +361,10 @@ msgstr "Tároló"
 #: freedombox/modules/networks/templates/connection_show.html:76
 #: freedombox/modules/samba/templates/samba.html:66
 #: freedombox/modules/sharing/templates/sharing.html:33
+#: freedombox/modules/storage/templates/storage.html:120
+#: freedombox/modules/storage/templates/storage_raid_details.html:11
+#: freedombox/modules/storage/templates/storage_raid_device.html:60
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:97
 #: freedombox/modules/users/templates/users_passkeys.html:92
 #: freedombox/modules/wireguard/forms.py:70
 #: freedombox/modules/wireguard/templates/wireguard.html:29
@@ -522,7 +526,7 @@ msgstr "Válaszd ki az ellenőrzött SSH nyilvános kulcsot"
 #: freedombox/modules/backups/manifest.py:14
 #: freedombox/modules/backups/templates/backups_repository.html:92
 #: freedombox/modules/backups/templates/backups_restore.html:27
-#: freedombox/modules/backups/views.py:252
+#: freedombox/modules/backups/views.py:253
 #: freedombox/modules/snapshot/manifest.py:14
 #: freedombox/templates/toolbar.html:52 freedombox/templates/toolbar.html:53
 msgid "Restore"
@@ -619,7 +623,7 @@ msgid "{box_name} storage"
 msgstr "{box_name} Tárhely"
 
 #: freedombox/modules/backups/templates/backups.html:18
-#: freedombox/modules/backups/views.py:138
+#: freedombox/modules/backups/views.py:139
 msgid "Create a new backup"
 msgstr "Új biztonsági mentés létrehozása"
 
@@ -684,6 +688,13 @@ msgstr ""
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:17
 #: freedombox/modules/power/templates/power_busy_warning.html:12
 #: freedombox/modules/snapshot/templates/snapshot_not_supported.html:14
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:18
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:57
+#: freedombox/modules/storage/templates/storage_raid_create.html:18
+#: freedombox/modules/storage/templates/storage_raid_create.html:41
+#: freedombox/modules/storage/templates/storage_raid_delete.html:19
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:17
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:32
 #: freedombox/modules/upgrades/templates/backports-firstboot.html:36
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade-confirm.html:18
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:46
@@ -852,115 +863,115 @@ msgstr ""
 msgid "Verify Host"
 msgstr "Állomás ellenőrzése"
 
-#: freedombox/modules/backups/views.py:44
+#: freedombox/modules/backups/views.py:45
 msgid "SSH host public key could not be verified."
 msgstr "SSH-állomás nyilvános kulcsa nem ellenőrizhető le."
 
-#: freedombox/modules/backups/views.py:47
+#: freedombox/modules/backups/views.py:48
 msgid "Authentication to remote server failed."
 msgstr "A távoli szerverrel végzett hitelesítés sikertelen."
 
-#: freedombox/modules/backups/views.py:50
+#: freedombox/modules/backups/views.py:51
 #, fuzzy
 #| msgid "Error establishing connection to server: {}"
 msgid "Error establishing connection to server: {} {} {}"
 msgstr "Hiba lépett fel a szerverhez kapcsolódás során: {}"
 
-#: freedombox/modules/backups/views.py:82
+#: freedombox/modules/backups/views.py:83
 msgid "Backup schedule updated."
 msgstr "A biztonsági mentések készítésének ütemezése frissítve."
 
-#: freedombox/modules/backups/views.py:101
+#: freedombox/modules/backups/views.py:102
 msgid "Schedule Backups"
 msgstr "Biztonsági mentések ütemezése"
 
-#: freedombox/modules/backups/views.py:162
+#: freedombox/modules/backups/views.py:163
 msgid "Archive created."
 msgstr "Archívum létrehozva."
 
-#: freedombox/modules/backups/views.py:174
+#: freedombox/modules/backups/views.py:175
 msgid "Delete Archive"
 msgstr "Archívum törlése"
 
-#: freedombox/modules/backups/views.py:187
+#: freedombox/modules/backups/views.py:188
 msgid "Archive deleted."
 msgstr "Archívum törölve."
 
-#: freedombox/modules/backups/views.py:201
+#: freedombox/modules/backups/views.py:202
 msgid "Upload and restore a backup"
 msgstr "Biztonsági mentések feltöltése és visszaállítása"
 
-#: freedombox/modules/backups/views.py:230
+#: freedombox/modules/backups/views.py:231
 #, fuzzy
 #| msgid "Logged out successfully."
 msgid "Upload successful."
 msgstr "Sikeres kijelentkezés."
 
-#: freedombox/modules/backups/views.py:268
+#: freedombox/modules/backups/views.py:269
 msgid "No backup file found."
 msgstr "Nem található biztonsági mentési fájl."
 
-#: freedombox/modules/backups/views.py:276
+#: freedombox/modules/backups/views.py:277
 msgid "Restore from uploaded file"
 msgstr "Visszaállítás a feltöltött fájlból"
 
-#: freedombox/modules/backups/views.py:290
-#: freedombox/modules/backups/views.py:311
+#: freedombox/modules/backups/views.py:291
+#: freedombox/modules/backups/views.py:312
 msgid "Restored files from backup."
 msgstr "Visszaállított fájlok a biztonsági mentésből."
 
-#: freedombox/modules/backups/views.py:341
+#: freedombox/modules/backups/views.py:342
 msgid "No additional disks available to add a repository."
 msgstr "Nincs további lemez amit a tárolóhoz lehetne adni."
 
-#: freedombox/modules/backups/views.py:349
+#: freedombox/modules/backups/views.py:350
 msgid "Create backup repository"
 msgstr "Biztonsági mentési tároló létrehozása"
 
-#: freedombox/modules/backups/views.py:364
+#: freedombox/modules/backups/views.py:365
 #, fuzzy
 #| msgid "Added new remote SSH repository."
 msgid "Added new repository."
 msgstr "Új távoli SSH tároló hozzáadva."
 
-#: freedombox/modules/backups/views.py:386
+#: freedombox/modules/backups/views.py:387
 msgid "Create remote backup repository"
 msgstr "Távoli biztonsági mentési tároló létrehozása"
 
-#: freedombox/modules/backups/views.py:412
+#: freedombox/modules/backups/views.py:413
 msgid "Added new remote SSH repository."
 msgstr "Új távoli SSH tároló hozzáadva."
 
-#: freedombox/modules/backups/views.py:434
+#: freedombox/modules/backups/views.py:435
 msgid "Verify SSH hostkey"
 msgstr "SSH-állomáskulcs ellenőrzése"
 
-#: freedombox/modules/backups/views.py:468
+#: freedombox/modules/backups/views.py:469
 msgid "SSH host already verified."
 msgstr "Az SSH-állomás már ellenőrzött."
 
-#: freedombox/modules/backups/views.py:475
+#: freedombox/modules/backups/views.py:476
 msgid "SSH host verified."
 msgstr "SSH-állomás leellenőrizve."
 
-#: freedombox/modules/backups/views.py:490
+#: freedombox/modules/backups/views.py:491
 msgid "Repository removed."
 msgstr "Tároló eltávolítva."
 
-#: freedombox/modules/backups/views.py:504
+#: freedombox/modules/backups/views.py:505
 msgid "Remove Repository"
 msgstr "Tároló eltávolítása"
 
-#: freedombox/modules/backups/views.py:514
+#: freedombox/modules/backups/views.py:515
 msgid "Repository removed. Backups were not deleted."
 msgstr "Tároló eltávolítva. A biztonsági mentések nem lettek törölve."
 
-#: freedombox/modules/backups/views.py:525
+#: freedombox/modules/backups/views.py:526
 msgid "Unmounting failed!"
 msgstr "Lecsatolás sikertelen!"
 
-#: freedombox/modules/backups/views.py:542
-#: freedombox/modules/backups/views.py:546
+#: freedombox/modules/backups/views.py:543
+#: freedombox/modules/backups/views.py:547
 msgid "Mounting failed"
 msgstr "Felcsatolás sikertelen"
 
@@ -1242,6 +1253,10 @@ msgstr "Kiszolgált tartományok"
 #: freedombox/modules/networks/templates/connection_show.html:96
 #: freedombox/modules/samba/templates/samba.html:65
 #: freedombox/modules/storage/templates/storage.html:27
+#: freedombox/modules/storage/templates/storage_raid_delete.html:40
+#: freedombox/modules/storage/templates/storage_raid_delete.html:70
+#: freedombox/modules/storage/templates/storage_raid_device.html:137
+#: freedombox/modules/storage/templates/storage_raid_device.html:167
 msgid "Type"
 msgstr "Típus"
 
@@ -1484,9 +1499,11 @@ msgstr "Megosztás"
 
 #: freedombox/modules/cockpit/manifest.py:25
 #: freedombox/modules/storage/__init__.py:47
-#: freedombox/modules/storage/__init__.py:319
+#: freedombox/modules/storage/__init__.py:296
+#: freedombox/modules/storage/__init__.py:327
 #: freedombox/modules/storage/__init__.py:350
-#: freedombox/modules/storage/__init__.py:396
+#: freedombox/modules/storage/__init__.py:394
+#: freedombox/modules/storage/__init__.py:444
 msgid "Storage"
 msgstr "Tárhely"
 
@@ -1824,6 +1841,7 @@ msgstr ""
 
 #: freedombox/modules/diagnostics/__init__.py:61
 #: freedombox/modules/diagnostics/__init__.py:256
+#: freedombox/modules/diagnostics/__init__.py:334
 msgid "Diagnostics"
 msgstr "Hibaellenőrzés"
 
@@ -1898,7 +1916,7 @@ msgstr ""
 msgid "Diagnostics results"
 msgstr "Az ellenőrzés eredménye"
 
-#: freedombox/modules/diagnostics/__init__.py:336
+#: freedombox/modules/diagnostics/__init__.py:340
 #, fuzzy
 #| msgid "Diagnostic Results"
 msgid "Go to diagnostics results"
@@ -2333,6 +2351,7 @@ msgstr "IP-címek"
 #: freedombox/modules/dynamicdns/templates/dynamicdns.html:30
 #: freedombox/modules/letsencrypt/templates/letsencrypt.html:27
 #: freedombox/modules/storage/templates/storage.html:29
+#: freedombox/modules/storage/templates/storage_raid_device.html:64
 #: freedombox/modules/users/templates/users_passkeys.html:96
 msgid "Actions"
 msgstr "Műveletek"
@@ -2587,6 +2606,8 @@ msgstr ""
 #: freedombox/modules/matrixsynapse/templates/matrix-synapse.html:17
 #: freedombox/modules/networks/templates/connection_show.html:259
 #: freedombox/modules/samba/templates/samba.html:67
+#: freedombox/modules/storage/templates/storage.html:124
+#: freedombox/modules/storage/templates/storage_raid_details.html:50
 #: freedombox/modules/tor/templates/tor.html:23
 #: freedombox/modules/upgrades/templates/upgrades_configure.html:20
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:79
@@ -3252,6 +3273,7 @@ msgid "Permitted (external only)"
 msgstr "Engedélyezett (csak külső)"
 
 #: freedombox/modules/firewall/templates/firewall.html:67
+#: freedombox/modules/storage/udisks2.py:438
 msgid "Blocked"
 msgstr "Blokkolva"
 
@@ -3267,7 +3289,7 @@ msgstr ""
 
 #: freedombox/modules/firewall/templates/firewall.html:88
 #: freedombox/modules/networks/templates/networks_configuration.html:22
-#: freedombox/modules/storage/templates/storage.html:94
+#: freedombox/modules/storage/templates/storage.html:158
 msgid "Advanced"
 msgstr "Haladó"
 
@@ -6205,6 +6227,11 @@ msgstr "Elsődleges kapcsolat"
 
 #: freedombox/modules/networks/templates/connection_show.html:82
 #: freedombox/modules/storage/templates/storage.html:24
+#: freedombox/modules/storage/templates/storage_raid_delete.html:69
+#: freedombox/modules/storage/templates/storage_raid_details.html:32
+#: freedombox/modules/storage/templates/storage_raid_device.html:63
+#: freedombox/modules/storage/templates/storage_raid_device.html:166
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:105
 msgid "Device"
 msgstr "Eszköz"
 
@@ -6290,7 +6317,7 @@ msgstr "DNS-szerver"
 
 #: freedombox/modules/networks/templates/connection_show.html:212
 #: freedombox/modules/networks/templates/connection_show.html:253
-#: freedombox/modules/storage/forms.py:132
+#: freedombox/modules/storage/forms.py:133
 msgid "Default"
 msgstr "Alapértelmezett"
 
@@ -6524,6 +6551,8 @@ msgstr "Frissítés…"
 #: freedombox/modules/networks/templates/router_configuration_update.html:19
 #: freedombox/modules/pagekite/templates/pagekite_custom_services.html:34
 #: freedombox/modules/sharing/templates/sharing_add_edit.html:24
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:51
+#: freedombox/modules/storage/templates/storage_raid_create.html:35
 #: freedombox/templates/form.html:22
 msgid "Submit"
 msgstr "Küldés"
@@ -8077,11 +8106,11 @@ msgstr "Művelet"
 msgid "FreedomBox OS disk"
 msgstr "FreedomBox OS lemez"
 
-#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:140
+#: freedombox/modules/samba/views.py:60 freedombox/modules/storage/forms.py:141
 msgid "Open Share"
 msgstr "Nyílt megosztás"
 
-#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:138
+#: freedombox/modules/samba/views.py:64 freedombox/modules/storage/forms.py:139
 msgid "Group Share"
 msgstr "Csoport megosztás"
 
@@ -8287,10 +8316,13 @@ msgid "Sandbox Coverage"
 msgstr "Elszigeteltség mértéke"
 
 #: freedombox/modules/security/templates/security_report.html:58
+#: freedombox/modules/storage/templates/storage_raid_device.html:74
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:92
 msgid "N/A"
 msgstr "N/A"
 
 #: freedombox/modules/security/templates/security_report.html:60
+#: freedombox/modules/storage/templates/storage_raid_details.html:41
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:49
 msgid "Yes"
 msgstr "Igen"
@@ -8989,103 +9021,78 @@ msgstr ""
 "fel- és lecsatolhatsz cserélhető adathordozókat, kibővítheted a root "
 "partíciót, stb."
 
-#: freedombox/modules/storage/__init__.py:227
-#, python-brace-format
-msgid "{disk_size:.1f} bytes"
-msgstr "{disk_size:.1f} byte"
-
 #: freedombox/modules/storage/__init__.py:231
-#, python-brace-format
-msgid "{disk_size:.1f} KiB"
-msgstr "{disk_size:.1f} KiB"
-
-#: freedombox/modules/storage/__init__.py:235
-#, python-brace-format
-msgid "{disk_size:.1f} MiB"
-msgstr "{disk_size:.1f} MiB"
-
-#: freedombox/modules/storage/__init__.py:239
-#, python-brace-format
-msgid "{disk_size:.1f} GiB"
-msgstr "{disk_size:.1f} GiB"
-
-#: freedombox/modules/storage/__init__.py:242
-#, python-brace-format
-msgid "{disk_size:.1f} TiB"
-msgstr "{disk_size:.1f} TiB"
-
-#: freedombox/modules/storage/__init__.py:254
 msgid "The operation failed."
 msgstr "A művelet sikertelen."
 
-#: freedombox/modules/storage/__init__.py:256
+#: freedombox/modules/storage/__init__.py:233
 msgid "The operation was cancelled."
 msgstr "A művelet meg lett szakítva."
 
-#: freedombox/modules/storage/__init__.py:258
+#: freedombox/modules/storage/__init__.py:235
 msgid "The device is already unmounting."
 msgstr "Az eszköz leválasztása már folyamatban van."
 
-#: freedombox/modules/storage/__init__.py:260
+#: freedombox/modules/storage/__init__.py:237
 msgid "The operation is not supported due to missing driver/tool support."
 msgstr ""
 "A művelet nem támogatott a hiányzó illesztőprogram/eszköz támogatása miatt."
 
-#: freedombox/modules/storage/__init__.py:263
+#: freedombox/modules/storage/__init__.py:240
 msgid "The operation timed out."
 msgstr "A művelet túllépte az időkorlátot."
 
-#: freedombox/modules/storage/__init__.py:265
+#: freedombox/modules/storage/__init__.py:242
 msgid "The operation would wake up a disk that is in a deep-sleep state."
 msgstr ""
 "A művelet fel fogja ébreszteni a lemezt, amely mély-alvó állapotban van."
 
-#: freedombox/modules/storage/__init__.py:268
+#: freedombox/modules/storage/__init__.py:245
 msgid "Attempting to unmount a device that is busy."
 msgstr "Foglalt eszköz leválasztásának a kísérlete."
 
-#: freedombox/modules/storage/__init__.py:270
+#: freedombox/modules/storage/__init__.py:247
 msgid "The operation has already been cancelled."
 msgstr "A művelet már meg lett szakítva."
 
-#: freedombox/modules/storage/__init__.py:272
-#: freedombox/modules/storage/__init__.py:274
-#: freedombox/modules/storage/__init__.py:276
+#: freedombox/modules/storage/__init__.py:249
+#: freedombox/modules/storage/__init__.py:251
+#: freedombox/modules/storage/__init__.py:253
 msgid "Not authorized to perform the requested operation."
 msgstr "Nem vagy jogosult végrehajtani a kért műveletet."
 
-#: freedombox/modules/storage/__init__.py:278
+#: freedombox/modules/storage/__init__.py:255
 msgid "The device is already mounted."
 msgstr "Az eszköz már fel lett csatolva."
 
-#: freedombox/modules/storage/__init__.py:280
+#: freedombox/modules/storage/__init__.py:257
 msgid "The device is not mounted."
 msgstr "Az eszköz nincs felcsatolva."
 
-#: freedombox/modules/storage/__init__.py:282
+#: freedombox/modules/storage/__init__.py:259
 msgid "Not permitted to use the requested option."
 msgstr "Nem használhatod a kért lehetőséget."
 
-#: freedombox/modules/storage/__init__.py:284
+#: freedombox/modules/storage/__init__.py:261
 msgid "The device is mounted by another user."
 msgstr "Az eszközt egy másik felhasználó felcsatolva."
 
-#: freedombox/modules/storage/__init__.py:314
+#: freedombox/modules/storage/__init__.py:291
 #, no-python-format, python-brace-format
 msgid "Low space on system partition: {percent_used}% used, {free_space} free."
 msgstr ""
 "Kevés a szabad hely a rendszerpartíción: {percent_used}% felhasználva, "
 "{free_space} szabad."
 
-#: freedombox/modules/storage/__init__.py:316
+#: freedombox/modules/storage/__init__.py:293
 msgid "Low disk space"
 msgstr "Kevés tárhely"
 
-#: freedombox/modules/storage/__init__.py:344
+#: freedombox/modules/storage/__init__.py:321
 msgid "Disk failure imminent"
 msgstr "Lemezhiba várható"
 
-#: freedombox/modules/storage/__init__.py:346
+#: freedombox/modules/storage/__init__.py:323
 #, python-brace-format
 msgid ""
 "Disk {id} is reporting that it is likely to fail in the near future. Copy "
@@ -9094,65 +9101,130 @@ msgstr ""
 "A {id} lemez azt jelzi, hogy a közeljövőben valószínűleg meghibásodik. "
 "Másold át az adatokat, amíg még lehet, és cseréld ki a meghajtót."
 
-#: freedombox/modules/storage/__init__.py:390
+#: freedombox/modules/storage/__init__.py:344
+msgid "Disk array (RAID) degraded"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:346
+msgid ""
+"A disk array is reporting that one or more of its members devices have "
+"degraded. Replace them immediately to avoid data loss."
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:383
+msgid "You can create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:385
+msgid ""
+"Disk arrays can tolerate failure of one or more disk drives without losing "
+"data. If you have two or more disk drives in addition to primary operation "
+"system drive, it is recommended that you create a disk array with them to "
+"store data. The following drives are available:"
+msgstr ""
+
+#: freedombox/modules/storage/__init__.py:438
 #, no-python-format
 msgid ""
 "You cannot save configuration changes. Try rebooting the system. If the "
 "problem persists after a reboot, check the storage device for errors."
 msgstr ""
 
-#: freedombox/modules/storage/__init__.py:393
+#: freedombox/modules/storage/__init__.py:441
 #, fuzzy
 #| msgid "Root Filesystem"
 msgid "Read-only root filesystem"
 msgstr "Gyökérfájlrendszer"
 
-#: freedombox/modules/storage/__init__.py:403
+#: freedombox/modules/storage/__init__.py:451
 #, fuzzy
 #| msgid "Power"
 msgid "Go to Power"
 msgstr "Leállítás"
 
-#: freedombox/modules/storage/__init__.py:447
+#: freedombox/modules/storage/__init__.py:495
 #: freedombox/modules/storage/tests/test_storage.py:406
 msgid "grub package is configured"
 msgstr ""
 
-#: freedombox/modules/storage/forms.py:63
+#: freedombox/modules/storage/forms.py:64
 msgid "Invalid directory name."
 msgstr "Érvénytelen könyvtárnév."
 
-#: freedombox/modules/storage/forms.py:73
+#: freedombox/modules/storage/forms.py:74
 msgid "Directory does not exist."
 msgstr "A könyvtár nem létezik."
 
-#: freedombox/modules/storage/forms.py:75
+#: freedombox/modules/storage/forms.py:76
 msgid "Path is not a directory."
 msgstr "Az elérési út nem könyvtár."
 
-#: freedombox/modules/storage/forms.py:79
+#: freedombox/modules/storage/forms.py:80
 msgid "Directory is not readable by the user."
 msgstr "A könyvtár nem olvasható a felhasználó által."
 
-#: freedombox/modules/storage/forms.py:82
+#: freedombox/modules/storage/forms.py:83
 msgid "Directory is not writable by the user."
 msgstr "A felhasználónak nincs írási jogosultsága a könyvtár felett."
 
-#: freedombox/modules/storage/forms.py:87
+#: freedombox/modules/storage/forms.py:88
 msgid "Directory"
 msgstr "Könyvtár"
 
-#: freedombox/modules/storage/forms.py:89
+#: freedombox/modules/storage/forms.py:90
 msgid "Subdirectory (optional)"
 msgstr "Alkönyvtár (opcionális)"
 
-#: freedombox/modules/storage/forms.py:136
+#: freedombox/modules/storage/forms.py:137
 msgid "Share"
 msgstr "Megosztás"
 
-#: freedombox/modules/storage/forms.py:144
+#: freedombox/modules/storage/forms.py:145
 msgid "Other directory (specify below)"
 msgstr "Egyéb könyvtár (add meg alább)"
+
+#: freedombox/modules/storage/forms.py:164
+#, fuzzy
+#| msgid "Name of the share"
+msgid "Name of the disk array"
+msgstr "Megosztás neve"
+
+#: freedombox/modules/storage/forms.py:166
+msgid "Must use English alphabets, numbers, dot, hyphen, or underscore."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:170
+msgid "Level"
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:171
+msgid "This decides how many devices may fail before data loss occurs."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:175
+#, fuzzy
+#| msgid "Name Services"
+msgid "Member devices"
+msgstr "Névszolgáltatások"
+
+#: freedombox/modules/storage/forms.py:176
+msgid "Select the devices to create disk array with."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:212
+#, python-brace-format
+msgid "At least {no_of_devices} devices are required for this level."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:223
+msgid ""
+"At least two of the devices are from the same disk drive. The disk array "
+"will not be able to tolerate that disk drive's failure."
+msgstr ""
+
+#: freedombox/modules/storage/forms.py:234
+msgid "Select the device to add to the disk array"
+msgstr ""
 
 #: freedombox/modules/storage/manifest.py:9
 #, fuzzy
@@ -9181,6 +9253,8 @@ msgid "The following storage devices are in use:"
 msgstr "A következő tárhelyek vannak használatban:"
 
 #: freedombox/modules/storage/templates/storage.html:25
+#: freedombox/modules/storage/templates/storage_raid_delete.html:44
+#: freedombox/modules/storage/templates/storage_raid_device.html:141
 msgid "Label"
 msgstr "Címke"
 
@@ -9209,11 +9283,68 @@ msgstr ""
 
 #: freedombox/modules/storage/templates/storage.html:90
 #: freedombox/modules/storage/templates/storage_expand.html:24
-#: freedombox/modules/storage/views.py:55
+#: freedombox/modules/storage/views.py:58
 msgid "Expand Root Partition"
 msgstr "Root partíció kibővítése"
 
-#: freedombox/modules/storage/templates/storage.html:96
+#: freedombox/modules/storage/templates/storage.html:94
+msgid "Disk Arrays (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:97
+msgid ""
+"Disk arrays allow combining multiple disk drives into a single storage "
+"device that can tolerate failure of one or more disk drives without losing "
+"data."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:106
+#: freedombox/modules/storage/templates/storage.html:109
+#, fuzzy
+#| msgid "Create User"
+msgid "Create a disk array"
+msgstr "Felhasználó létrehozása"
+
+#: freedombox/modules/storage/templates/storage.html:114
+#, fuzzy
+#| msgid "Cannot test: No domains are configured."
+msgid "No RAID devices configured."
+msgstr "Sikertelen tesztelés: Nincsenek konfigurált domainek."
+
+#: freedombox/modules/storage/templates/storage.html:121
+#: freedombox/modules/storage/templates/storage_raid_delete.html:48
+#: freedombox/modules/storage/templates/storage_raid_delete.html:71
+#: freedombox/modules/storage/templates/storage_raid_details.html:19
+#: freedombox/modules/storage/templates/storage_raid_device.html:61
+#: freedombox/modules/storage/templates/storage_raid_device.html:145
+#: freedombox/modules/storage/templates/storage_raid_device.html:169
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:101
+msgid "Size"
+msgstr "Méret"
+
+#: freedombox/modules/storage/templates/storage.html:122
+#: freedombox/modules/storage/templates/storage_raid_details.html:27
+msgid "RAID Level"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:123
+#, fuzzy
+#| msgid "Devices"
+msgid "No. of Devices"
+msgstr "Eszközök"
+
+#: freedombox/modules/storage/templates/storage.html:141
+#: freedombox/modules/storage/templates/storage_raid_details.html:54
+msgid "Healthy"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:145
+#: freedombox/modules/storage/templates/storage_raid_details.html:58
+#, python-format
+msgid "%(no_of_devices)s devices degraded"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage.html:160
 msgid ""
 "Advanced storage operations such as disk partitioning and RAID management "
 "are provided by the <a href=\"/_cockpit/storage\">Cockpit</a> app."
@@ -9232,29 +9363,554 @@ msgstr ""
 "%(expandable_root_size)s további szabad tárterület lesz elérhető a root "
 "partíción."
 
-#: freedombox/modules/storage/views.py:67
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:12
+msgid "Add a New Member Device to Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:21
+msgid "All data on the added device will be permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:27
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:69
+msgid "Disk Array Details"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:35
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:76
+msgid "Show"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:43
+#, fuzzy
+#| msgid "Device"
+msgid "Device to Add"
+msgstr "Eszköz"
+
+#: freedombox/modules/storage/templates/storage_raid_add_member.html:60
+#: freedombox/modules/storage/templates/storage_raid_create.html:44
+msgid ""
+"There are no disk devices available that can be used in a disk array. Ensure "
+"that intended devices are not mounted, part of other disk arrays, or under "
+"use in other ways."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:12
+msgid "Create a New Disk Array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_create.html:22
+msgid ""
+"All data stored on the selected devices and filesystems in them will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_creation_notification.html:25
+#, fuzzy
+#| msgid "Create Library"
+msgid "Create disk array"
+msgstr "Könyvtár létrehozása"
+
+#: freedombox/modules/storage/templates/storage_raid_degraded_notification.html:20
+msgid "View disk array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:11
+#, fuzzy, python-format
+#| msgid "Delete Archive %(name)s"
+msgid "Delete Disk Array (RAID): %(name)s?"
+msgstr "%(name)s archívum törlése"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:23
+msgid ""
+"All data stored on the disk array and filesystems inside it will be "
+"permanently wiped."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:36
+#: freedombox/modules/storage/templates/storage_raid_device.html:133
+#, fuzzy
+#| msgid "Filesystem"
+msgid "Filesystem"
+msgstr "Fájlrendszer"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:49
+#: freedombox/modules/storage/templates/storage_raid_details.html:20
+#: freedombox/modules/storage/templates/storage_raid_device.html:146
+msgid "bytes"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:52
+#: freedombox/modules/storage/templates/storage_raid_delete.html:72
+#: freedombox/modules/storage/templates/storage_raid_device.html:149
+#, fuzzy
+#| msgid "Mount Point"
+msgid "Mount points"
+msgstr "Csatolási pont"
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:63
+msgid "Partitions to Delete"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:68
+#: freedombox/modules/storage/templates/storage_raid_device.html:165
+msgid "#"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:100
+#: freedombox/modules/storage/templates/storage_raid_device.html:191
+msgid "Unformatted Data"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_delete.html:108
+msgid "Wipe All Data and Delete Disk Array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:15
+msgid "UUID"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:23
+msgid "No. of devices"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:38
+#, fuzzy
+#| msgid "Not running"
+msgid "Running"
+msgstr "Nem fut"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:43
+msgid "Stopped"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:68
+#, fuzzy
+#| msgid "RSS Feed Generator"
+msgid "Operation"
+msgstr "RSS-hírfolyam generátor"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:72
+msgid "Redundancy is being recalculated after unclean shutdown or creation"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:74
+msgid "A spare device is being built to replace a failed/missing device"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:76
+msgid "A full check of redundancy in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:78
+msgid "A full check and repair is in progress, as requested"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:82
+msgid "Operation progress"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:91
+#, fuzzy, python-format
+#| msgid "Delete site %(site)s"
+msgid "Speed: %(sync_rate)s"
+msgstr "%(site)s webhely törlése"
+
+#: freedombox/modules/storage/templates/storage_raid_details.html:96
+#, python-format
+msgid "%(time_remaining)s remaining"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:18
+#, python-format
+msgid "Disk Array (RAID): %(name)s"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:34
+#: freedombox/modules/storage/templates/storage_raid_device.html:35
+#, fuzzy
+#| msgid "Delete User"
+msgid "Delete disk array"
+msgstr "Felhasználó törlése"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:45
+#, fuzzy
+#| msgid "Devices"
+msgid "Member Devices"
+msgstr "Eszközök"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:49
+#: freedombox/modules/storage/templates/storage_raid_device.html:52
+#, fuzzy
+#| msgid "Add Service"
+msgid "Add a member device"
+msgstr "Szolgáltatás hozzáadása"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:59
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:87
+msgid "Slot #"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:62
+#, fuzzy
+#| msgid "Read"
+msgid "Read errors"
+msgstr "Olvas"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:84
+msgid "Remove this member from array"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:95
+msgid "❗ This device has failed and must be replaced. Start by removing it."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:98
+msgid "This device is fully synchronized and operating normally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:100
+msgid "This device has been marked for use as a journal for other devices."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:102
+msgid ""
+"This device is unused. It will be used when one of the other devices fail."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:104
+msgid "An error has occurred and writes are not currently allowed."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:106
+msgid "Reading from this device is avoided, if possible."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:108
+msgid "An error has been seen on this device."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:110
+msgid "This device is a candidate to be replaced."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:112
+#, fuzzy
+#| msgid "The device is mounted by another user."
+msgid "This device is a replacement for another device."
+msgstr "Az eszközt egy másik felhasználó felcsatolva."
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:114
+msgid "Information about bad blocks on this device is stored externally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:116
+msgid "Retries for failures on this device will be attempted minimally."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:160
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition Table"
+msgstr "Partíció kibővítése"
+
+#: freedombox/modules/storage/templates/storage_raid_device.html:168
+#, fuzzy
+#| msgid "Start Setup"
+msgid "Starts at"
+msgstr "Beállítás elkezdése"
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:11
+msgid "Remove Member Device from Disk Array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:21
+msgid ""
+"This disk array does not provide redundancy. Removing a member device may "
+"result in permanent loss of all data on the array and render the disk array "
+"inoperable."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:36
+msgid ""
+"One or more members of this disk array are faulty. Removing additional "
+"member devices may result in permanent loss of all data on the array and "
+"render the disk array inoperable. Instead, consider replacing the faulty "
+"device first."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:46
+msgid "Note:"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:49
+msgid ""
+"After removing the member device, you may disconnect it and replace it with "
+"another disk drive of the same or higher capacity."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:55
+msgid ""
+"Turn off the machine before disconnecting the drive if your machine does not "
+"support \"hot-swapping\"."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:61
+msgid ""
+"Next, the new drive needs to be added as a member of the disk array. The "
+"disk array will reconstruct the data for the new device from the other "
+"devices. This operation usually takes a lot of time."
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:83
+msgid "Member Details"
+msgstr ""
+
+#: freedombox/modules/storage/templates/storage_raid_remove_member.html:116
+#, fuzzy
+#| msgid "Remove Repository"
+msgid "Remove Member"
+msgstr "Tároló eltávolítása"
+
+#: freedombox/modules/storage/udisks2.py:277
+#, fuzzy
+#| msgid "Partition Expansion"
+msgid "Partition"
+msgstr "Partíció kibővítése"
+
+#: freedombox/modules/storage/udisks2.py:283
+msgid "Drive"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:287
+#, python-brace-format
+msgid "(Serial: {drive_serial_number})"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:341
+#: freedombox/modules/storage/udisks2.py:345
+#, fuzzy
+#| msgid "External"
+msgid "Extended"
+msgstr "Külső"
+
+#: freedombox/modules/storage/udisks2.py:342
+msgid "NTFS"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:343
+#: freedombox/modules/storage/udisks2.py:344
+msgid "FAT32"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:346
+#: freedombox/modules/storage/udisks2.py:357
+msgid "Linux swap"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:347
+#: freedombox/modules/storage/udisks2.py:355
+msgid "Linux filesystem"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:348
+#: freedombox/modules/storage/udisks2.py:365
+msgid "Logical Volume Manager (LVM)"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:350
+#: freedombox/modules/storage/udisks2.py:367
+#: freedombox/modules/storage/udisks2.py:369
+msgid "Other"
+msgstr "Egyéb"
+
+#: freedombox/modules/storage/udisks2.py:359
+#: freedombox/modules/storage/udisks2.py:361
+msgid "Linux home"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:363
+#, fuzzy
+#| msgid "Encrypted"
+msgid "Linux encrypted"
+msgstr "Titkosított"
+
+#: freedombox/modules/storage/udisks2.py:435
+#, fuzzy
+#| msgid "Default"
+msgid "Faulty"
+msgstr "Alapértelmezett"
+
+#: freedombox/modules/storage/udisks2.py:436
+#, fuzzy
+#| msgid "Filesystem"
+msgid "In sync"
+msgstr "Fájlrendszer"
+
+#: freedombox/modules/storage/udisks2.py:437
+msgid "Write mostly"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:439
+msgid "Spare"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:441
+#: freedombox/modules/storage/udisks2.py:556
+#: freedombox/modules/storage/udisks2.py:564
+#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
+#, fuzzy
+#| msgid "unknown"
+msgid "Unknown"
+msgstr "ismeretlen"
+
+#: freedombox/modules/storage/udisks2.py:482
+#, fuzzy, python-brace-format
+#| msgid "No such device - {device_path}"
+msgid "{size} - {drive_id} - {device_path}"
+msgstr "Nincs ilyen eszköz - {device_path}"
+
+#: freedombox/modules/storage/udisks2.py:485
+#, python-brace-format
+msgid "{size} - Free space on {drive_id} - {device_path}"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "RAID 0"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:500
+msgid "devices combined without redundancy"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "RAID 1"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:502
+msgid "devices are redundant copies of each other"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+msgid "RAID 4"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:503
+#: freedombox/modules/storage/udisks2.py:504
+#, fuzzy
+#| msgid "shared connection service failed"
+msgid "tolerates one device failure"
+msgstr "megosztott kapcsolatszolgáltatás sikertelen"
+
+#: freedombox/modules/storage/udisks2.py:504
+msgid "RAID 5"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "RAID 6"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:505
+msgid "tolerates two device failures"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:506
+msgid "RAID 10"
+msgstr ""
+
+#: freedombox/modules/storage/udisks2.py:507
+msgid "combination of devices that are redundant copies"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:70
 #, python-brace-format
 msgid "Error expanding partition: {exception}"
 msgstr "Hiba a partíció kibővítése során: {exception}"
 
-#: freedombox/modules/storage/views.py:70
+#: freedombox/modules/storage/views.py:73
 msgid "Partition expanded successfully."
 msgstr "A partíció kibővítése sikerült."
 
-#: freedombox/modules/storage/views.py:87
+#: freedombox/modules/storage/views.py:90
 #, python-brace-format
 msgid "{drive_vendor} {drive_model} can be safely unplugged."
 msgstr "{drive_vendor} {drive_model} biztonságosan kivehető."
 
-#: freedombox/modules/storage/views.py:91
+#: freedombox/modules/storage/views.py:94
 msgid "Device can be safely unplugged."
 msgstr "Az eszköz biztonságosan kivehető."
 
-#: freedombox/modules/storage/views.py:93
+#: freedombox/modules/storage/views.py:96
 #, fuzzy
 #| msgid "Error ejecting device: {error_message}"
 msgid "Error ejecting device."
 msgstr "Hiba történt az eszköz kiadása során: {error_message}"
+
+#: freedombox/modules/storage/views.py:114
+#, python-brace-format
+msgid "Disk Array (RAID): {name}"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:135
+msgid "Create a disk array (RAID)"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:150
+msgid ""
+"Disk array created. It may take time to syncronize and will be in degraded "
+"state until then."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:158
+#, fuzzy, python-brace-format
+#| msgid "Could not create wiki: {error}"
+msgid "Could not create disk array: {error}"
+msgstr "Nem sikerült létrehozni a wikit: {error}"
+
+#: freedombox/modules/storage/views.py:171
+msgid "Delete disk array (RAID)?"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:182
+#, fuzzy
+#| msgid "Share deleted."
+msgid "Disk array deleted."
+msgstr "Megosztás törölve."
+
+#: freedombox/modules/storage/views.py:186
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {name}: {error}"
+msgid "Could not delete disk array: {error}"
+msgstr "{name} nem törölhető: {error}"
+
+#: freedombox/modules/storage/views.py:210
+#, fuzzy
+#| msgid "Add Service"
+msgid "Add member device"
+msgstr "Szolgáltatás hozzáadása"
+
+#: freedombox/modules/storage/views.py:223
+msgid "Member device added to disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:227
+#, fuzzy, python-brace-format
+#| msgid "Could not delete {title}: {error}"
+msgid "Could not add member device to disk array: {error}"
+msgstr "{title} nem törölhető: {error}"
+
+#: freedombox/modules/storage/views.py:254
+msgid "Remove member device"
+msgstr ""
+
+#: freedombox/modules/storage/views.py:273
+msgid "Member device removed from disk array."
+msgstr ""
+
+#: freedombox/modules/storage/views.py:277
+#, python-brace-format
+msgid "Could not remove member device from disk array: {error}"
+msgstr ""
 
 #: freedombox/modules/syncthing/__init__.py:23
 msgid ""
@@ -9949,12 +10605,6 @@ msgstr "%(site)s webhely törlése"
 msgid "Next Stable Distribution:"
 msgstr "Disztribúció frissítés engedélyezve"
 
-#: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:94
-#, fuzzy
-#| msgid "unknown"
-msgid "Unknown"
-msgstr "ismeretlen"
-
 #: freedombox/modules/upgrades/templates/upgrades-dist-upgrade.html:100
 #, python-format
 msgid "Likely release: %(date)s."
@@ -10217,7 +10867,7 @@ msgstr ""
 msgid "Invalid password."
 msgstr "Érvénytelen jelszó."
 
-#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:474
+#: freedombox/modules/users/forms.py:235 freedombox/modules/users/forms.py:475
 #, python-brace-format
 msgid "Creating LDAP user failed: {error}"
 msgstr "LDAP-felhasználó létrehozása sikertelen: {error}"
@@ -10284,14 +10934,20 @@ msgstr "Nem sikerült a felhasználói állapot megváltoztatása."
 msgid "Changing LDAP user password failed."
 msgstr "LDAP-felhasználó jelszavának megváltoztatása sikertelen."
 
-#: freedombox/modules/users/forms.py:482
+#: freedombox/modules/users/forms.py:455
+#, fuzzy
+#| msgid "An administrator account already exists."
+msgid "Administrator account already exists"
+msgstr "Már létezik egy rendszergazdai fiók."
+
+#: freedombox/modules/users/forms.py:483
 #, python-brace-format
 msgid "Failed to add new user to admin group: {error}"
 msgstr ""
 "Nem sikerült hozzáadni az új felhasználót a rendszergazdai csoporthoz: "
 "{error}"
 
-#: freedombox/modules/users/forms.py:505
+#: freedombox/modules/users/forms.py:506
 msgid "User account created, you are now logged in"
 msgstr "Felhasználói fiók létrehozva, bejelentkezés sikeres"
 
@@ -11834,6 +12490,111 @@ msgid ""
 "installed freshly again."
 msgstr ""
 
+#: freedombox/utils.py:210 freedombox/utils.py:236
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} bytes"
+msgid "{disk_size} bytes"
+msgstr "{disk_size:.1f} byte"
+
+#: freedombox/utils.py:214
+#, python-brace-format
+msgid "{disk_size:.1f} KiB"
+msgstr "{disk_size:.1f} KiB"
+
+#: freedombox/utils.py:218
+#, python-brace-format
+msgid "{disk_size:.1f} MiB"
+msgstr "{disk_size:.1f} MiB"
+
+#: freedombox/utils.py:222
+#, python-brace-format
+msgid "{disk_size:.1f} GiB"
+msgstr "{disk_size:.1f} GiB"
+
+#: freedombox/utils.py:225
+#, python-brace-format
+msgid "{disk_size:.1f} TiB"
+msgstr "{disk_size:.1f} TiB"
+
+#: freedombox/utils.py:240
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{disk_size:.1f} KB"
+msgstr "{disk_size:.1f} KiB"
+
+#: freedombox/utils.py:244
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{disk_size:.1f} MB"
+msgstr "{disk_size:.1f} MiB"
+
+#: freedombox/utils.py:248
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{disk_size:.1f} GB"
+msgstr "{disk_size:.1f} GiB"
+
+#: freedombox/utils.py:251
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{disk_size:.1f} TB"
+msgstr "{disk_size:.1f} TiB"
+
+#: freedombox/utils.py:259
+#, fuzzy
+#| msgid "Install"
+msgid "stalled"
+msgstr "Telepítés"
+
+#: freedombox/utils.py:262
+#, python-brace-format
+msgid "{speed} bytes/s"
+msgstr ""
+
+#: freedombox/utils.py:266
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} KiB"
+msgid "{speed:.1f} KiB/s"
+msgstr "{disk_size:.1f} KiB"
+
+#: freedombox/utils.py:270
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} MiB"
+msgid "{speed:.1f} MiB/s"
+msgstr "{disk_size:.1f} MiB"
+
+#: freedombox/utils.py:274
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} GiB"
+msgid "{speed:.1f} GiB/s"
+msgstr "{disk_size:.1f} GiB"
+
+#: freedombox/utils.py:277
+#, fuzzy, python-brace-format
+#| msgid "{disk_size:.1f} TiB"
+msgid "{speed:.1f} TiB/s"
+msgstr "{disk_size:.1f} TiB"
+
+#: freedombox/utils.py:285
+#, python-brace-format
+msgid "{duration} sec"
+msgstr ""
+
+#: freedombox/utils.py:288
+#, python-brace-format
+msgid "{minutes} min {seconds} sec"
+msgstr ""
+
+#: freedombox/utils.py:293
+#, python-brace-format
+msgid "{hours} hr {minutes} min"
+msgstr ""
+
+#: freedombox/utils.py:297
+#, python-brace-format
+msgid "{days} days {hours} hr"
+msgstr ""
+
 #: freedombox/views.py:94
 msgid "Here"
 msgstr ""
@@ -12931,9 +13692,6 @@ msgstr "Gudzsaráti"
 #~ msgid "OpenPGP Fingerprint"
 #~ msgstr "OpenPGP ujjlenyomat"
 
-#~ msgid "Other"
-#~ msgstr "Egyéb"
-
 #, python-format
 #~ msgid "Show details for key %(fingerprint)s"
 #~ msgstr "A %(fingerprint)s kulcs részletei"
@@ -13601,9 +14359,6 @@ msgstr "Gudzsaráti"
 #~ msgid "Create a custom service"
 #~ msgstr "Egyedi szolgáltatás létrehozása"
 
-#~ msgid "Add Service"
-#~ msgstr "Szolgáltatás hozzáadása"
-
 #~ msgid "You don't have any Custom Services enabled"
 #~ msgstr "Nincs engedélyezett egyedi szolgáltatás"
 
@@ -13890,9 +14645,6 @@ msgstr "Gudzsaráti"
 #~ msgid "There are no additional storage devices attached."
 #~ msgstr "Nincsenek további csatlakoztatott tárolóeszközök."
 
-#~ msgid "Size"
-#~ msgstr "Méret"
-
 #~ msgid "SSH Keys"
 #~ msgstr "SSH kulcsok"
 
@@ -13952,9 +14704,6 @@ msgstr "Gudzsaráti"
 #~ msgid "Automatic Upgrades"
 #~ msgstr "Automatikus frissítések"
 
-#~ msgid "No such device - {device_path}"
-#~ msgstr "Nincs ilyen eszköz - {device_path}"
-
 #~ msgid "Path"
 #~ msgstr "Elérési út"
 
@@ -13980,9 +14729,6 @@ msgstr "Gudzsaráti"
 #~ msgstr ""
 #~ "Az udiskie lehetővé teszi a cserélhető adathordozók automatikus "
 #~ "csatlakoztatását, mint pl. flash meghajtók."
-
-#~ msgid "Devices"
-#~ msgstr "Eszközök"
 
 #~ msgid "Exported filename"
 #~ msgstr "Exportált fájlnév"

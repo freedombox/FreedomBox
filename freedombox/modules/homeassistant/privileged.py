@@ -79,15 +79,15 @@ def setup(old_version: int) -> None:
         try:
             settings = _read_settings()
             version = settings.get('version', 0)
-            if version != 2:
+            if version not in (2, 3):
                 raise Exception(
                     f'Configuration format not understood: {version}.')
 
             settings.setdefault('data', {})
             settings['data'].setdefault('stable', {})
-            settings['data']['stable']['server_host'] = '127.0.0.1'
+            settings['data']['stable']['server_host'] = ['127.0.0.1']
             settings['data']['stable']['use_x_forwarded_for'] = True
-            settings['data']['stable']['trusted_proxies'] = ['127.0.0.1']
+            settings['data']['stable']['trusted_proxies'] = ['127.0.0.1/32']
             _write_settings(settings)
         except Exception as exception:
             raise Exception(

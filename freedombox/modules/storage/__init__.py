@@ -15,7 +15,7 @@ from freedombox.diagnostic_check import DiagnosticCheck, Result
 from freedombox.errors import FbxError
 from freedombox.modules.backups.components import BackupRestore
 from freedombox.package import Packages
-from freedombox.utils import format_lazy
+from freedombox.utils import format_bytes, format_lazy
 
 from . import manifest, privileged, udisks2
 
@@ -54,8 +54,9 @@ class StorageApp(app_module.App):
                               order=30)
         self.add(menu_item)
 
-        packages = Packages('packages-storage',
-                            ['parted', 'udisks2', 'gir1.2-udisks-2.0'])
+        packages = Packages(
+            'packages-storage',
+            ['parted', 'udisks2', 'gir1.2-udisks-2.0', 'mdadm'])
         self.add(packages)
 
         backup_restore = BackupRestore('backup-restore-storage',
@@ -218,30 +219,6 @@ def is_expandable(device):
         return False
 
 
-def format_bytes(size):
-    """Return human readable disk size from bytes."""
-    if not size:
-        return size
-
-    if size < 1024:
-        return _('{disk_size:.1f} bytes').format(disk_size=size)
-
-    if size < 1024**2:
-        size /= 1024
-        return _('{disk_size:.1f} KiB').format(disk_size=size)
-
-    if size < 1024**3:
-        size /= 1024**2
-        return _('{disk_size:.1f} MiB').format(disk_size=size)
-
-    if size < 1024**4:
-        size /= 1024**3
-        return _('{disk_size:.1f} GiB').format(disk_size=size)
-
-    size /= 1024**4
-    return _('{disk_size:.1f} TiB').format(disk_size=size)
-
-
 def get_error_message(error):
     """Return an error message given an exception."""
     error_parts = error.split(':')
@@ -356,6 +333,77 @@ def report_failing_drive(id, is_failing):
                                              'type': 'dismiss'
                                          }], data=data, group='admin')
     note.dismiss(should_dismiss=not is_failing)
+
+
+def report_degraded_raid(raid_device: udisks2.MDRaid, degraded: int):
+    """Show or withdraw notification about RAID with degraded members."""
+    notification_id = 'storage-raid-degraded-' + base64.b32encode(
+        raid_device.uuid.encode()).decode()
+
+    from freedombox.notification import Notification
+    title = gettext_noop('Disk array (RAID) degraded')
+    message = gettext_noop(
+        'A disk array is reporting that one or more of its members devices '
+        'have degraded. Replace them immediately to avoid data loss.')
+    data = {
+        'app_icon': 'fa-hdd-o',
+        'app_name': 'translate:' + gettext_noop('Storage'),
+        'simple_name': raid_device.simple_name,
+        'uuid': raid_device.uuid,
+        'size': raid_device.size,
+        'num_devices': raid_device.num_devices,
+        'level_verbose': 'translate:' + raid_device.level_verbose,
+        'level_description': 'translate:' + raid_device.level_description,
+        'degraded': degraded,
+    }
+    note = Notification.update_or_create(
+        id=notification_id, app_id='storage', severity='error', title=title,
+        message=message,
+        body_template='storage_raid_degraded_notification.html', data=data,
+        group='admin')
+    note.dismiss(should_dismiss=not bool(degraded))
+
+
+def report_raid_creation(drives: dict[str, udisks2.Drive]):
+    """Show or withdraw notification about RAID with degraded members."""
+    from freedombox.notification import Notification
+    notification_id = 'storage-raid-creation'
+
+    if len(drives) < 2:
+        # Need at least two drives to create a disk array.
+        return
+
+    try:
+        # Don't show the notification again if it has been shown once.
+        Notification.get(notification_id)
+        return
+    except KeyError:
+        pass
+
+    title = gettext_noop('You can create a disk array (RAID)')
+    message = gettext_noop(
+        'Disk arrays can tolerate failure of one or more disk drives without '
+        'losing data. If you have two or more disk drives in addition to '
+        'primary operation system drive, it is recommended that you create a '
+        'disk array with them to store data. The following drives are '
+        'available:')
+    data = {
+        'app_icon':
+            'fa-hdd-o',
+        'app_name':
+            'translate:' + gettext_noop('Storage'),
+        'drives': [{
+            'object_path': drive.object_path,
+            'size': drive.size,
+            'easy_id': drive.easy_id
+        } for drive in drives.values()]
+    }
+    note = Notification.update_or_create(
+        id='storage-raid-creation', app_id='storage', severity='info',
+        title=title, message=message,
+        body_template='storage_raid_creation_notification.html', data=data,
+        group='admin')
+    note.dismiss(should_dismiss=False)
 
 
 def is_partition_read_only(mount_point='/'):
