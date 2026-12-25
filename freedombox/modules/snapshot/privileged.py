@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Configuration helper for filesystem snapshots."""
 
+import json
 import os
 import pathlib
 import signal
@@ -292,14 +293,9 @@ def set_config(config: list[str]):
 
 
 def _get_config():
-    command = ['snapper', 'get-config']
+    command = ['snapper', '--jsonout', 'get-config']
     process = action_utils.run(command, check=True)
-    lines = process.stdout.decode().splitlines()
-    config = {}
-    for line in lines[2:]:
-        parts = [part.strip() for part in line.split('|')]
-        config[parts[0]] = parts[1]
-    return config
+    return json.loads(process.stdout.decode())
 
 
 @privileged
