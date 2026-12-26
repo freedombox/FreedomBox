@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: FreedomBox UI\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 15:38+0000\n"
-"PO-Revision-Date: 2026-12-26 07:46+0000\n"
+"PO-Revision-Date: 2026-12-27 08:51+0000\n"
 "Last-Translator: Coucouf <coucouf@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/freedombox/"
 "freedombox/fr/>\n"
@@ -294,8 +294,8 @@ msgid ""
 "disables backups of this type. Triggered at specified hour every day."
 msgstr ""
 "Autant de sauvegardes sont conservées parmi les plus récentes, les autres "
-"sont supprimées. Une valeur de 0 désactive ce type de sauvegarde. "
-"Déclenchées chaque jour à l’heure spécifiée."
+"sont purgées. Une valeur de 0 désactive ce type de sauvegarde. Déclenchées "
+"chaque jour à l’heure spécifiée."
 
 #: freedombox/modules/backups/forms.py:65
 msgid "Number of weekly backups to keep"
@@ -307,8 +307,8 @@ msgid ""
 "disables backups of this type. Triggered at specified hour every Sunday."
 msgstr ""
 "Autant de sauvegardes sont conservées parmi les plus récentes, les autres "
-"sont supprimées. Une valeur de 0 désactive ce type de sauvegarde. "
-"Déclenchées chaque dimanche à l’heure spécifiée."
+"sont purgées. Une valeur de 0 désactive ce type de sauvegarde. Déclenchées "
+"chaque dimanche à l’heure spécifiée."
 
 #: freedombox/modules/backups/forms.py:72
 msgid "Number of monthly backups to keep"
@@ -321,8 +321,8 @@ msgid ""
 "every month."
 msgstr ""
 "Autant de sauvegardes sont conservées parmi les plus récentes, les autres "
-"sont supprimées. Une valeur de 0 désactive ce type de sauvegarde. "
-"Déclenchées chaque mois à l’heure spécifiée."
+"sont purgées. Une valeur de 0 désactive ce type de sauvegarde. Déclenchées "
+"chaque mois à l’heure spécifiée."
 
 #: freedombox/modules/backups/forms.py:79
 msgid "Hour of the day to trigger backup operation"
@@ -757,20 +757,20 @@ msgstr "Aucune archive existante."
 
 #: freedombox/modules/backups/templates/backups_repository_remove.html:13
 msgid "Are you sure that you want to remove this repository?"
-msgstr "Êtes-vous sûr de vouloir supprimer ce dépôt ?"
+msgstr "Êtes-vous sûr de vouloir retirer ce dépôt ?"
 
 #: freedombox/modules/backups/templates/backups_repository_remove.html:19
 msgid ""
 "The remote repository will not be deleted. This just removes the repository "
 "from the listing on the backup page, you can add it again later on."
 msgstr ""
-"Le dépôt distant ne sera pas supprimé. Cette action va juste supprimer le "
+"Le dépôt distant ne sera pas supprimé. Cette action va juste retirer le "
 "dépôt de votre liste sur la page de sauvegarde, vous pourrez l’ajouter à "
 "nouveau ultérieurement."
 
 #: freedombox/modules/backups/templates/backups_repository_remove.html:31
 msgid "Remove Location"
-msgstr "Enlever l’emplacement"
+msgstr "Retirer l’emplacement"
 
 #: freedombox/modules/backups/templates/backups_restore.html:15
 msgid "Restore data from"
@@ -924,15 +924,15 @@ msgstr "Serveur SSH vérifié."
 
 #: freedombox/modules/backups/views.py:491
 msgid "Repository removed."
-msgstr "Dépôt supprimé."
+msgstr "Dépôt retiré."
 
 #: freedombox/modules/backups/views.py:505
 msgid "Remove Repository"
-msgstr "Supprimer ce dépôt"
+msgstr "Retirer ce dépôt"
 
 #: freedombox/modules/backups/views.py:515
 msgid "Repository removed. Backups were not deleted."
-msgstr "Dépôt supprimé. Les sauvegardes n’ont pas été supprimées."
+msgstr "Dépôt retiré. Les sauvegardes n’ont pas été supprimées."
 
 #: freedombox/modules/backups/views.py:526
 msgid "Unmounting failed!"
@@ -9046,7 +9046,7 @@ msgstr ""
 
 #: freedombox/modules/storage/forms.py:234
 msgid "Select the device to add to the disk array"
-msgstr "Sélectionnez le disque à ajouter à l’ensemble de disques"
+msgstr "Sélectionnez le disque à ajouter à la grappe de disques"
 
 #: freedombox/modules/storage/manifest.py:9
 msgid "Disks"
@@ -9106,7 +9106,7 @@ msgstr "Étendre la partition racine"
 
 #: freedombox/modules/storage/templates/storage.html:94
 msgid "Disk Arrays (RAID)"
-msgstr "Ensembles de disques redondants (RAID)"
+msgstr "Grappes de disques (RAID)"
 
 #: freedombox/modules/storage/templates/storage.html:97
 msgid ""
@@ -9114,18 +9114,18 @@ msgid ""
 "device that can tolerate failure of one or more disk drives without losing "
 "data."
 msgstr ""
-"Les ensembles de disques redondants permettent de combiner plusieurs disques "
+"Les grappes de disques redondants permettent de combiner plusieurs disques "
 "en un seul élément de stockage qui peut tolérer la panne d’un ou plusieurs "
 "disques sans perte de données."
 
 #: freedombox/modules/storage/templates/storage.html:106
 #: freedombox/modules/storage/templates/storage.html:109
 msgid "Create a disk array"
-msgstr "Créer un ensemble de disques"
+msgstr "Créer une grappe de disques"
 
 #: freedombox/modules/storage/templates/storage.html:114
 msgid "No RAID devices configured."
-msgstr "Aucun ensemble de disques RAID n’est configuré."
+msgstr "Aucune grappe de disques RAID n’est configurée."
 
 #: freedombox/modules/storage/templates/storage.html:121
 #: freedombox/modules/storage/templates/storage_raid_delete.html:48
@@ -9180,9 +9180,7 @@ msgstr ""
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:12
 msgid "Add a New Member Device to Disk Array (RAID)"
-msgstr ""
-"Ajouter un nouveau disque participant à l’ensemble de disques redondant "
-"(RAID)"
+msgstr "Ajouter un nouveau disque participant à la grappe de disques (RAID)"
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:21
 msgid "All data on the added device will be permanently wiped."
@@ -9193,7 +9191,7 @@ msgstr ""
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:27
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:69
 msgid "Disk Array Details"
-msgstr "Détails de l’ensemble de disques"
+msgstr "Détails de la grappe de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:35
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:76
@@ -9211,14 +9209,14 @@ msgid ""
 "that intended devices are not mounted, part of other disk arrays, or under "
 "use in other ways."
 msgstr ""
-"Aucun disque n’est disposé à être ajouté à l’ensemble de disques. Assurez-"
-"vous que les disques prévus à cet usage ne sont pas déjà montés, "
-"participants à un autre ensemble de disques ou déjà utilisés d’une "
-"quelconque manière."
+"Aucun disque n’est disposé à être ajouté à la grappe de disques. Assurez-"
+"vous que les disques prévus pour cet usage ne sont pas déjà montés, "
+"participants à une autre grappe de disques ou déjà utilisés d’une quelconque "
+"manière."
 
 #: freedombox/modules/storage/templates/storage_raid_create.html:12
 msgid "Create a New Disk Array (RAID)"
-msgstr "Créer un nouvel ensemble de disques redondants (RAID)"
+msgstr "Créer une nouvelle grappe de disques (RAID)"
 
 #: freedombox/modules/storage/templates/storage_raid_create.html:22
 msgid ""
@@ -9230,24 +9228,24 @@ msgstr ""
 
 #: freedombox/modules/storage/templates/storage_raid_creation_notification.html:25
 msgid "Create disk array"
-msgstr "Créer une ensemble de disques"
+msgstr "Créer une grappe de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_degraded_notification.html:20
 msgid "View disk array"
-msgstr "Voir l’ensemble de disques"
+msgstr "Voir la grappe de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:11
 #, python-format
 msgid "Delete Disk Array (RAID): %(name)s?"
-msgstr "Supprimer l’ensemble de disques redondants (RAID) : %(name)s ?"
+msgstr "Supprimer la grappe de disques (RAID) : %(name)s ?"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:23
 msgid ""
 "All data stored on the disk array and filesystems inside it will be "
 "permanently wiped."
 msgstr ""
-"L’intégralité des données présentes sur l’ensemble de disques ou les "
-"systèmes de fichiers contenus sera DÉFINITIVEMENT DÉTRUITE."
+"L’intégralité des données présentes sur la grappe de disques ou les systèmes "
+"de fichiers contenus sera DÉFINITIVEMENT DÉTRUITE."
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:36
 #: freedombox/modules/storage/templates/storage_raid_device.html:133
@@ -9282,7 +9280,7 @@ msgstr "Espace non formatté"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:108
 msgid "Wipe All Data and Delete Disk Array"
-msgstr "Détruire toutes les données et supprimer l’ensemble de disques"
+msgstr "Détruire toutes les données et supprimer la grappe de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:15
 msgid "UUID"
@@ -9308,7 +9306,7 @@ msgstr "Opération"
 msgid "Redundancy is being recalculated after unclean shutdown or creation"
 msgstr ""
 "La redondance des données est en cours de calcul suite à un arrêt brutal ou "
-"à la création de l’ensemble de disques"
+"à la création de la grappe de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:74
 msgid "A spare device is being built to replace a failed/missing device"
@@ -9343,12 +9341,12 @@ msgstr "Temps restant : %(time_remaining)s"
 #: freedombox/modules/storage/templates/storage_raid_device.html:18
 #, python-format
 msgid "Disk Array (RAID): %(name)s"
-msgstr "Ensemble de disques (RAID) : %(name)s"
+msgstr "Grappe de disques (RAID) : %(name)s"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:34
 #: freedombox/modules/storage/templates/storage_raid_device.html:35
 msgid "Delete disk array"
-msgstr "Supprimer l’ensemble de disques"
+msgstr "Supprimer la grappe de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:45
 msgid "Member Devices"
@@ -9357,7 +9355,7 @@ msgstr "Disques participants"
 #: freedombox/modules/storage/templates/storage_raid_device.html:49
 #: freedombox/modules/storage/templates/storage_raid_device.html:52
 msgid "Add a member device"
-msgstr "Ajouter un disque à l’ensemble"
+msgstr "Ajouter un disque participant"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:59
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:87
@@ -9370,13 +9368,13 @@ msgstr "Erreurs de lecture"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:84
 msgid "Remove this member from array"
-msgstr "Retirer ce disque de l’ensemble"
+msgstr "Retirer ce disque de la grappe"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:95
 msgid "❗ This device has failed and must be replaced. Start by removing it."
 msgstr ""
 "❗ Ce disque est en panne et doit être remplacé. Vous devez tout d’abord le "
-"retirer de l’ensemble."
+"retirer de la grappe."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:98
 msgid "This device is fully synchronized and operating normally."
@@ -9439,8 +9437,7 @@ msgstr "Débute à"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:11
 msgid "Remove Member Device from Disk Array (RAID)?"
-msgstr ""
-"Retirer un disque participant à l’ensemble de disques redondants (RAID) ?"
+msgstr "Retirer un disque participant de la grappe de disques (RAID) ?"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:21
 msgid ""
@@ -9448,9 +9445,9 @@ msgid ""
 "result in permanent loss of all data on the array and render the disk array "
 "inoperable."
 msgstr ""
-"Cet ensemble de disques ne dispose d’aucune redondance. En retirant un "
+"Cette grappe de disques ne dispose d’aucune redondance. En retirant un "
 "disque participant vous causerez la perte de toutes les données présente sur "
-"l’ensemble de disques et le rendrez inopérant."
+"la grappe et la rendrez inopérante."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:36
 msgid ""
@@ -9459,9 +9456,9 @@ msgid ""
 "render the disk array inoperable. Instead, consider replacing the faulty "
 "device first."
 msgstr ""
-"Un ou plusieurs disques participants à cet ensemble sont défectueux. Le "
+"Un ou plusieurs disques participants à cette grappe sont défectueux. Le "
 "retrait d’autres disques participants risque de causer la perte des données "
-"des l’ensemble de disques et de le rendre inopérant. Veuillez commencer par "
+"de la grappe de disques et de la rendre inopérante. Veuillez commencer par "
 "remplacer le disque defectueux."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:46
@@ -9491,10 +9488,10 @@ msgid ""
 "disk array will reconstruct the data for the new device from the other "
 "devices. This operation usually takes a lot of time."
 msgstr ""
-"Ensuite, le nouveau disque devra être ajouté comme participant à l’ensemble "
-"de disques. L’ensemble de disques reconstruira alors les données pour le "
-"nouveau disque à partir des autres disques. Cette opération est généralement "
-"coûteuse en temps."
+"Une fois fait, le nouveau disque devra être ajouté comme participant à la "
+"grappe de disques. La grappe de disques reconstruira alors les données pour "
+"le nouveau disque à partir des disques existants. Cette opération est "
+"généralement coûteuse en temps."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:83
 msgid "Member Details"
@@ -9502,7 +9499,7 @@ msgstr "Détails du participant"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:116
 msgid "Remove Member"
-msgstr "Supprimer ce participant"
+msgstr "Retirer ce participant"
 
 #: freedombox/modules/storage/udisks2.py:277
 msgid "Partition"
@@ -9638,7 +9635,7 @@ msgstr "RAID 10"
 #: freedombox/modules/storage/udisks2.py:507
 msgid "combination of devices that are redundant copies"
 msgstr ""
-"combinaison d’ensembles de disques contenant des copies redondantes de leurs "
+"combinaison de grappes de disques contenant des copies redondantes de leurs "
 "données"
 
 #: freedombox/modules/storage/views.py:70
@@ -9666,38 +9663,38 @@ msgstr "Erreur lors de l’éjection du périphérique."
 #: freedombox/modules/storage/views.py:114
 #, python-brace-format
 msgid "Disk Array (RAID): {name}"
-msgstr "Ensemble de disques (RAID) : {name}"
+msgstr "Grappe de disques (RAID) : {name}"
 
 #: freedombox/modules/storage/views.py:135
 msgid "Create a disk array (RAID)"
-msgstr "Créer un ensemble de disques (RAID)"
+msgstr "Créer une grappe de disques (RAID)"
 
 #: freedombox/modules/storage/views.py:150
 msgid ""
 "Disk array created. It may take time to syncronize and will be in degraded "
 "state until then."
 msgstr ""
-"Ensemble de disques créé. La synchronisation des données peut prendre un "
-"certain temps et l’ensemble de disques sera dans un état dégradé pendant ce "
-"temps."
+"Grappe de disques créée. La synchronisation des données peut prendre un "
+"certain temps et la grappe de disques apparaîtra dans un état dégradé "
+"pendant ce temps."
 
 #: freedombox/modules/storage/views.py:158
 #, python-brace-format
 msgid "Could not create disk array: {error}"
-msgstr "Échec de la création de l’ensemble de disques : {error}"
+msgstr "Échec de la création de la grappe de disques : {error}"
 
 #: freedombox/modules/storage/views.py:171
 msgid "Delete disk array (RAID)?"
-msgstr "Détruire l’ensemble de disques (RAID) ?"
+msgstr "Détruire la grappe de disques (RAID) ?"
 
 #: freedombox/modules/storage/views.py:182
 msgid "Disk array deleted."
-msgstr "Ensemble de disques détruit."
+msgstr "Grappe de disques détruite."
 
 #: freedombox/modules/storage/views.py:186
 #, python-brace-format
 msgid "Could not delete disk array: {error}"
-msgstr "La destruction de l’ensemble de disques a échoué : {error}"
+msgstr "La destruction de la grappe de disques a échoué : {error}"
 
 #: freedombox/modules/storage/views.py:210
 msgid "Add member device"
@@ -9705,12 +9702,12 @@ msgstr "Ajouter un disque participant"
 
 #: freedombox/modules/storage/views.py:223
 msgid "Member device added to disk array."
-msgstr "Participant ajouté à l’ensemble le de disques."
+msgstr "Participant ajouté à la grappe de disques."
 
 #: freedombox/modules/storage/views.py:227
 #, python-brace-format
 msgid "Could not add member device to disk array: {error}"
-msgstr "Échec de l’ajout d’un disque à l’ensemble de disques : {error}"
+msgstr "Échec de l’ajout d’un disque à la grappe de disques : {error}"
 
 #: freedombox/modules/storage/views.py:254
 msgid "Remove member device"
@@ -9718,13 +9715,13 @@ msgstr "Retirer un disque participant"
 
 #: freedombox/modules/storage/views.py:273
 msgid "Member device removed from disk array."
-msgstr "Disque participant retiré de l’ensemble de disques."
+msgstr "Disque participant retiré de la grappe de disques."
 
 #: freedombox/modules/storage/views.py:277
 #, python-brace-format
 msgid "Could not remove member device from disk array: {error}"
 msgstr ""
-"Échec du retrait du disque participant de l’ensemble de disques : {error}"
+"Échec du retrait du disque participant de la grappe de disques : {error}"
 
 #: freedombox/modules/syncthing/__init__.py:23
 msgid ""
@@ -11036,9 +11033,9 @@ msgid ""
 "Deleting a user account also removes all the files user's home directory. If "
 "you wish to keep these files, disable the user account instead."
 msgstr ""
-"Supprimer un compte d'utilisateur efface également tous les fichiers dans le "
-"répertoire personnel de l'utilisateur. Si vous voulez conserver ces "
-"fichiers, désactivez plutôt le compte de l'utilisateur."
+"Supprimer un compte utilisateur efface également tous les fichiers dans le "
+"répertoire personnel de l’utilisateur. Si vous souhaitez conserver ces "
+"fichiers, vous devrez désactiver le compte plutôt que de le supprimer."
 
 #: freedombox/modules/users/templates/users_update.html:69
 msgid "Delete user and files"
