@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: FreedomBox UI\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-21 15:38+0000\n"
-"PO-Revision-Date: 2026-11-17 07:13+0000\n"
+"PO-Revision-Date: 2026-12-26 07:46+0000\n"
 "Last-Translator: Coucouf <coucouf@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/freedombox/"
 "freedombox/fr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: freedombox/config.py:103
 #, python-brace-format
@@ -2597,7 +2597,7 @@ msgstr "Nouvel alias (sans le @domaine)"
 
 #: freedombox/modules/email/forms.py:43
 msgid "User account to forward email to"
-msgstr ""
+msgstr "Compte utilisateur vers lequel transférer le courriel"
 
 #: freedombox/modules/email/forms.py:50
 msgid "Contains illegal characters"
@@ -2648,10 +2648,8 @@ msgid "Manage Aliases"
 msgstr "Configurer des alias"
 
 #: freedombox/modules/email/templates/email-aliases.html:20
-#, fuzzy
-#| msgid "Add new app"
 msgid "Add new alias"
-msgstr "Ajouter une nouvelle appli"
+msgstr "Ajouter un nouvel alias"
 
 #: freedombox/modules/email/templates/email-aliases.html:29
 msgid "Create a new email alias"
@@ -2683,16 +2681,12 @@ msgid "You have no email aliases."
 msgstr "Aucun alias de courriel configuré."
 
 #: freedombox/modules/email/templates/email-aliases.html:65
-#, fuzzy
-#| msgid "My Email Aliases"
 msgid "Email Alias"
-msgstr "Mes alias de courriel"
+msgstr "Alias de courriel"
 
 #: freedombox/modules/email/templates/email-aliases.html:66
-#, fuzzy
-#| msgid "Users"
 msgid "User"
-msgstr "Utilisateurs"
+msgstr "Utilisateur"
 
 #: freedombox/modules/email/templates/email-dns.html:9
 msgid "DNS Records for domain:"
@@ -3655,7 +3649,7 @@ msgstr "Traduire"
 
 #: freedombox/modules/help/templates/help_about.html:130
 msgid "Support"
-msgstr "Support"
+msgstr "Assistance"
 
 #: freedombox/modules/help/templates/help_about.html:134
 msgid "Forum"
@@ -3892,6 +3886,8 @@ msgid ""
 "This manual page is not available in your language. Help <a "
 "href=\"%(url)s\">translate it</a>."
 msgstr ""
+"Cette page de manuel n’est pas traduite dans votre langue. Aidez à la <a "
+"href=\"%(url)s\">traduire</a>."
 
 #: freedombox/modules/help/views.py:142
 #, python-brace-format
@@ -8919,17 +8915,20 @@ msgstr ""
 
 #: freedombox/modules/storage/__init__.py:344
 msgid "Disk array (RAID) degraded"
-msgstr ""
+msgstr "État dégradé d’une grappe de disques (RAID)"
 
 #: freedombox/modules/storage/__init__.py:346
 msgid ""
 "A disk array is reporting that one or more of its members devices have "
 "degraded. Replace them immediately to avoid data loss."
 msgstr ""
+"Une grappe de disques remonte qu’un ou plusieurs appareils la constituant "
+"sont en défaut. Veuillez les remplacer immédiatement pour éviter toute perte "
+"de données."
 
 #: freedombox/modules/storage/__init__.py:383
 msgid "You can create a disk array (RAID)"
-msgstr ""
+msgstr "Vous pouvez créer une grappe de disques (RAID)"
 
 #: freedombox/modules/storage/__init__.py:385
 msgid ""
@@ -8938,6 +8937,11 @@ msgid ""
 "system drive, it is recommended that you create a disk array with them to "
 "store data. The following drives are available:"
 msgstr ""
+"La grappe de disques redondants tolèrent la panne d’un ou plusieurs disques "
+"sans entrainer de perte de données. Si vous possédez deux ou plusieurs "
+"disques en plus du disque principal utilisé par le système d’exploitation, "
+"il est recommandé de les utiliser pour créer un ensemble de disques et d’y "
+"stocker vos données. Les disques suivants peuvent être utilisés :"
 
 #: freedombox/modules/storage/__init__.py:438
 #, no-python-format
@@ -8999,49 +9003,50 @@ msgid "Other directory (specify below)"
 msgstr "Autre répertoire (indiquer ci-dessous)"
 
 #: freedombox/modules/storage/forms.py:164
-#, fuzzy
-#| msgid "Name of the share"
 msgid "Name of the disk array"
-msgstr "Nom du partage"
+msgstr "Nom de la grappe de disques"
 
 #: freedombox/modules/storage/forms.py:166
 msgid "Must use English alphabets, numbers, dot, hyphen, or underscore."
 msgstr ""
+"Peut contenir uniquement des lettres de l’alphabet, des nombres et les "
+"caractères point, tiret et souligné."
 
 #: freedombox/modules/storage/forms.py:170
 msgid "Level"
-msgstr ""
+msgstr "Niveau de redondance"
 
 #: freedombox/modules/storage/forms.py:171
 msgid "This decides how many devices may fail before data loss occurs."
 msgstr ""
+"Ce paramètre définit le nombre de disques qui peuvent tomber en panne avant "
+"d’entrainer une perte de données."
 
 #: freedombox/modules/storage/forms.py:175
-#, fuzzy
-#| msgid "Name Services"
 msgid "Member devices"
-msgstr "Services de nommage"
+msgstr "Disques participants"
 
 #: freedombox/modules/storage/forms.py:176
 msgid "Select the devices to create disk array with."
-msgstr ""
+msgstr "Choisissez les disques à utiliser pour la création de la grappe."
 
 #: freedombox/modules/storage/forms.py:212
 #, python-brace-format
 msgid "At least {no_of_devices} devices are required for this level."
 msgstr ""
+"{no_of_devices} disques ou plus sont requis pour ce niveau de redondance."
 
 #: freedombox/modules/storage/forms.py:223
 msgid ""
 "At least two of the devices are from the same disk drive. The disk array "
 "will not be able to tolerate that disk drive's failure."
 msgstr ""
+"Deux ou plusieurs éléments proviennent d’un même disque physique. La grappe "
+"de disques sera incapable de survivre à une panne de ce disque-là."
 
 #: freedombox/modules/storage/forms.py:234
-#, fuzzy
-#| msgid "Select the domain name to be used for diaspora*"
 msgid "Select the device to add to the disk array"
-msgstr "Sélectionnez le nom de domaine à utiliser pour diaspora"
+msgstr "Sélectionnez le disque à ajouter à l’ensemble de disques"
 
 #: freedombox/modules/storage/manifest.py:9
 msgid "Disks"
@@ -9101,7 +9106,7 @@ msgstr "Étendre la partition racine"
 
 #: freedombox/modules/storage/templates/storage.html:94
 msgid "Disk Arrays (RAID)"
-msgstr ""
+msgstr "Ensembles de disques redondants (RAID)"
 
 #: freedombox/modules/storage/templates/storage.html:97
 msgid ""
@@ -9109,19 +9114,18 @@ msgid ""
 "device that can tolerate failure of one or more disk drives without losing "
 "data."
 msgstr ""
+"Les ensembles de disques redondants permettent de combiner plusieurs disques "
+"en un seul élément de stockage qui peut tolérer la panne d’un ou plusieurs "
+"disques sans perte de données."
 
 #: freedombox/modules/storage/templates/storage.html:106
 #: freedombox/modules/storage/templates/storage.html:109
-#, fuzzy
-#| msgid "Create admin user"
 msgid "Create a disk array"
-msgstr "Créer un utilisateur admin"
+msgstr "Créer un ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage.html:114
-#, fuzzy
-#| msgid "No domains configured."
 msgid "No RAID devices configured."
-msgstr "Aucun domaine n’est configuré."
+msgstr "Aucun ensemble de disques RAID n’est configuré."
 
 #: freedombox/modules/storage/templates/storage.html:121
 #: freedombox/modules/storage/templates/storage_raid_delete.html:48
@@ -9132,29 +9136,27 @@ msgstr "Aucun domaine n’est configuré."
 #: freedombox/modules/storage/templates/storage_raid_device.html:169
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:101
 msgid "Size"
-msgstr ""
+msgstr "Taille"
 
 #: freedombox/modules/storage/templates/storage.html:122
 #: freedombox/modules/storage/templates/storage_raid_details.html:27
 msgid "RAID Level"
-msgstr ""
+msgstr "Niveau de redondance RAID"
 
 #: freedombox/modules/storage/templates/storage.html:123
-#, fuzzy
-#| msgid "Device"
 msgid "No. of Devices"
-msgstr "Appareil"
+msgstr "Nb. de disques"
 
 #: freedombox/modules/storage/templates/storage.html:141
 #: freedombox/modules/storage/templates/storage_raid_details.html:54
 msgid "Healthy"
-msgstr ""
+msgstr "État nominal"
 
 #: freedombox/modules/storage/templates/storage.html:145
 #: freedombox/modules/storage/templates/storage_raid_details.html:58
 #, python-format
 msgid "%(no_of_devices)s devices degraded"
-msgstr ""
+msgstr "%(no_of_devices)s disques ont un état dégradé"
 
 #: freedombox/modules/storage/templates/storage.html:160
 msgid ""
@@ -9179,26 +9181,28 @@ msgstr ""
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:12
 msgid "Add a New Member Device to Disk Array (RAID)"
 msgstr ""
+"Ajouter un nouveau disque participant à l’ensemble de disques redondant "
+"(RAID)"
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:21
 msgid "All data on the added device will be permanently wiped."
 msgstr ""
+"L’intégralité des données présentes sur le disque à ajouter sera "
+"DÉFINITIVEMENT DÉTRUITE."
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:27
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:69
 msgid "Disk Array Details"
-msgstr ""
+msgstr "Détails de l’ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:35
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:76
 msgid "Show"
-msgstr ""
+msgstr "Afficher"
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:43
-#, fuzzy
-#| msgid "Device"
 msgid "Device to Add"
-msgstr "Périphérique"
+msgstr "Disque à ajouter"
 
 #: freedombox/modules/storage/templates/storage_raid_add_member.html:60
 #: freedombox/modules/storage/templates/storage_raid_create.html:44
@@ -9207,236 +9211,236 @@ msgid ""
 "that intended devices are not mounted, part of other disk arrays, or under "
 "use in other ways."
 msgstr ""
+"Aucun disque n’est disposé à être ajouté à l’ensemble de disques. Assurez-"
+"vous que les disques prévus à cet usage ne sont pas déjà montés, "
+"participants à un autre ensemble de disques ou déjà utilisés d’une "
+"quelconque manière."
 
 #: freedombox/modules/storage/templates/storage_raid_create.html:12
 msgid "Create a New Disk Array (RAID)"
-msgstr ""
+msgstr "Créer un nouvel ensemble de disques redondants (RAID)"
 
 #: freedombox/modules/storage/templates/storage_raid_create.html:22
 msgid ""
 "All data stored on the selected devices and filesystems in them will be "
 "permanently wiped."
 msgstr ""
+"L’intégralité des données présentes sur le disque ou les systèmes de "
+"fichiers qui s’y trouvent sera DÉFINITIVEMENT DÉTRUITE."
 
 #: freedombox/modules/storage/templates/storage_raid_creation_notification.html:25
-#, fuzzy
-#| msgid "Create Library"
 msgid "Create disk array"
-msgstr "Créer une collection"
+msgstr "Créer une ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_degraded_notification.html:20
 msgid "View disk array"
-msgstr ""
+msgstr "Voir l’ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:11
-#, fuzzy, python-format
-#| msgid "Delete Archive %(name)s"
+#, python-format
 msgid "Delete Disk Array (RAID): %(name)s?"
-msgstr "Supprimer l’archive %(name)s"
+msgstr "Supprimer l’ensemble de disques redondants (RAID) : %(name)s ?"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:23
 msgid ""
 "All data stored on the disk array and filesystems inside it will be "
 "permanently wiped."
 msgstr ""
+"L’intégralité des données présentes sur l’ensemble de disques ou les "
+"systèmes de fichiers contenus sera DÉFINITIVEMENT DÉTRUITE."
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:36
 #: freedombox/modules/storage/templates/storage_raid_device.html:133
-#, fuzzy
-#| msgid "File sync"
 msgid "Filesystem"
-msgstr "Synchronisation de fichiers"
+msgstr "Système de fichiers"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:49
 #: freedombox/modules/storage/templates/storage_raid_details.html:20
 #: freedombox/modules/storage/templates/storage_raid_device.html:146
 msgid "bytes"
-msgstr ""
+msgstr "octets"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:52
 #: freedombox/modules/storage/templates/storage_raid_delete.html:72
 #: freedombox/modules/storage/templates/storage_raid_device.html:149
-#, fuzzy
-#| msgid "Mount Point"
 msgid "Mount points"
-msgstr "Point de montage"
+msgstr "Points de montage"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:63
 msgid "Partitions to Delete"
-msgstr ""
+msgstr "Partitions à supprimer"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:68
 #: freedombox/modules/storage/templates/storage_raid_device.html:165
 msgid "#"
-msgstr ""
+msgstr "Num."
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:100
 #: freedombox/modules/storage/templates/storage_raid_device.html:191
 msgid "Unformatted Data"
-msgstr ""
+msgstr "Espace non formatté"
 
 #: freedombox/modules/storage/templates/storage_raid_delete.html:108
 msgid "Wipe All Data and Delete Disk Array"
-msgstr ""
+msgstr "Détruire toutes les données et supprimer l’ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:15
 msgid "UUID"
-msgstr ""
+msgstr "UUID"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:23
 msgid "No. of devices"
-msgstr ""
+msgstr "Nb. de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:38
-#, fuzzy
-#| msgid "Running..."
 msgid "Running"
-msgstr "En cours…"
+msgstr "Actif"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:43
 msgid "Stopped"
-msgstr ""
+msgstr "Arrêté"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:68
-#, fuzzy
-#| msgid "Federation"
 msgid "Operation"
-msgstr "Fédération"
+msgstr "Opération"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:72
 msgid "Redundancy is being recalculated after unclean shutdown or creation"
 msgstr ""
+"La redondance des données est en cours de calcul suite à un arrêt brutal ou "
+"à la création de l’ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:74
 msgid "A spare device is being built to replace a failed/missing device"
 msgstr ""
+"Un disque de rechange est en préparation pour remplacer un disque manquant "
+"ou en panne"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:76
 msgid "A full check of redundancy in progress, as requested"
 msgstr ""
+"Une vérification complète de la redondance des données est en cours, comme "
+"demandé"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:78
 msgid "A full check and repair is in progress, as requested"
-msgstr ""
+msgstr "Une vérification complète avec réparation est en cours, comme demandé"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:82
 msgid "Operation progress"
-msgstr ""
+msgstr "Opération en cours"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:91
-#, fuzzy, python-format
-#| msgid "Released: %(date)s."
+#, python-format
 msgid "Speed: %(sync_rate)s"
-msgstr "Date de publication : %(date)s."
+msgstr "Vitesse : %(sync_rate)s"
 
 #: freedombox/modules/storage/templates/storage_raid_details.html:96
-#, fuzzy, python-format
-#| msgid "%(time_since)s ago"
+#, python-format
 msgid "%(time_remaining)s remaining"
-msgstr "Il y a %(time_since)s"
+msgstr "Temps restant : %(time_remaining)s"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:18
 #, python-format
 msgid "Disk Array (RAID): %(name)s"
-msgstr ""
+msgstr "Ensemble de disques (RAID) : %(name)s"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:34
 #: freedombox/modules/storage/templates/storage_raid_device.html:35
-#, fuzzy
-#| msgid "Delete passkey"
 msgid "Delete disk array"
-msgstr "Supprimer la clé d’accès"
+msgstr "Supprimer l’ensemble de disques"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:45
-#, fuzzy
-#| msgid "Device"
 msgid "Member Devices"
-msgstr "Appareil"
+msgstr "Disques participants"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:49
 #: freedombox/modules/storage/templates/storage_raid_device.html:52
-#, fuzzy
-#| msgid "Add Service"
 msgid "Add a member device"
-msgstr "Ajouter Service"
+msgstr "Ajouter un disque à l’ensemble"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:59
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:87
 msgid "Slot #"
-msgstr ""
+msgstr "Num. élément"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:62
-#, fuzzy
-#| msgid "Read You"
 msgid "Read errors"
-msgstr "Read You"
+msgstr "Erreurs de lecture"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:84
 msgid "Remove this member from array"
-msgstr ""
+msgstr "Retirer ce disque de l’ensemble"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:95
 msgid "❗ This device has failed and must be replaced. Start by removing it."
 msgstr ""
+"❗ Ce disque est en panne et doit être remplacé. Vous devez tout d’abord le "
+"retirer de l’ensemble."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:98
 msgid "This device is fully synchronized and operating normally."
-msgstr ""
+msgstr "Ce disque est complètement synchronisé et fonctionne normalement."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:100
 msgid "This device has been marked for use as a journal for other devices."
 msgstr ""
+"Ce disque a été sélectionné pour être utilisé comme journal des opérations "
+"des autres disques."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:102
 msgid ""
 "This device is unused. It will be used when one of the other devices fail."
 msgstr ""
+"Ce disque est inutilisé. Il sera utilisé lorsqu’un des autres disques subira "
+"une panne."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:104
 msgid "An error has occurred and writes are not currently allowed."
 msgstr ""
+"Une erreur s’est produite et les écritures ont pour l’instant été "
+"désactivées."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:106
 msgid "Reading from this device is avoided, if possible."
-msgstr ""
+msgstr "La lecture depuis ce disque est évitée autant que possible."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:108
 msgid "An error has been seen on this device."
-msgstr ""
+msgstr "Une erreur de données a été constatée sur ce disque."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:110
 msgid "This device is a candidate to be replaced."
-msgstr ""
+msgstr "Ce disque est candidat à un remplacement."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:112
-#, fuzzy
-#| msgid "The device is mounted by another user."
 msgid "This device is a replacement for another device."
-msgstr "Le périphérique est monté par un autre utilisateur."
+msgstr "Ce disque est un remplacement pour un autre disque."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:114
 msgid "Information about bad blocks on this device is stored externally."
 msgstr ""
+"L’information sur les blocs défectueux de ce disque est stockée à "
+"l’extérieur du disque."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:116
 msgid "Retries for failures on this device will be attempted minimally."
 msgstr ""
+"Les tentatives de reprise sur échec pour ce disque ne sont tentées qu’à "
+"minima."
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:160
-#, fuzzy
-#| msgid "Partition Expansion"
 msgid "Partition Table"
-msgstr "Extension de la partition"
+msgstr "Table de partitions"
 
 #: freedombox/modules/storage/templates/storage_raid_device.html:168
-#, fuzzy
-#| msgid "Start Setup"
 msgid "Starts at"
-msgstr "Démarrer la configuration initiale"
+msgstr "Débute à"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:11
 msgid "Remove Member Device from Disk Array (RAID)?"
 msgstr ""
+"Retirer un disque participant à l’ensemble de disques redondants (RAID) ?"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:21
 msgid ""
@@ -9444,6 +9448,9 @@ msgid ""
 "result in permanent loss of all data on the array and render the disk array "
 "inoperable."
 msgstr ""
+"Cet ensemble de disques ne dispose d’aucune redondance. En retirant un "
+"disque participant vous causerez la perte de toutes les données présente sur "
+"l’ensemble de disques et le rendrez inopérant."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:36
 msgid ""
@@ -9452,22 +9459,31 @@ msgid ""
 "render the disk array inoperable. Instead, consider replacing the faulty "
 "device first."
 msgstr ""
+"Un ou plusieurs disques participants à cet ensemble sont défectueux. Le "
+"retrait d’autres disques participants risque de causer la perte des données "
+"des l’ensemble de disques et de le rendre inopérant. Veuillez commencer par "
+"remplacer le disque defectueux."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:46
 msgid "Note:"
-msgstr ""
+msgstr "Note :"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:49
 msgid ""
 "After removing the member device, you may disconnect it and replace it with "
 "another disk drive of the same or higher capacity."
 msgstr ""
+"Après le retrait d’un disque participant, vous pourrez le déconnecter de la "
+"machine et le remplacer par un autre disque de capacité identique ou "
+"supérieure."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:55
 msgid ""
 "Turn off the machine before disconnecting the drive if your machine does not "
 "support \"hot-swapping\"."
 msgstr ""
+"Veuillez éteindre la machine avant de déconnecter le disque. Votre machine "
+"ne prend pas en charge le remplacement à chaud."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:61
 msgid ""
@@ -9475,64 +9491,60 @@ msgid ""
 "disk array will reconstruct the data for the new device from the other "
 "devices. This operation usually takes a lot of time."
 msgstr ""
+"Ensuite, le nouveau disque devra être ajouté comme participant à l’ensemble "
+"de disques. L’ensemble de disques reconstruira alors les données pour le "
+"nouveau disque à partir des autres disques. Cette opération est généralement "
+"coûteuse en temps."
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:83
-#, fuzzy
-#| msgid "More emails"
 msgid "Member Details"
-msgstr "Davantage de courriels"
+msgstr "Détails du participant"
 
 #: freedombox/modules/storage/templates/storage_raid_remove_member.html:116
-#, fuzzy
-#| msgid "Remove Repository"
 msgid "Remove Member"
-msgstr "Supprimer ce dépôt"
+msgstr "Supprimer ce participant"
 
 #: freedombox/modules/storage/udisks2.py:277
-#, fuzzy
-#| msgid "Partition Expansion"
 msgid "Partition"
-msgstr "Extension de la partition"
+msgstr "Partition"
 
 #: freedombox/modules/storage/udisks2.py:283
 msgid "Drive"
-msgstr ""
+msgstr "Disque"
 
 #: freedombox/modules/storage/udisks2.py:287
 #, python-brace-format
 msgid "(Serial: {drive_serial_number})"
-msgstr ""
+msgstr "(Num. de série : {drive_serial_number})"
 
 #: freedombox/modules/storage/udisks2.py:341
 #: freedombox/modules/storage/udisks2.py:345
-#, fuzzy
-#| msgid "External"
 msgid "Extended"
-msgstr "Externe"
+msgstr "Étendue"
 
 #: freedombox/modules/storage/udisks2.py:342
 msgid "NTFS"
-msgstr ""
+msgstr "NTFS"
 
 #: freedombox/modules/storage/udisks2.py:343
 #: freedombox/modules/storage/udisks2.py:344
 msgid "FAT32"
-msgstr ""
+msgstr "FAT32"
 
 #: freedombox/modules/storage/udisks2.py:346
 #: freedombox/modules/storage/udisks2.py:357
 msgid "Linux swap"
-msgstr ""
+msgstr "Partition d’échange Linux (« swap »)"
 
 #: freedombox/modules/storage/udisks2.py:347
 #: freedombox/modules/storage/udisks2.py:355
 msgid "Linux filesystem"
-msgstr ""
+msgstr "Système de fichiers Linux"
 
 #: freedombox/modules/storage/udisks2.py:348
 #: freedombox/modules/storage/udisks2.py:365
 msgid "Logical Volume Manager (LVM)"
-msgstr ""
+msgstr "Gestionnaire de volumes logiques (LVM)"
 
 #: freedombox/modules/storage/udisks2.py:350
 #: freedombox/modules/storage/udisks2.py:367
@@ -9543,33 +9555,27 @@ msgstr "Autre"
 #: freedombox/modules/storage/udisks2.py:359
 #: freedombox/modules/storage/udisks2.py:361
 msgid "Linux home"
-msgstr ""
+msgstr "Espace utilisateur Linux (« home »)"
 
 #: freedombox/modules/storage/udisks2.py:363
-#, fuzzy
-#| msgid "Encrypted"
 msgid "Linux encrypted"
-msgstr "Chiffré"
+msgstr "Volume Linux chiffré"
 
 #: freedombox/modules/storage/udisks2.py:435
-#, fuzzy
-#| msgid "Default"
 msgid "Faulty"
-msgstr "Défaut"
+msgstr "Défectueux"
 
 #: freedombox/modules/storage/udisks2.py:436
-#, fuzzy
-#| msgid "File sync"
 msgid "In sync"
-msgstr "Synchronisation de fichiers"
+msgstr "Synchronisé"
 
 #: freedombox/modules/storage/udisks2.py:437
 msgid "Write mostly"
-msgstr ""
+msgstr "Essentiellement en écriture (« write-mostly »)"
 
 #: freedombox/modules/storage/udisks2.py:439
 msgid "Spare"
-msgstr ""
+msgstr "Disque de rechange"
 
 #: freedombox/modules/storage/udisks2.py:441
 #: freedombox/modules/storage/udisks2.py:556
@@ -9581,59 +9587,59 @@ msgstr "Inconnu"
 #: freedombox/modules/storage/udisks2.py:482
 #, python-brace-format
 msgid "{size} - {drive_id} - {device_path}"
-msgstr ""
+msgstr "{size} - {drive_id} - {device_path}"
 
 #: freedombox/modules/storage/udisks2.py:485
 #, python-brace-format
 msgid "{size} - Free space on {drive_id} - {device_path}"
-msgstr ""
+msgstr "{size} - Espace disponible sur {drive_id} - {device_path}"
 
 #: freedombox/modules/storage/udisks2.py:500
 msgid "RAID 0"
-msgstr ""
+msgstr "RAID 0"
 
 #: freedombox/modules/storage/udisks2.py:500
 msgid "devices combined without redundancy"
-msgstr ""
+msgstr "disques combinés sans redondance (risqué)"
 
 #: freedombox/modules/storage/udisks2.py:502
 msgid "RAID 1"
-msgstr ""
+msgstr "RAID 1"
 
 #: freedombox/modules/storage/udisks2.py:502
 msgid "devices are redundant copies of each other"
-msgstr ""
+msgstr "les disques contiennent une copie redondantes des mêmes données"
 
 #: freedombox/modules/storage/udisks2.py:503
 msgid "RAID 4"
-msgstr ""
+msgstr "RAID 4"
 
 #: freedombox/modules/storage/udisks2.py:503
 #: freedombox/modules/storage/udisks2.py:504
-#, fuzzy
-#| msgid "shared connection service failed"
 msgid "tolerates one device failure"
-msgstr "Le service de connexion partagée a échoué"
+msgstr "tolère la panne d’un seul disque"
 
 #: freedombox/modules/storage/udisks2.py:504
 msgid "RAID 5"
-msgstr ""
+msgstr "RAID 5"
 
 #: freedombox/modules/storage/udisks2.py:505
 msgid "RAID 6"
-msgstr ""
+msgstr "RAID 6"
 
 #: freedombox/modules/storage/udisks2.py:505
 msgid "tolerates two device failures"
-msgstr ""
+msgstr "tolère la panne de deux disques"
 
 #: freedombox/modules/storage/udisks2.py:506
 msgid "RAID 10"
-msgstr ""
+msgstr "RAID 10"
 
 #: freedombox/modules/storage/udisks2.py:507
 msgid "combination of devices that are redundant copies"
 msgstr ""
+"combinaison d’ensembles de disques contenant des copies redondantes de leurs "
+"données"
 
 #: freedombox/modules/storage/views.py:70
 #, python-brace-format
@@ -9660,68 +9666,65 @@ msgstr "Erreur lors de l’éjection du périphérique."
 #: freedombox/modules/storage/views.py:114
 #, python-brace-format
 msgid "Disk Array (RAID): {name}"
-msgstr ""
+msgstr "Ensemble de disques (RAID) : {name}"
 
 #: freedombox/modules/storage/views.py:135
 msgid "Create a disk array (RAID)"
-msgstr ""
+msgstr "Créer un ensemble de disques (RAID)"
 
 #: freedombox/modules/storage/views.py:150
 msgid ""
 "Disk array created. It may take time to syncronize and will be in degraded "
 "state until then."
 msgstr ""
+"Ensemble de disques créé. La synchronisation des données peut prendre un "
+"certain temps et l’ensemble de disques sera dans un état dégradé pendant ce "
+"temps."
 
 #: freedombox/modules/storage/views.py:158
-#, fuzzy, python-brace-format
-#| msgid "Could not create wiki: {error}"
+#, python-brace-format
 msgid "Could not create disk array: {error}"
-msgstr "Échec de la création du wiki : {error}"
+msgstr "Échec de la création de l’ensemble de disques : {error}"
 
 #: freedombox/modules/storage/views.py:171
 msgid "Delete disk array (RAID)?"
-msgstr ""
+msgstr "Détruire l’ensemble de disques (RAID) ?"
 
 #: freedombox/modules/storage/views.py:182
-#, fuzzy
-#| msgid "Share deleted."
 msgid "Disk array deleted."
-msgstr "Partage supprimé."
+msgstr "Ensemble de disques détruit."
 
 #: freedombox/modules/storage/views.py:186
-#, fuzzy, python-brace-format
-#| msgid "Could not delete {name}: {error}"
+#, python-brace-format
 msgid "Could not delete disk array: {error}"
-msgstr "La suppression de {name} a échoué : {error}"
+msgstr "La destruction de l’ensemble de disques a échoué : {error}"
 
 #: freedombox/modules/storage/views.py:210
-#, fuzzy
-#| msgid "Add Service"
 msgid "Add member device"
-msgstr "Ajouter Service"
+msgstr "Ajouter un disque participant"
 
 #: freedombox/modules/storage/views.py:223
 msgid "Member device added to disk array."
-msgstr ""
+msgstr "Participant ajouté à l’ensemble le de disques."
 
 #: freedombox/modules/storage/views.py:227
-#, fuzzy, python-brace-format
-#| msgid "Could not delete {title}: {error}"
+#, python-brace-format
 msgid "Could not add member device to disk array: {error}"
-msgstr "Échec de la suppression de {title} : {error}"
+msgstr "Échec de l’ajout d’un disque à l’ensemble de disques : {error}"
 
 #: freedombox/modules/storage/views.py:254
 msgid "Remove member device"
-msgstr ""
+msgstr "Retirer un disque participant"
 
 #: freedombox/modules/storage/views.py:273
 msgid "Member device removed from disk array."
-msgstr ""
+msgstr "Disque participant retiré de l’ensemble de disques."
 
 #: freedombox/modules/storage/views.py:277
 #, python-brace-format
 msgid "Could not remove member device from disk array: {error}"
 msgstr ""
+"Échec du retrait du disque participant de l’ensemble de disques : {error}"
 
 #: freedombox/modules/syncthing/__init__.py:23
 msgid ""
@@ -10805,10 +10808,8 @@ msgid "Changing LDAP user password failed."
 msgstr "Le changement du mot de passe de l’utilisateur LDAP a échoué."
 
 #: freedombox/modules/users/forms.py:455
-#, fuzzy
-#| msgid "An administrator account already exists."
 msgid "Administrator account already exists"
-msgstr "Il y a déjà un compte administrateur."
+msgstr "Il y a déjà un compte administrateur"
 
 #: freedombox/modules/users/forms.py:483
 #, python-brace-format
@@ -11117,14 +11118,12 @@ msgid "Invalid key."
 msgstr "Clé invalide."
 
 #: freedombox/modules/wireguard/forms.py:64
-#, fuzzy
-#| msgid "Not a valid IP address."
 msgid "Not a valid list of IP addresses."
-msgstr "Ce n’est pas une adresse IP valide."
+msgstr "Ce n’est pas une liste d’adresses IP valide."
 
 #: freedombox/modules/wireguard/forms.py:71
 msgid "A memorable name to associate with the client."
-msgstr ""
+msgstr "Un nom facile à retenir pour identifier ce client."
 
 #: freedombox/modules/wireguard/forms.py:74
 #: freedombox/modules/wireguard/templates/wireguard.html:30
@@ -11145,6 +11144,8 @@ msgid ""
 "Public key of the client to add. Use the provided value or generate one "
 "yourself."
 msgstr ""
+"Clé publique du client à ajouter. Utilisez la valeur proposée ou générez-en "
+"une vous-même."
 
 #: freedombox/modules/wireguard/forms.py:82
 msgid "Endpoint of the server"
@@ -11171,19 +11172,10 @@ msgstr ""
 "serveur. Par exemple : MConEJFIg6+DFHg2J1nn9SNLOSE9KR0ysdPgmPjibEs= ."
 
 #: freedombox/modules/wireguard/forms.py:94
-#, fuzzy
-#| msgid "Client IP address provided by server"
 msgid "Client IP addresses provided by server"
-msgstr "Adresse IP du client fournie par le serveur"
+msgstr "Adresses IP pour le client fournies par le serveur"
 
 #: freedombox/modules/wireguard/forms.py:96
-#, fuzzy
-#| msgid ""
-#| "IP address assigned to this machine on the VPN after connecting to the "
-#| "endpoint. This value is usually provided by the server operator. Example: "
-#| "192.168.0.10 or 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. You can also "
-#| "specify the network. This will allow reaching machines in the network. "
-#| "Examples: 10.68.12.43/24 or 10.68.12.43/255.255.255.0."
 msgid ""
 "Comma separated list of IP addresses assigned to this machine on the VPN "
 "after connecting to the endpoint. This value is usually provided by server "
@@ -11191,12 +11183,12 @@ msgid ""
 "You can also specify the network. This will allow reaching machines in the "
 "network. Examples: 10.68.12.43/24, 10.68.12.43/255.255.255.0."
 msgstr ""
-"Adresse IP attribuée à cette machine sur le réseau privé virtuel VPN une "
-"fois connectée au serveur distant. Cette valeur est généralement fournie par "
-"l’opérateur du serveur. Par exemple : 192.18.0.10 ou "
-"2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. Vous pouvez également spécifier le "
-"réseau. Cela vous permettra d’atteindre les machines de ce réseau. Par "
-"exemple : 10.68.12.43/24 ou 10.68.12.43/255.255.255.0."
+"Liste d’adresses IP, séparées par des virgules, attribuées à cette machine "
+"sur le réseau privé virtuel VPN une fois connectée au serveur distant. Cette "
+"valeur est généralement fournie par l’opérateur du serveur. Exemples : "
+"192.18.0.10, 2a03:7c80:4b2c:91a2:5d41:ffee:9b82:7c17. Vous pouvez également "
+"spécifier le réseau. Cela vous permettra d’atteindre les machines de ce "
+"réseau. Exemples : 10.68.12.43/24 ou 10.68.12.43/255.255.255.0."
 
 #: freedombox/modules/wireguard/forms.py:105
 msgid "Private key of this machine"
@@ -11255,18 +11247,18 @@ msgid ""
 "safely using %(box_name)s's internet connection no matter where they are. <a "
 "href=\"%(bind_url)s\">Bind</a> app must be installed and enabled for this."
 msgstr ""
+"%(box_name)s agit comme un serveur VPN. Des appareils peuvent s’y connecter "
+"et router leur trafic réseau de manière sécurisé au travers de la connexion "
+"Internet de la %(box_name)s, où qu'ils se trouvent. Pour cela, l’appli <a "
+"href=\"%(bind_url)s\">Bind</a> doit être installée et activée."
 
 #: freedombox/modules/wireguard/templates/wireguard.html:24
-#, fuzzy
-#| msgid "Peers allowed to connect to this server:"
 msgid "Clients allowed to connect to this server:"
-msgstr "Pairs autorisés à se connecter à ce serveur :"
+msgstr "Clients autorisés à se connecter à ce serveur :"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:31
-#, fuzzy
-#| msgid "Client IP Address"
 msgid "Client IP addresses"
-msgstr "Adresse IP du client"
+msgstr "Adresses IP du client"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:32
 #: freedombox/modules/wireguard/templates/wireguard.html:108
@@ -11282,7 +11274,7 @@ msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard.html:65
 msgid "Add a client after generating its keys"
-msgstr ""
+msgstr "Ajouter un client après avoir généré des clés pour celui-ci"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:68
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:89
@@ -11292,11 +11284,11 @@ msgstr "Ajouter un client"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:71
 msgid "Add a client with an existing key"
-msgstr ""
+msgstr "Ajouter un client avec des clés préexistantes"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:75
 msgid "Add Client with an Existing Key"
-msgstr ""
+msgstr "Ajouter un client avec une clé existante"
 
 #: freedombox/modules/wireguard/templates/wireguard.html:80
 msgid "WireGuard server not started yet."
@@ -11317,6 +11309,8 @@ msgid ""
 "%(box_name)s can connect to a VPN server and route it's traffic through the "
 "internet connection of a VPN provider."
 msgstr ""
+"La %(box_name)s peut se connecter à un serveur VPN et router son trafic au "
+"travers de la connexion Internet du fournisseur de VPN."
 
 #: freedombox/modules/wireguard/templates/wireguard.html:99
 #, python-format
@@ -11345,39 +11339,36 @@ msgstr "Ajouter une connexion à un serveur"
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:14
 msgid "Newly added client can be configured using the following information."
 msgstr ""
+"Vous pouvez configurer un client nouvellement ajouté en utilisant les "
+"informations suivantes."
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:28
 msgid "(Use this or set one yourself)"
-msgstr ""
+msgstr "(Utilisez cette valeur ou fournissez-en une vous-même)"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:34
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:40
 msgid "(Use this or generate one yourself)"
-msgstr ""
+msgstr "(Utilisez cette valeur ou générez-en une vous-même)"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:38
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:77
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:33
-#, fuzzy
-#| msgid "Client Private Key"
 msgid "Private Key"
-msgstr "Clé privée du client"
+msgstr "Clé privée"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:53
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:90
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:50
-#, fuzzy, python-format
-#| msgid "%(box_name)s Setup"
+#, python-format
 msgid "%(box_name)s Server"
-msgstr "Configuration initiale de la %(box_name)s"
+msgstr "Serveur %(box_name)s"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:60
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:97
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:57
-#, fuzzy
-#| msgid "Server/Peer Endpoint"
 msgid "Server/Peer"
-msgstr "Terminaison du serveur/pair"
+msgstr "Serveur/pair"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:67
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:64
@@ -11385,10 +11376,8 @@ msgid "Endpoint(s)"
 msgstr "Terminaison(s)"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:72
-#, fuzzy
-#| msgid "(None)"
 msgid "(Use one)"
-msgstr "(Aucun)"
+msgstr "(En choisir un)"
 
 #: freedombox/modules/wireguard/templates/wireguard_add_client.html:76
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:108
@@ -11397,10 +11386,11 @@ msgid "Allowed IPs"
 msgstr "IP autorisées"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:15
-#, fuzzy, python-format
-#| msgid "New client added with public key:"
+#, python-format
 msgid "New client '%(client_name)s' added with public key: %(client_pubkey)s"
-msgstr "Nouveau client ajouté avec la clé publique :"
+msgstr ""
+"Nouveau client « %(client_name)s » ajouté avec la clé publique : %"
+"(client_pubkey)s"
 
 #: freedombox/modules/wireguard/templates/wireguard_auto_add_client.html:34
 msgid ""
@@ -11458,31 +11448,23 @@ msgstr ""
 
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:34
 msgid "(Not stored on server)"
-msgstr ""
+msgstr "(N’est pas conservée sur le serveur)"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:41
-#, fuzzy
-#| msgid "Pre-shared key"
 msgid "Pre-shared Key"
 msgstr "Clé pré-partagée"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:84
-#, fuzzy
-#| msgid "Data transmitted:"
 msgid "Data transmitted"
-msgstr "Données envoyées :"
+msgstr "Données envoyées"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:88
-#, fuzzy
-#| msgid "Data received:"
 msgid "Data received"
-msgstr "Données reçues :"
+msgstr "Données reçues"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_client.html:92
-#, fuzzy
-#| msgid "Latest handshake:"
 msgid "Latest handshake"
-msgstr "Dernier établissement d’une liaison (« handshake ») :"
+msgstr "Dernier établissement d’une liaison (« handshake »)"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:15
 #, python-format
@@ -11512,8 +11494,6 @@ msgid "Public key of this machine:"
 msgstr "Clé publique de cette machine :"
 
 #: freedombox/modules/wireguard/templates/wireguard_show_server.html:41
-#, fuzzy
-#| msgid "IP address of this machine:"
 msgid "IP addresses of this machine:"
 msgstr "Adresse IP de cette machine :"
 
@@ -11555,10 +11535,8 @@ msgid "Modify Client"
 msgstr "Modifier le client"
 
 #: freedombox/modules/wireguard/views.py:258
-#, fuzzy
-#| msgid "Delete Allowed Client"
 msgid "Delete Client"
-msgstr "Supprimer un client autorisé"
+msgstr "Supprimer un client"
 
 #: freedombox/modules/wireguard/views.py:269
 msgid "Client deleted."
@@ -12294,10 +12272,9 @@ msgstr ""
 "perdus. Un appli peut toujours être réinstallée de zéro."
 
 #: freedombox/utils.py:210 freedombox/utils.py:236
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} bytes"
+#, python-brace-format
 msgid "{disk_size} bytes"
-msgstr "{disk_size:.1f} octets"
+msgstr "{disk_size} octets"
 
 #: freedombox/utils.py:214
 #, python-brace-format
@@ -12320,83 +12297,73 @@ msgid "{disk_size:.1f} TiB"
 msgstr "{disk_size:.1f} Tio"
 
 #: freedombox/utils.py:240
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} KiB"
+#, python-brace-format
 msgid "{disk_size:.1f} KB"
-msgstr "{disk_size:.1f} Kio"
+msgstr "{disk_size:.1f} Ko"
 
 #: freedombox/utils.py:244
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} MiB"
+#, python-brace-format
 msgid "{disk_size:.1f} MB"
-msgstr "{disk_size:.1f} Mio"
+msgstr "{disk_size:.1f} Mo"
 
 #: freedombox/utils.py:248
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} GiB"
+#, python-brace-format
 msgid "{disk_size:.1f} GB"
-msgstr "{disk_size:.1f} Gio"
+msgstr "{disk_size:.1f} Go"
 
 #: freedombox/utils.py:251
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} TiB"
+#, python-brace-format
 msgid "{disk_size:.1f} TB"
-msgstr "{disk_size:.1f} Tio"
+msgstr "{disk_size:.1f} To"
 
 #: freedombox/utils.py:259
-#, fuzzy
-#| msgid "Install"
 msgid "stalled"
-msgstr "Installer"
+msgstr "bloqué"
 
 #: freedombox/utils.py:262
 #, python-brace-format
 msgid "{speed} bytes/s"
-msgstr ""
+msgstr "{speed} octets/s"
 
 #: freedombox/utils.py:266
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} KiB"
+#, python-brace-format
 msgid "{speed:.1f} KiB/s"
-msgstr "{disk_size:.1f} Kio"
+msgstr "{speed:.1f} Kio/s"
 
 #: freedombox/utils.py:270
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} MiB"
+#, python-brace-format
 msgid "{speed:.1f} MiB/s"
-msgstr "{disk_size:.1f} Mio"
+msgstr "{speed:.1f} Mio/s"
 
 #: freedombox/utils.py:274
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} GiB"
+#, python-brace-format
 msgid "{speed:.1f} GiB/s"
-msgstr "{disk_size:.1f} Gio"
+msgstr "{speed:.1f} Gio/s"
 
 #: freedombox/utils.py:277
-#, fuzzy, python-brace-format
-#| msgid "{disk_size:.1f} TiB"
+#, python-brace-format
 msgid "{speed:.1f} TiB/s"
-msgstr "{disk_size:.1f} Tio"
+msgstr "{speed:.1f} Tio/s"
 
 #: freedombox/utils.py:285
 #, python-brace-format
 msgid "{duration} sec"
-msgstr ""
+msgstr "{duration} s"
 
 #: freedombox/utils.py:288
 #, python-brace-format
 msgid "{minutes} min {seconds} sec"
-msgstr ""
+msgstr "{minutes} min {seconds} s"
 
 #: freedombox/utils.py:293
 #, python-brace-format
 msgid "{hours} hr {minutes} min"
-msgstr ""
+msgstr "{hours} h {minutes} min"
 
 #: freedombox/utils.py:297
 #, python-brace-format
 msgid "{days} days {hours} hr"
-msgstr ""
+msgstr "{days} jours {hours} h"
 
 #: freedombox/views.py:94
 msgid "Here"
