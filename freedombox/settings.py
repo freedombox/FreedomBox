@@ -26,6 +26,7 @@ See: https://docs.djangoproject.com/en/dev/ref/settings/
 
 """
 
+import django
 from django.utils.translation import gettext_lazy as _
 
 ALLOWED_HOSTS = ['*']
@@ -82,7 +83,11 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'OPTIONS': {
-            'timeout': 30
+            'timeout':
+                30,
+            **({
+                'transaction_mode': 'IMMEDIATE'
+            } if django.VERSION >= (5, 1) else {}),
         },
         # Overridden based on the configuration key store_file
         'NAME': '/var/lib/plinth/plinth.sqlite3'
