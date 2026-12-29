@@ -22,7 +22,8 @@ DISABLED_APPS_TO_REMOVE := \
     mldonkey \
     i2p \
     ttrss \
-    sso
+    sso \
+    searx
 
 APP_FILES_TO_REMOVE := $(foreach app,$(DISABLED_APPS_TO_REMOVE),$(ENABLED_APPS_PATH)/$(app))
 
