@@ -212,30 +212,24 @@ WantedBy=local-fs.target
     action_utils.service_enable(f'{unit_name}.automount')
 
 
-def _parse_number(number):
-    """Parse the char following the number and return status of snapshot."""
-    is_default = number[-1] in ('+', '*')
-    is_active = number[-1] in ('-', '*')
-    return number.strip('-+*'), is_default, is_active
-
-
 @privileged
-def list_() -> list[dict[str, str]]:
+def list_() -> list[dict[str, str | bool]]:
     """List snapshots."""
-    process = action_utils.run(['snapper', 'list'], check=True)
-    lines = process.stdout.decode().splitlines()
+    process = action_utils.run(['snapper', '--jsonout', 'list'], check=True)
+    output = json.loads(process.stdout.decode())
 
-    keys = ('number', 'is_default', 'is_active', 'type', 'pre_number', 'date',
-            'user', 'cleanup', 'description')
+    # Snapshot 0 always represents the current system, it need not be listed
+    # and cannot be deleted.
     snapshots = []
-    for line in lines[2:]:
-        parts = [part.strip() for part in line.split('|')]
-        parts = list(_parse_number(parts[0])) + parts[1:]
-        snapshot = dict(zip(keys, parts))
-        # Snapshot 0 always represents the current system, it need not be
-        # listed and cannot be deleted.
-        if snapshot['number'] != '0':
-            snapshots.append(snapshot)
+    for snapshot in output['root']:
+        if snapshot['number'] != 0:
+            snapshots.append({
+                'number': str(snapshot['number']),
+                'is_default': snapshot['default'],
+                'is_active': snapshot['active'],
+                'date': snapshot['date'],
+                'description': snapshot['description'],
+            })
 
     snapshots.reverse()
     return snapshots
